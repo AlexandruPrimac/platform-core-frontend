@@ -13,11 +13,7 @@ export default function OpponentInfoCard() {
                     <p className="text-sm text-foreground/60">Rank: Gold</p>
                 </div>
             </div>
-            <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                    <p className="text-2xl font-bold text-accent">1250</p>
-                    <p className="text-xs text-foreground/60">Rating</p>
-                </div>
+            <div className="grid grid-cols-2 gap-4 text-center">
                 <div>
                     <p className="text-2xl font-bold text-primary">156</p>
                     <p className="text-xs text-foreground/60">Wins</p>
