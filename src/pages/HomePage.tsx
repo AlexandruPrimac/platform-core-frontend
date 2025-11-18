@@ -1,5 +1,3 @@
-import CallToAction from "../components/homePage/CTA.tsx";
-import KeyFeatures from "../components/homePage/KeyFeatures.tsx";
 import GameShowcase from "../components/homePage/GameShowcase.tsx";
 import GameSearch from "../components/homePage/GameSearch.tsx";
 import {useState} from "react";
@@ -16,8 +14,6 @@ export default function HomePage() {
             <Hero/>
             <GameSearch searchQuery={searchQuery} setSearchQuery={setSearchQuery}/>
             <GameShowcase searchQuery={searchQuery}/>
-            <KeyFeatures/>
-            <CallToAction/>
             <Footer/>
         </main>
     )

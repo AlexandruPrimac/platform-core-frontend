@@ -1,0 +1,15 @@
+import Navbar from "../components/common/Navbar.tsx";
+import KeyFeatures from "../components/homePage/KeyFeatures.tsx";
+import CallToAction from "../components/homePage/CTA.tsx";
+import Footer from "../components/common/Footer.tsx";
+
+export default function AboutPage() {
+    return (
+        <main className="min-h-screen bg-background">
+            <Navbar/>
+            <KeyFeatures/>
+            <CallToAction/>
+            <Footer/>
+        </main>
+    )
+}
