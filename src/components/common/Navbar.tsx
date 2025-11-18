@@ -1,0 +1,46 @@
+import {Zap} from 'lucide-react'
+
+export default function Navbar() {
+    return (
+        <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border glass-effect">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between items-center h-16">
+                    {/* Logo */}
+                    <div className="flex items-center gap-2 group cursor-pointer">
+                        <div className="relative">
+                            <div
+                                className="absolute inset-0 bg-primary rounded-lg blur-lg group-hover:blur-xl transition-all opacity-75 group-hover:opacity-100"></div>
+                            <div className="relative bg-primary text-primary-foreground p-2 rounded-lg">
+                                <Zap size={24}/>
+                            </div>
+                        </div>
+                        <span
+                            className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              BanditGames
+            </span>
+                    </div>
+
+                    {/* Nav Links */}
+                    <div className="hidden md:flex gap-8">
+                        <a href="#games" className="text-foreground/70 hover:text-primary transition-colors">Games</a>
+                        <a href="#features"
+                           className="text-foreground/70 hover:text-primary transition-colors">Features</a>
+                        <a href="#about" className="text-foreground/70 hover:text-primary transition-colors">About</a>
+                    </div>
+
+                    {/* CTA Buttons */}
+                    <div className="flex gap-3">
+                        <button
+                            className="px-4 py-2 text-foreground/70 hover:text-foreground transition-colors border border-border rounded-lg hover:border-primary/50">
+                            Login
+                        </button>
+                        <button
+                            className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all hover:scale-105">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    )
+}

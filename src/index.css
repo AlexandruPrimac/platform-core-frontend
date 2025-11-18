@@ -1,339 +1,182 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-    /* Esports-focused color palette with vibrant neon */
-    --background: 260 20% 3%;
-    --foreground: 0 0% 98%;
-    --card: 260 25% 12%;
-    --card-foreground: 0 0% 95%;
-    --primary: 270 95% 55%;
-    --primary-foreground: 0 0% 100%;
-    --accent: 285 100% 60%;
-    --accent-foreground: 0 0% 10%;
-    --secondary: 180 100% 50%;
-    --secondary-foreground: 0 0% 10%;
-    --tertiary: 15 100% 55%;
-    --muted: 0 0% 30%;
-    --muted-foreground: 0 0% 65%;
-    --border: 260 30% 20%;
-    --input: 260 25% 15%;
-    --ring: 270 95% 55%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --success: 120 100% 45%;
+    /* Deep purple and blue gaming theme with creative gradients */
+    --background: #0f0a1a;
+    --foreground: #e8e4f3;
+    --card: #1a1435;
+    --card-foreground: #e8e4f3;
+    --popover: #1a1435;
+    --popover-foreground: #e8e4f3;
+    --primary: #a78bfa;
+    --primary-foreground: #0f0a1a;
+    --secondary: #7c3aed;
+    --secondary-foreground: #e8e4f3;
+    --muted: #6d28d9;
+    --muted-foreground: #a8a0c0;
+    --accent: #60a5fa;
+    --accent-foreground: #0f0a1a;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #3730a3;
+    --input: #1a1435;
+    --ring: #a78bfa;
+    --chart-1: #a78bfa;
+    --chart-2: #7c3aed;
+    --chart-3: #60a5fa;
+    --chart-4: #6d28d9;
+    --chart-5: #8b5cf6;
+    --radius: 0.625rem;
+    --sidebar: #0f0a1a;
+    --sidebar-foreground: #e8e4f3;
+    --sidebar-primary: #a78bfa;
+    --sidebar-primary-foreground: #0f0a1a;
+    --sidebar-accent: #60a5fa;
+    --sidebar-accent-foreground: #0f0a1a;
+    --sidebar-border: #3730a3;
+    --sidebar-ring: #a78bfa;
 }
 
-html {
-    scroll-behavior: smooth;
+.dark {
+    --background: #0f0a1a;
+    --foreground: #e8e4f3;
+    --card: #1a1435;
+    --card-foreground: #e8e4f3;
+    --popover: #1a1435;
+    --popover-foreground: #e8e4f3;
+    --primary: #a78bfa;
+    --primary-foreground: #0f0a1a;
+    --secondary: #7c3aed;
+    --secondary-foreground: #e8e4f3;
+    --muted: #6d28d9;
+    --muted-foreground: #a8a0c0;
+    --accent: #60a5fa;
+    --accent-foreground: #0f0a1a;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #3730a3;
+    --input: #1a1435;
+    --ring: #a78bfa;
+    --chart-1: #a78bfa;
+    --chart-2: #7c3aed;
+    --chart-3: #60a5fa;
+    --chart-4: #6d28d9;
+    --chart-5: #8b5cf6;
+    --sidebar: #0f0a1a;
+    --sidebar-foreground: #e8e4f3;
+    --sidebar-primary: #a78bfa;
+    --sidebar-primary-foreground: #0f0a1a;
+    --sidebar-accent: #60a5fa;
+    --sidebar-accent-foreground: #0f0a1a;
+    --sidebar-border: #3730a3;
+    --sidebar-ring: #a78bfa;
 }
 
-body {
-    color: hsl(var(--foreground));
-    background-color: hsl(var(--background));
-    font-family: system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+@theme inline {
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --font-mono: 'Geist Mono', 'SF Mono', 'Monaco', 'Courier New', monospace;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
 }
 
-* {
-    /* removed @apply border-border - use direct CSS instead */
-    border-color: hsl(var(--border));
-}
-
-/* Enhanced liquid glass with stronger glitch/neon vibes */
-@supports (backdrop-filter: blur(20px)) {
-    .glass-sm {
-        background: hsl(var(--card) / 0.25);
-        backdrop-filter: blur(8px);
-        border: 1px solid hsl(var(--primary) / 0.15);
-        box-shadow: inset 0 1px 0 hsl(255 100% 100% / 0.1);
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
     }
 
-    .glass-md {
-        background: hsl(var(--card) / 0.35);
-        backdrop-filter: blur(16px);
-        border: 1px solid hsl(var(--primary) / 0.2);
-        box-shadow: inset 0 1px 0 hsl(255 100% 100% / 0.1);
-    }
-
-    .glass-lg {
-        background: hsl(var(--card) / 0.4);
-        backdrop-filter: blur(24px);
-        border: 1px solid hsl(var(--primary) / 0.25);
-        box-shadow: inset 0 1px 0 hsl(255 100% 100% / 0.12);
-    }
-
-    .glass-xl {
-        background: hsl(var(--card) / 0.5);
-        backdrop-filter: blur(32px);
-        border: 1px solid hsl(var(--primary) / 0.3);
-        box-shadow: inset 0 1px 0 hsl(255 100% 100% / 0.15);
-    }
-}
-
-.glass-sm {
-    background: hsl(var(--card) / 0.65);
-    border: 1px solid hsl(var(--border));
-}
-
-.glass-md {
-    background: hsl(var(--card) / 0.7);
-    border: 1px solid hsl(var(--border) / 0.8);
-}
-
-.glass-lg {
-    background: hsl(var(--card) / 0.75);
-    border: 1px solid hsl(var(--border) / 0.8);
-}
-
-.glass-xl {
-    background: hsl(var(--card) / 0.8);
-    border: 1px solid hsl(var(--border) / 0.9);
-}
-
-/* Intense neon glow effects for gaming aesthetic */
-.glow-primary {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.25), inset 0 0 20px hsl(var(--primary) / 0.1);
-}
-
-.glow-accent {
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.25), inset 0 0 20px hsl(var(--accent) / 0.1);
-}
-
-.glow-secondary {
-    box-shadow: 0 0 15px hsl(var(--secondary) / 0.4), 0 0 30px hsl(var(--secondary) / 0.2), inset 0 0 15px hsl(var(--secondary) / 0.08);
-}
-
-.glow-neon {
-    box-shadow: 0 0 30px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.4), 0 0 90px hsl(var(--primary) / 0.2);
-}
-
-.glow-tertiary {
-    box-shadow: 0 0 20px hsl(var(--tertiary) / 0.5), 0 0 40px hsl(var(--tertiary) / 0.25);
-}
-
-/* Esports-focused rank badge styling */
-.rank-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.2), hsl(var(--accent) / 0.2));
-    border: 1px solid hsl(var(--primary) / 0.4);
-}
-
-.rank-s { color: rgb(248 113 113); border-color: rgb(248 113 113 / 0.4); }
-.rank-a { color: rgb(251 146 60); border-color: rgb(251 146 60 / 0.4); }
-.rank-b { color: rgb(250 204 21); border-color: rgb(250 204 21 / 0.4); }
-.rank-c { color: rgb(74 222 128); border-color: rgb(74 222 128 / 0.4); }
-
-/* Gradient and neon text effects */
-.gradient-primary-to-accent {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-}
-
-.gradient-accent-to-secondary {
-    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--secondary)));
-}
-
-.gradient-gaming {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 50%, hsl(var(--tertiary)) 100%);
-}
-
-.text-gradient {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-}
-
-.text-glow {
-    color: hsl(var(--primary));
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.25);
-}
-
-/* Glitch effect for gaming culture */
-@keyframes glitch {
-    0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-    20% { clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 80%); }
-    40% { clip-path: polygon(0 20%, 100% 0, 100% 80%, 0 100%); }
-    60% { clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 80%); }
-    80% { clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%); }
-}
-
-.animate-glitch {
-    animation: glitch 0.3s ease-in-out;
-}
-
-/* Floating and pulsing animations */
-@keyframes floating {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-}
-
-@keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--primary) / 0.2); }
-    50% { box-shadow: 0 0 30px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.4); }
-}
-
-@keyframes neon-flicker {
-    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { text-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary) / 0.5); }
-    20%, 24%, 55% { text-shadow: none; }
-}
-
-@keyframes scan-lines {
-    0% { background-position: 0 0; }
-    100% { background-position: 0 10px; }
-}
-
-.animate-floating {
-    animation: floating 3s ease-in-out infinite;
-}
-
-.animate-glow-pulse {
-    animation: glow-pulse 2s ease-in-out infinite;
-}
-
-.animate-neon-flicker {
-    animation: neon-flicker 3s infinite;
-}
-
-/* Scan line overlay effect */
-.scan-overlay {
-    background-image: repeating-linear-gradient(
-            0deg,
-            hsl(var(--primary) / 0.05) 0px,
-            hsl(var(--primary) / 0.05) 2px,
-            transparent 2px,
-            transparent 4px
-    );
-    animation: scan-lines 8s linear infinite;
-}
-
-/* Smooth transitions */
-a, button {
-    transition: all 0.2s;
-}
-
-.hover-lift {
-    transition: transform 0.3s;
-}
-
-.hover-lift:hover {
-    transform: scale(1.05) translateY(-0.25rem);
-}
-
-.hover-glow {
-    transition: all 0.3s;
-}
-
-.hover-glow:hover {
-    box-shadow: 0 0 30px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.4), 0 0 90px hsl(var(--primary) / 0.2);
-}
-
-/* Adding scroll animation keyframes */
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(60px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    body {
+        @apply bg-background text-foreground;
     }
 }
 
-@keyframes slideInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-60px);
+/* Updated gaming aesthetic animations with purple and blue glow */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(167, 139, 250, 0.3), 0 0 40px rgba(96, 165, 250, 0.1);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-60px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+    50% {
+        box-shadow: 0 0 30px rgba(167, 139, 250, 0.6), 0 0 60px rgba(96, 165, 250, 0.3);
     }
 }
 
-@keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(60px);
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+    50% {
+        transform: translateY(-10px);
     }
 }
 
-@keyframes scaleIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
     }
-    to {
-        opacity: 1;
-        transform: scale(1);
+    100% {
+        background-position: 1000px 0;
     }
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+.glow-animation {
+    animation: glow 3s ease-in-out infinite;
 }
 
-/* Animation utility classes */
-.animate-on-scroll {
-    animation: fadeIn 0.6s ease-out forwards;
-    opacity: 0;
+.float-animation {
+    animation: float 3s ease-in-out infinite;
 }
 
-.animate-slide-in-up {
-    animation: slideInUp 0.8s ease-out forwards;
+.glass-effect {
+    background: rgba(26, 20, 53, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(167, 139, 250, 0.2);
 }
 
-.animate-slide-in-down {
-    animation: slideInDown 0.8s ease-out forwards;
+.gradient-border {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #0f0a1a, #1a1435) border-box;
+    border-image: linear-gradient(135deg, #a78bfa, #60a5fa) 1;
 }
 
-.animate-slide-in-left {
-    animation: slideInLeft 0.8s ease-out forwards;
+.shimmer-effect {
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.3), transparent);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
 }
-
-.animate-slide-in-right {
-    animation: slideInRight 0.8s ease-out forwards;
-}
-
-.animate-scale-in {
-    animation: scaleIn 0.6s ease-out forwards;
-}
-
-/* Stagger animations for lists */
-.stagger-item:nth-child(1) { animation-delay: 0.1s; }
-.stagger-item:nth-child(2) { animation-delay: 0.2s; }
-.stagger-item:nth-child(3) { animation-delay: 0.3s; }
-.stagger-item:nth-child(4) { animation-delay: 0.4s; }
-.stagger-item:nth-child(5) { animation-delay: 0.5s; }
-.stagger-item:nth-child(6) { animation-delay: 0.6s; }
-.stagger-item:nth-child(7) { animation-delay: 0.7s; }
-.stagger-item:nth-child(8) { animation-delay: 0.8s; }
