@@ -26,10 +26,6 @@ export default function CallToAction() {
                             Create Free Account
                             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
                         </button>
-                        <button
-                            className="px-8 py-4 border border-primary/50 text-primary rounded-lg font-semibold hover:bg-primary/10 transition-colors">
-                            Learn More
-                        </button>
                     </div>
 
                     <p className="text-sm text-foreground/50 mt-8">
