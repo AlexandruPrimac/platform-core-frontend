@@ -2,6 +2,7 @@
 
 import {Gamepad2, Trophy, Users, Zap} from 'lucide-react'
 import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {Link} from "react-router-dom";
 
 interface GameShowcaseProps {
     searchQuery: string
@@ -119,10 +120,12 @@ export default function GameShowcase({searchQuery}: GameShowcaseProps) {
                                             </div>
                                         </div>
 
-                                        <button
-                                            className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all">
+                                        <Link
+                                            to="/lobbyPage"
+                                            className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all flex justify-center"
+                                        >
                                             Play Now
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             )
