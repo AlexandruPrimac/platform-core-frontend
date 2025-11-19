@@ -1,6 +1,7 @@
 import {useState} from 'react';
-import Navbar from "../components/common/Navbar.tsx";
+import PlayerForm from "../components/profilePage/PlayerForm.tsx";
 import SetupProfileScreen from "../components/profilePage/SetupProfileScreen.tsx";
+import Navbar from "../components/common/Navbar.tsx";
 import RoleSelection from "../components/profilePage/RoleSelection.tsx";
 import InfoText from "../components/profilePage/Info.tsx";
 import Footer from "../components/common/Footer.tsx";
@@ -12,10 +13,17 @@ export default function ProfilePage() {
 
     const handleRoleSelect = (role: 'player' | 'developer') => {
         setSelectedRole(role);
-        setSubmitted(true);
-        // placeholder: in the future, send role to backend via Keycloak user ID
-        console.log(`User selected role: ${role}`);
     };
+
+    const handlePlayerFormSubmit = (data: { displayName: string; pfp: string; bio: string }) => {
+        console.log('Player form submitted:', data);
+        setSubmitted(true);
+        // Later: send data + role to backend
+    };
+
+    if (selectedRole === 'player' && !submitted) {
+        return <PlayerForm onSubmit={handlePlayerFormSubmit}/>;
+    }
 
     if (submitted && selectedRole) {
         return <SetupProfileScreen selectedRole={selectedRole}/>;
