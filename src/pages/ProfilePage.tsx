@@ -26,7 +26,8 @@ export default function ProfilePage() {
     }
 
     if (submitted && selectedRole) {
-        return <SetupProfileScreen selectedRole={selectedRole}/>;
+        return (
+            <SetupProfileScreen selectedRole={selectedRole}/>);
     }
 
     return (
