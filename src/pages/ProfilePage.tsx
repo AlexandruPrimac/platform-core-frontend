@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import Navbar from "../components/common/Navbar.tsx";
+import SetupProfileScreen from "../components/profilePage/SetupProfileScreen.tsx";
 import RoleSelection from "../components/profilePage/RoleSelection.tsx";
-import Header from "../components/profilePage/Header.tsx";
 import InfoText from "../components/profilePage/Info.tsx";
 import Footer from "../components/common/Footer.tsx";
 
@@ -13,13 +13,12 @@ export default function ProfilePage() {
     const handleRoleSelect = (role: 'player' | 'developer') => {
         setSelectedRole(role);
         setSubmitted(true);
-        setTimeout(() => {
-            console.log(`User selected role: ${role}`);
-        }, 1500);
+        // placeholder: in the future, send role to backend via Keycloak user ID
+        console.log(`User selected role: ${role}`);
     };
 
-    if (submitted) {
-        return <RoleSelection selectedRole={selectedRole}/>;
+    if (submitted && selectedRole) {
+        return <SetupProfileScreen selectedRole={selectedRole}/>;
     }
 
     return (
@@ -27,8 +26,14 @@ export default function ProfilePage() {
             <Navbar/>
             <main className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto">
-                    <Header/>
-                    <RoleSelection selectedRole={selectedRole} onSelectRole="player"/>
+                    <h1 className="text-center text-4xl sm:text-5xl font-bold text-balance mb-6">
+                        Choose Your Path
+                    </h1>
+                    <p className="text-center text-lg text-muted-foreground mb-12">
+                        Welcome to BanditGames! Pick your role to start your journey.
+                    </p>
+
+                    <RoleSelection selectedRole={selectedRole} onSelectRole={handleRoleSelect}/>
                     <InfoText/>
                 </div>
             </main>
