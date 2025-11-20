@@ -1,8 +1,17 @@
-import {Zap} from 'lucide-react'
+import {LogIn, LogOut, Zap} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {HashLink} from 'react-router-hash-link'
+import {useContext} from "react";
+import SecurityContext from "../../context/SecurityContext.ts";
+import {keycloak} from "../../context/SecurityContextProvider.tsx";
 
 export default function Navbar() {
+
+    const {isAuthenticated, login} = useContext(SecurityContext);
+
+    function handleLogout() {
+        keycloak.logout({redirectUri: window.location.origin});
+    }
 
     // Smooth scroll function for hash links
     const scrollWithOffset = (el: HTMLElement) => {
@@ -58,17 +67,24 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    {/* CTA Buttons */}
-                    <div className="flex gap-3">
+                    {/* Auth Button */}
+                    {!isAuthenticated() ? (
                         <button
-                            className="px-4 py-2 text-foreground/70 hover:text-foreground transition-colors border border-border rounded-lg hover:border-primary/50">
-                            Login
+                            onClick={login}
+                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                        >
+                            <LogIn className="h-4 w-4"/>
+                            Log In
                         </button>
+                    ) : (
                         <button
-                            className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all hover:scale-105">
-                            Sign Up
+                            onClick={handleLogout}
+                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                        >
+                            <LogOut className="h-4 w-4"/>
+                            Log Out
                         </button>
-                    </div>
+                    )}
                 </div>
             </div>
         </nav>
