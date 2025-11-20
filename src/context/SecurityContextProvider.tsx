@@ -45,8 +45,9 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
 
     // --- Keycloak Helpers ---
     function login() {
-        keycloak.login();
+        keycloak.login({redirectUri: `${window.location.origin}/profile`});
     }
+
 
     function isAuthenticated() {
         return keycloak.token ? !isExpired(keycloak.token) : false;
