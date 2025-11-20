@@ -57,9 +57,10 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return;
 
         const name = keycloak.idTokenParsed.given_name || keycloak.idTokenParsed.preferred_username;
+        const email = keycloak.idTokenParsed.email; // <-- Add this
         const roles = keycloak.tokenParsed.realm_access?.roles ?? [];
 
-        setLoggedInUser({name, roles});
+        setLoggedInUser({name, email, roles});
     }
 
     return (

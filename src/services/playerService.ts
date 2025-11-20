@@ -1,0 +1,26 @@
+import {keycloak} from "../context/SecurityContextProvider";
+import type {CreatePlayerRequest, Player} from "../model/player";
+import {api} from "./api";
+
+const API_BASE = "/api/players";
+
+function mapPlayerResponse(data: any): Player {
+    return {
+        id: data.id ?? "",
+        name: data.name ?? "",
+        email: data.email ?? "",
+        avatarUrl: data.avatarUrl ?? "",
+        bio: data.bio ?? "",
+        role: data.role ?? "player",
+    };
+}
+
+export async function createPlayer(request: CreatePlayerRequest): Promise<Player> {
+    if (!keycloak.token) throw new Error("User not authenticated");
+
+    const response = await api.post(API_BASE, request, {
+        headers: {Authorization: `Bearer ${keycloak.token}`},
+    });
+
+    return mapPlayerResponse(response.data);
+}
