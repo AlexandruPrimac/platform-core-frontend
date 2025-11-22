@@ -1,5 +1,3 @@
-"use client"
-
 import {useMemo, useState} from "react"
 import {Filter, Gamepad2} from "lucide-react"
 import {useGames} from "../hooks/useGames.ts"
