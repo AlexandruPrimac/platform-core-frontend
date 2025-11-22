@@ -1,5 +1,7 @@
 import {useQuery, type UseQueryResult} from "@tanstack/react-query"
-import {fetchPlayerGames, type Game} from "../services/gameService"
+import type {Game} from "../model/game.ts";
+import {fetchPlayerGames} from "../services/gameService.ts";
+
 
 export function useGames(): UseQueryResult<Game[], Error> {
     return useQuery({

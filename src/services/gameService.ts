@@ -1,51 +1,47 @@
-import axios from "axios"
 import {keycloak} from "../context/SecurityContextProvider"
-import type {Game} from "../model/game.ts";
+import type {Game} from "../model/game.ts"
+import {api} from "./api.ts";
 
-const API_BASE = "http://localhost:8080/api/players"
-const PLAYER_ID = "c6e32183-8086-4a18-93fa-efc19402798d"
-
-function getAuthHeaders() {
-    return {
-        Authorization: `Bearer ${keycloak.token}`,
-        Accept: "application/json",
+/**
+ * Get the current player ID from the Keycloak token
+ */
+function getPlayerId(): string {
+    if (!keycloak.tokenParsed?.sub) {
+        throw new Error("Player ID not found in token")
     }
+    return keycloak.tokenParsed.sub
 }
 
+/**
+ * Fetch all games for the current player
+ */
 export async function fetchPlayerGames(): Promise<Game[]> {
-    try {
-        const response = await axios.get(`${API_BASE}//games`, {
-            headers: getAuthHeaders(),
-        })
-        return response.data.games
-    } catch (error) {
-        console.error("Failed to fetch games:", error)
-        throw error
-    }
+    const playerId = getPlayerId()
+    const response = await api.get(`/api/players/${playerId}/games`)
+    return response.data.games
 }
 
-export async function fetchGameDetails(gameId: string): Promise<Game> {
-    try {
-        const response = await axios.get(`${API_BASE}/${PLAYER_ID}/games/${gameId}`, {
-            headers: getAuthHeaders(),
-        })
-        return response.data
-    } catch (error) {
-        console.error("Failed to fetch game details:", error)
-        throw error
-    }
+/**
+ * Mark a game as favourite for the authenticated player
+ */
+export async function addGameToFavourites(gameId: string): Promise<void> {
+    await api.post(`/api/players/me/favourites/${gameId}`)
 }
 
-export async function toggleGameFavourite(gameId: string, favourite: boolean): Promise<Game> {
-    try {
-        const response = await axios.patch(
-            `${API_BASE}/${PLAYER_ID}/games/${gameId}`,
-            {favourite},
-            {headers: getAuthHeaders()},
-        )
-        return response.data
-    } catch (error) {
-        console.error("Failed to update game favourite:", error)
-        throw error
+/**
+ * Remove a game from favourites for the authenticated player
+ */
+export async function removeGameFromFavourites(gameId: string): Promise<void> {
+    await api.delete(`/api/players/me/favourites/${gameId}`)
+}
+
+/**
+ * Toggle favourite status for a game
+ */
+export async function toggleGameFavourite(gameId: string, favourite: boolean): Promise<void> {
+    if (favourite) {
+        await addGameToFavourites(gameId)
+    } else {
+        await removeGameFromFavourites(gameId)
     }
 }
