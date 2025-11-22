@@ -76,7 +76,7 @@ export default function ProfilePage() {
 
     // Default: show role selection for new users
     return (
-        <div className="min-h-screen bg-gradient-to-br from-[#0f0a1a] via-[#1a0f2e] to-[#0f0a1a]">
+        <div className="min-h-screen bg-background">
             <Navbar/>
             <main className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto">

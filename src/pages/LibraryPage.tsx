@@ -74,7 +74,7 @@ export default function EnhancedLibraryPage() {
     }, [games])
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
+        <div className="min-h-screen bg-background">
             <Navbar/>
 
             <LibraryHeader
@@ -107,20 +107,18 @@ export default function EnhancedLibraryPage() {
 
                 {/* Main Content */}
                 <div className="flex-1 min-w-0">
-                    {/* Stats Bar */}
-                    <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center gap-4">
-                            <button
-                                onClick={() => setSidebarOpen(!sidebarOpen)}
-                                className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg p-2 transition-all"
-                            >
-                                <Filter className="w-5 h-5 text-gray-300"/>
-                            </button>
-                            <p className="text-gray-300">
-                                <span className="text-2xl font-bold text-white">{filteredGames.length}</span>
-                                <span className="ml-2">game{filteredGames.length !== 1 ? "s" : ""}</span>
-                            </p>
-                        </div>
+                    {/* Stats Bar - Aligned horizontally */}
+                    <div className="flex items-center gap-6 mb-6">
+                        <button
+                            onClick={() => setSidebarOpen(!sidebarOpen)}
+                            className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg p-2 transition-all"
+                        >
+                            <Filter className="w-5 h-5 text-gray-300"/>
+                        </button>
+                        <p className="text-gray-300">
+                            <span className="text-2xl font-bold text-white">{filteredGames.length}</span>
+                            <span className="ml-2">game{filteredGames.length !== 1 ? "s" : ""}</span>
+                        </p>
                     </div>
 
                     {/* Games Grid/List */}

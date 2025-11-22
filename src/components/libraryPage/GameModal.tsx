@@ -1,10 +1,9 @@
 "use client"
 
-import {useState} from "react"
+import {useEffect, useState} from "react"
 import {Star, X} from "lucide-react"
-import type {Game} from "../../model/game.ts";
-import {Link} from "react-router-dom";
-
+import type {Game} from "../../model/game.ts"
+import {Link} from "react-router-dom"
 
 interface GameModalProps {
     game: Game
@@ -14,29 +13,54 @@ interface GameModalProps {
 
 export default function GameModal({game, onClose}: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
+    const [isVisible, setIsVisible] = useState(false)
+
+    useEffect(() => {
+        // Trigger animation after mount
+        setTimeout(() => setIsVisible(true), 10)
+    }, [])
+
+    const handleClose = () => {
+        setIsVisible(false)
+        setTimeout(onClose, 300) // Wait for animation to complete
+    }
 
     return (
         <>
             {/* Blurred background */}
             <div
-                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity duration-300"
-                onClick={onClose}
+                className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+                    isVisible ? "opacity-100" : "opacity-0"
+                }`}
+                onClick={handleClose}
             />
 
             {/* Modal */}
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div className="animate-in fade-in zoom-in duration-300 w-full max-w-2xl">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+                <div
+                    className={`w-full max-w-2xl pointer-events-auto transition-all duration-500 ${
+                        isVisible
+                            ? "opacity-100 scale-100 translate-y-0"
+                            : "opacity-0 scale-90 translate-y-8"
+                    }`}
+                    style={{
+                        transition: "all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)"
+                    }}
+                >
                     <div className="glass-effect rounded-2xl overflow-hidden border border-primary/30">
                         {/* Image section */}
                         <div className="relative h-64 md:h-80 overflow-hidden">
-                            <img src={game.iconUrl || "/placeholder.svg"} alt={game.name}
-                                 className="w-full h-full object-cover"/>
+                            <img
+                                src={game.iconUrl || "/placeholder.svg"}
+                                alt={game.name}
+                                className="w-full h-full object-cover"
+                            />
                             <div
                                 className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"/>
 
                             {/* Close button */}
                             <button
-                                onClick={onClose}
+                                onClick={handleClose}
                                 className="absolute top-4 right-4 bg-destructive/80 hover:bg-destructive rounded-full p-2 transition-colors"
                             >
                                 <X className="w-5 h-5"/>
@@ -48,7 +72,10 @@ export default function GameModal({game, onClose}: GameModalProps) {
                                 className="absolute top-4 left-4 bg-secondary/80 hover:bg-secondary rounded-full p-2 transition-colors"
                             >
                                 <Star
-                                    className={`w-5 h-5 ${isFavorite ? "fill-yellow-400 text-yellow-400" : "text-foreground"}`}/>
+                                    className={`w-5 h-5 ${
+                                        isFavorite ? "fill-yellow-400 text-yellow-400" : "text-foreground"
+                                    }`}
+                                />
                             </button>
                         </div>
 
@@ -56,14 +83,18 @@ export default function GameModal({game, onClose}: GameModalProps) {
                         <div className="p-6 md:p-8 space-y-6">
                             {/* Title */}
                             <div>
-                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">{game.name}</h2>
+                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+                                    {game.name}
+                                </h2>
                                 <p className="text-sm text-muted-foreground">
                                     Purchased on {new Date(game.purchasedAt).toLocaleDateString()}
                                 </p>
                             </div>
 
                             {/* Description */}
-                            <p className="text-foreground/90 leading-relaxed text-lg">{game.description}</p>
+                            <p className="text-foreground/90 leading-relaxed text-lg">
+                                {game.description}
+                            </p>
 
                             {/* Stats */}
                             <div className="grid grid-cols-2 gap-4">

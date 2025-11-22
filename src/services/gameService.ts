@@ -14,7 +14,7 @@ function getAuthHeaders() {
 
 export async function fetchPlayerGames(): Promise<Game[]> {
     try {
-        const response = await axios.get(`${API_BASE}/${PLAYER_ID}/games`, {
+        const response = await axios.get(`${API_BASE}//games`, {
             headers: getAuthHeaders(),
         })
         return response.data.games

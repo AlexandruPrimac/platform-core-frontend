@@ -13,7 +13,7 @@ export default function GamesGridView({games, onGameClick}: GamesGridViewProps) 
                 <div
                     key={game.gameId}
                     onClick={() => onGameClick(game)}
-                    className="group relative cursor-pointer h-64 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105"
+                    className="group relative cursor-pointer h-74 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105"
                 >
                     {/* Background image with overlay */}
                     <div className="absolute inset-0">
@@ -31,6 +31,13 @@ export default function GamesGridView({games, onGameClick}: GamesGridViewProps) 
 
                     {/* Content */}
                     <div className="absolute inset-0 flex flex-col justify-between p-4">
+                        {/* Game name */}
+                        <div>
+                            <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors duration-300">
+                                {game.name}
+                            </h3>
+                        </div>
+
                         {/* Favorite star */}
                         {game.favourite && (
                             <div className="flex justify-end">
@@ -39,13 +46,6 @@ export default function GamesGridView({games, onGameClick}: GamesGridViewProps) 
                                 </div>
                             </div>
                         )}
-
-                        {/* Game name */}
-                        <div>
-                            <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors duration-300">
-                                {game.name}
-                            </h3>
-                        </div>
                     </div>
 
                     {/* Glow effect on hover */}
