@@ -1,5 +1,6 @@
 import {Code2, Gamepad2} from 'lucide-react';
 import Navbar from "../common/Navbar.tsx";
+import Footer from "../common/Footer.tsx";
 
 interface Props {
     selectedRole: 'player' | 'developer';
@@ -7,7 +8,7 @@ interface Props {
 
 export default function SetupProfileScreen({selectedRole}: Props) {
     return (
-        <div className="min-h-screen bg-gradient-to-br from-[#0f0a1a] via-[#1a0f2e] to-[#0f0a1a]">
+        <div className="bg-transparent">
             <Navbar/>
             <main className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] text-center">
                 <div className="mb-6">
@@ -24,6 +25,7 @@ export default function SetupProfileScreen({selectedRole}: Props) {
                         : 'Welcome, Developer! Preparing your creation workspace...'}
                 </p>
             </main>
+            <Footer/>
         </div>
     );
 }
