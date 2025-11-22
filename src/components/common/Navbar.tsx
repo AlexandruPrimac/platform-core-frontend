@@ -60,6 +60,12 @@ export default function Navbar() {
                             Store
                         </HashLink>
                         <Link
+                            to="/library"
+                            className="text-foreground/70 hover:text-primary transition-colors"
+                        >
+                            Library
+                        </Link>
+                        <Link
                             to="/about"
                             className="text-foreground/70 hover:text-primary transition-colors"
                         >

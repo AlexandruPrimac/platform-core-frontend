@@ -8,6 +8,7 @@ import LobbyPage from "./pages/LobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
+import LibraryPage from "./pages/LibraryPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -21,6 +22,7 @@ function App() {
                         <Route path="/about" element={<AboutPage/>}/>
                         <Route path="/lobbyPage" element={<LobbyPage/>}/>
                         <Route path="/profile" element={<RouteGuard><ProfilePage/></RouteGuard>}/>
+                        <Route path="/library" element={<RouteGuard><LibraryPage/></RouteGuard>}/>
                     </Routes>
                     <Toaster position="top-right" richColors closeButton/>
                 </BrowserRouter>
