@@ -40,6 +40,7 @@
     --sidebar-ring: #a78bfa;
 }
 
+
 .dark {
     --background: #0a0516;
     --foreground: #e8e4f3;
@@ -562,4 +563,56 @@
     animation: morphBlob 8s ease-in-out infinite;
     background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(96, 165, 250, 0.2));
     filter: blur(40px);
+}
+
+/* Sonner Toast Customization */
+[data-sonner-toast] {
+    background: rgba(26, 20, 53, 0.95) !important;
+    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3) !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+    border-color: rgba(167, 139, 250, 0.5) !important;
+    background: rgba(26, 20, 53, 0.95) !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+    border-color: rgba(239, 68, 68, 0.5) !important;
+    background: rgba(26, 20, 53, 0.95) !important;
+}
+
+[data-sonner-toast][data-type="info"] {
+    border-color: rgba(96, 165, 250, 0.5) !important;
+    background: rgba(26, 20, 53, 0.95) !important;
+}
+
+[data-sonner-toast] [data-title] {
+    color: #e8e4f3 !important;
+    font-weight: 600;
+}
+
+[data-sonner-toast] [data-description] {
+    color: #a8a0c0 !important;
+}
+
+[data-sonner-toast] [data-button] {
+    background: rgba(167, 139, 250, 0.2) !important;
+    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+    color: #a78bfa !important;
+}
+
+[data-sonner-toast] [data-button]:hover {
+    background: rgba(167, 139, 250, 0.3) !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+    background: rgba(167, 139, 250, 0.1) !important;
+    border: 1px solid rgba(167, 139, 250, 0.2) !important;
+    color: #e8e4f3 !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+    background: rgba(167, 139, 250, 0.2) !important;
 }

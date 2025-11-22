@@ -4,6 +4,8 @@ import {useEffect, useState} from "react"
 import {Star, X} from "lucide-react"
 import type {Game} from "../../model/game.ts"
 import {Link} from "react-router-dom"
+import {useGameFavourite} from "../../hooks/useGameFavorite.ts";
+
 
 interface GameModalProps {
     game: Game
@@ -14,15 +16,27 @@ interface GameModalProps {
 export default function GameModal({game, onClose}: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
     const [isVisible, setIsVisible] = useState(false)
+    const {toggleFavourite, isLoading} = useGameFavourite(game.gameId)
 
     useEffect(() => {
         // Trigger animation after mount
         setTimeout(() => setIsVisible(true), 10)
     }, [])
 
+    useEffect(() => {
+        // Sync local state with game prop
+        setIsFavorite(game.favourite)
+    }, [game.favourite])
+
     const handleClose = () => {
         setIsVisible(false)
         setTimeout(onClose, 300) // Wait for animation to complete
+    }
+
+    const handleToggleFavourite = () => {
+        const newFavouriteState = !isFavorite
+        setIsFavorite(newFavouriteState) // Optimistic update
+        toggleFavourite(newFavouriteState)
     }
 
     return (
@@ -68,13 +82,14 @@ export default function GameModal({game, onClose}: GameModalProps) {
 
                             {/* Favorite button */}
                             <button
-                                onClick={() => setIsFavorite(!isFavorite)}
-                                className="absolute top-4 left-4 bg-secondary/80 hover:bg-secondary rounded-full p-2 transition-colors"
+                                onClick={handleToggleFavourite}
+                                disabled={isLoading}
+                                className="absolute top-4 left-4 bg-secondary/80 hover:bg-secondary rounded-full p-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <Star
-                                    className={`w-5 h-5 ${
+                                    className={`w-5 h-5 transition-all ${
                                         isFavorite ? "fill-yellow-400 text-yellow-400" : "text-foreground"
-                                    }`}
+                                    } ${isLoading ? "animate-pulse" : ""}`}
                                 />
                             </button>
                         </div>
