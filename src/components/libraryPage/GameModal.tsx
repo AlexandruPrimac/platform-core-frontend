@@ -1,8 +1,9 @@
 "use client"
 
 import {useState} from "react"
-import {Play, Star, X} from "lucide-react"
-import type {Game} from "../../services/gameService.ts";
+import {Star, X} from "lucide-react"
+import type {Game} from "../../model/game.ts";
+import {Link} from "react-router-dom";
 
 
 interface GameModalProps {
@@ -11,7 +12,7 @@ interface GameModalProps {
     onPlay: () => void
 }
 
-export default function GameModal({game, onClose, onPlay}: GameModalProps) {
+export default function GameModal({game, onClose}: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
 
     return (
@@ -77,13 +78,12 @@ export default function GameModal({game, onClose, onPlay}: GameModalProps) {
                             </div>
 
                             {/* Play button */}
-                            <button
-                                onClick={onPlay}
-                                className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 flex items-center justify-center gap-2 text-lg"
+                            <Link
+                                to="/lobbyPage"
+                                className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all flex justify-center"
                             >
-                                <Play className="w-5 h-5"/>
-                                Play Game
-                            </button>
+                                Play Now
+                            </Link>
                         </div>
                     </div>
                 </div>

@@ -1,41 +1,46 @@
 "use client"
 
 import {useMemo, useState} from "react"
-import {Filter, Search, Star} from "lucide-react"
+import {Filter, Gamepad2} from "lucide-react"
+import {useGames} from "../hooks/useGames.ts"
+import GameModal from "../components/libraryPage/GameModal.tsx"
+import Navbar from "../components/common/Navbar.tsx"
+import Footer from "../components/common/Footer.tsx"
 
+import LibraryHeader from "../components/libraryPage/LibraryHeader.tsx"
+import GamesListView from "../components/libraryPage/GamesListView.tsx"
 
-import Navbar from "../components/common/Navbar.tsx";
-import {useGames} from "../hooks/useGames.ts";
-import GameCard from "../components/libraryPage/GameCard.tsx";
-import GameModal from "../components/libraryPage/GameModal.tsx";
-import Footer from "../components/common/Footer.tsx";
-import type {Game} from "../model/game.ts";
+import type {Game} from "../model/game.ts"
+import FilterSidebar from "../components/libraryPage/FiltersSideBar.tsx";
+import GamesGridView from "../components/libraryPage/GameGridView.tsx";
+import StatsSidebar from "../components/libraryPage/StatsSideBar.tsx";
 
 type SortOption = "name" | "date" | "favorites"
-type FilterOption = "all" | "favorites"
+type ViewMode = "grid" | "list"
 
-export default function LibraryPage() {
+export default function EnhancedLibraryPage() {
     const {data: games = [], isLoading, error} = useGames()
     const [selectedGame, setSelectedGame] = useState<Game | null>(null)
     const [searchTerm, setSearchTerm] = useState("")
     const [sortBy, setSortBy] = useState<SortOption>("name")
-    const [filterBy, setFilterBy] = useState<FilterOption>("all")
+    const [viewMode, setViewMode] = useState<ViewMode>("grid")
+    const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+    const [sidebarOpen, setSidebarOpen] = useState(true)
+    const [statsOpen, setStatsOpen] = useState(true)
 
-    // Filter and sort games
     const filteredGames = useMemo(() => {
-        let result = games
+        let result = [...games]
 
-        // Apply filter
-        if (filterBy === "favorites") {
-            result = result.filter((game) => game.favourite)
+        if (showFavoritesOnly) {
+            result = result.filter(game => game.favourite)
         }
 
-        // Apply search
         if (searchTerm) {
-            result = result.filter((game) => game.name.toLowerCase().includes(searchTerm.toLowerCase()))
+            result = result.filter(game =>
+                game.name.toLowerCase().includes(searchTerm.toLowerCase())
+            )
         }
 
-        // Apply sort
         switch (sortBy) {
             case "name":
                 result.sort((a, b) => a.name.localeCompare(b.name))
@@ -49,108 +54,110 @@ export default function LibraryPage() {
         }
 
         return result
-    }, [games, searchTerm, sortBy, filterBy])
+    }, [games, searchTerm, sortBy, showFavoritesOnly])
+
+    const clearFilters = () => {
+        setShowFavoritesOnly(false)
+        setSearchTerm("")
+    }
+
+    const activeFiltersCount = showFavoritesOnly ? 1 : 0
+
+    // Library stats
+    const favoriteGames = games.filter(game => game.favourite).length
+    const totalGames = games.length
+
+    const recentGames = useMemo(() => {
+        return [...games]
+            .sort((a, b) => new Date(b.purchasedAt).getTime() - new Date(a.purchasedAt).getTime())
+            .slice(0, 3)
+    }, [games])
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
             <Navbar/>
 
-            <main className="max-w-7xl mx-auto px-4 py-12">
-                {/* Header */}
-                <div className="mb-12">
-                    <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">Your Library</h1>
-                    <p className="text-muted-foreground text-lg">
-                        {filteredGames.length} game{filteredGames.length !== 1 ? "s" : ""}
-                    </p>
-                </div>
+            <LibraryHeader
+                searchTerm={searchTerm}
+                sortBy={sortBy}
+                viewMode={viewMode}
+                onSearchChange={setSearchTerm}
+                onSortChange={setSortBy}
+                onViewModeChange={setViewMode}
+                onToggleStats={() => setStatsOpen(!statsOpen)}
+            />
 
-                {/* Controls Section */}
-                <div className="glass-effect rounded-xl p-6 mb-8 space-y-4">
-                    {/* Search bar */}
-                    <div className="relative">
-                        <Search
-                            className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground"/>
-                        <input
-                            type="text"
-                            placeholder="Search games..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-input border border-border rounded-lg pl-10 pr-4 py-3 text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                        />
+            <div className="max-w-[1800px] mx-auto px-6 py-6 flex gap-6">
+                {/* Left Sidebar - Filters */}
+                <FilterSidebar
+                    isOpen={sidebarOpen}
+                    showFavoritesOnly={showFavoritesOnly}
+                    selectedGenres={[]}
+                    selectedPlayers={[]}
+                    genres={[]}
+                    playerOptions={[]}
+                    activeFiltersCount={activeFiltersCount}
+                    onToggleFavorites={() => setShowFavoritesOnly(!showFavoritesOnly)}
+                    onToggleGenre={() => {
+                    }}
+                    onTogglePlayers={() => {
+                    }}
+                    onClearFilters={clearFilters}
+                />
+
+                {/* Main Content */}
+                <div className="flex-1 min-w-0">
+                    {/* Stats Bar */}
+                    <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center gap-4">
+                            <button
+                                onClick={() => setSidebarOpen(!sidebarOpen)}
+                                className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg p-2 transition-all"
+                            >
+                                <Filter className="w-5 h-5 text-gray-300"/>
+                            </button>
+                            <p className="text-gray-300">
+                                <span className="text-2xl font-bold text-white">{filteredGames.length}</span>
+                                <span className="ml-2">game{filteredGames.length !== 1 ? "s" : ""}</span>
+                            </p>
+                        </div>
                     </div>
 
-                    {/* Filters and sorting */}
-                    <div className="flex flex-col sm:flex-row gap-4">
-                        {/* Filter */}
-                        <div className="flex-1">
-                            <label className="block text-sm font-medium text-muted-foreground mb-2">Filter</label>
-                            <div className="flex gap-2">
-                                <button
-                                    onClick={() => setFilterBy("all")}
-                                    className={`flex-1 px-4 py-2 rounded-lg transition-all font-medium ${
-                                        filterBy === "all"
-                                            ? "bg-primary text-primary-foreground"
-                                            : "bg-input border border-border text-foreground hover:border-primary"
-                                    }`}
-                                >
-                                    <Filter className="w-4 h-4 inline mr-2"/>
-                                    All Games
-                                </button>
-                                <button
-                                    onClick={() => setFilterBy("favorites")}
-                                    className={`flex-1 px-4 py-2 rounded-lg transition-all font-medium ${
-                                        filterBy === "favorites"
-                                            ? "bg-primary text-primary-foreground"
-                                            : "bg-input border border-border text-foreground hover:border-primary"
-                                    }`}
-                                >
-                                    <Star className="w-4 h-4 inline mr-2"/>
-                                    Favorites
-                                </button>
+                    {/* Games Grid/List */}
+                    {isLoading ? (
+                        <div className="flex items-center justify-center py-24">
+                            <div className="animate-spin">
+                                <div
+                                    className="w-12 h-12 border-4 border-purple-600/30 border-t-purple-600 rounded-full"/>
                             </div>
                         </div>
-
-                        {/* Sort */}
-                        <div className="flex-1">
-                            <label className="block text-sm font-medium text-muted-foreground mb-2">Sort By</label>
-                            <select
-                                value={sortBy}
-                                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                            >
-                                <option value="name">Name (A-Z)</option>
-                                <option value="date">Recently Added</option>
-                                <option value="favorites">Favorites First</option>
-                            </select>
+                    ) : error ? (
+                        <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-6 text-center">
+                            <p className="text-red-400 font-medium">Failed to load games</p>
+                            <p className="text-gray-400 text-sm mt-1">Please try again later</p>
                         </div>
-                    </div>
+                    ) : filteredGames.length === 0 ? (
+                        <div className="text-center py-24 bg-white/5 rounded-2xl border border-white/10">
+                            <Gamepad2 className="w-16 h-16 text-gray-600 mx-auto mb-4"/>
+                            <p className="text-xl text-gray-300 mb-2">No games found</p>
+                            <p className="text-sm text-gray-500">Try adjusting your filters</p>
+                        </div>
+                    ) : viewMode === "grid" ? (
+                        <GamesGridView games={filteredGames} onGameClick={setSelectedGame}/>
+                    ) : (
+                        <GamesListView games={filteredGames} onGameClick={setSelectedGame}/>
+                    )}
                 </div>
 
-                {/* Games Grid */}
-                {isLoading ? (
-                    <div className="flex items-center justify-center py-24">
-                        <div className="animate-spin">
-                            <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full"/>
-                        </div>
-                    </div>
-                ) : error ? (
-                    <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-6 text-center">
-                        <p className="text-destructive font-medium">Failed to load games</p>
-                        <p className="text-muted-foreground text-sm mt-1">Please try again later</p>
-                    </div>
-                ) : filteredGames.length === 0 ? (
-                    <div className="text-center py-24">
-                        <p className="text-xl text-muted-foreground">No games found</p>
-                        <p className="text-sm text-muted-foreground mt-1">Try adjusting your filters or search</p>
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {filteredGames.map((game) => (
-                            <GameCard key={game.gameId} game={game} onClick={() => setSelectedGame(game)}/>
-                        ))}
-                    </div>
-                )}
-            </main>
+                {/* Right Sidebar - Library Stats */}
+                <StatsSidebar
+                    isOpen={statsOpen}
+                    totalGames={totalGames}
+                    favoriteGames={favoriteGames}
+                    recentGames={recentGames}
+                    onGameClick={setSelectedGame}
+                />
+            </div>
 
             {/* Game Modal */}
             {selectedGame && (
@@ -160,10 +167,10 @@ export default function LibraryPage() {
                     onPlay={() => {
                         console.log("Playing game:", selectedGame.name)
                         setSelectedGame(null)
-                        // Navigate to game or start game logic here
                     }}
                 />
             )}
+
             <Footer/>
         </div>
     )
