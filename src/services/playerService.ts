@@ -4,14 +4,17 @@ import {api} from "./api";
 
 const API_BASE = "/api/players";
 
-function mapPlayerResponse(data: any): Player {
+export function mapPlayerResponse(data: any): Player {
+    const info = data.playerInfoResponse || data;
+
     return {
         id: data.id ?? "",
-        name: data.name ?? "",
-        email: data.email ?? "",
-        avatarUrl: data.avatarUrl ?? "",
-        bio: data.bio ?? "",
-        role: data.role ?? "player",
+        name: info.name ?? "",
+        discriminator: info.discriminator ?? "0000",
+        email: info.email ?? "",
+        avatarUrl: info.avatarUrl ?? "",
+        bio: info.bio ?? "",
+        role: "player",
     };
 }
 
@@ -23,4 +26,15 @@ export async function createPlayer(request: CreatePlayerRequest): Promise<Player
     });
 
     return mapPlayerResponse(response.data);
+}
+
+export async function getPlayerById(id: string): Promise<Player> {
+    const response = await api.get(`${API_BASE}/${id}`);
+    return mapPlayerResponse(response.data);
+}
+
+export async function searchPlayers(query: string): Promise<Player[]> {
+    if (!query || query.length < 2) return [];
+    const response = await api.get(`${API_BASE}/search?query=${encodeURIComponent(query)}`);
+    return response.data.map(mapPlayerResponse);
 }
