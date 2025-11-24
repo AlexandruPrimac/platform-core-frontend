@@ -8,7 +8,7 @@ export default function LobbyPage() {
     const [playerFound, setPlayerFound] = useState(false);
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="bg-transparent">
             <Navbar/>
             <main className="pt-24 pb-20 px-4">
                 <div className="max-w-2xl mx-auto">

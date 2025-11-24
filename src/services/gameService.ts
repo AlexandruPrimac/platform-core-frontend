@@ -1,0 +1,47 @@
+import {keycloak} from "../context/SecurityContextProvider"
+import type {Game} from "../model/game.ts"
+import {api} from "./api.ts";
+
+/**
+ * Get the current player ID from the Keycloak token
+ */
+function getPlayerId(): string {
+    if (!keycloak.tokenParsed?.sub) {
+        throw new Error("Player ID not found in token")
+    }
+    return keycloak.tokenParsed.sub
+}
+
+/**
+ * Fetch all games for the current player
+ */
+export async function fetchPlayerGames(): Promise<Game[]> {
+    const playerId = getPlayerId()
+    const response = await api.get(`/api/players/${playerId}/games`)
+    return response.data.games
+}
+
+/**
+ * Mark a game as favourite for the authenticated player
+ */
+export async function addGameToFavourites(gameId: string): Promise<void> {
+    await api.post(`/api/players/me/favourites/${gameId}`)
+}
+
+/**
+ * Remove a game from favourites for the authenticated player
+ */
+export async function removeGameFromFavourites(gameId: string): Promise<void> {
+    await api.delete(`/api/players/me/favourites/${gameId}`)
+}
+
+/**
+ * Toggle favourite status for a game
+ */
+export async function toggleGameFavourite(gameId: string, favourite: boolean): Promise<void> {
+    if (favourite) {
+        await addGameToFavourites(gameId)
+    } else {
+        await removeGameFromFavourites(gameId)
+    }
+}

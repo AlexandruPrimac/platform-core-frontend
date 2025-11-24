@@ -1,27 +1,41 @@
 import './App.css'
 import {Toaster} from "sonner";
 import HomePage from "./pages/HomePage.tsx";
-import {BrowserRouter, Route, Routes} from "react-router";
+import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import AboutPage from "./pages/AboutPage.tsx";
 import LobbyPage from "./pages/LobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
+import LibraryPage from "./pages/LibraryPage.tsx";
+import {AnimatePresence} from "framer-motion";
+import {PageWrapper} from "./components/common/PageWrapper.tsx";
 
 const queryClient = new QueryClient()
+
+function AppRoutes() {
+    const location = useLocation(); // <-- Needed for AnimatePresence
+
+    return (
+        <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<PageWrapper><HomePage/></PageWrapper>}/>
+                <Route path="/about" element={<PageWrapper><AboutPage/></PageWrapper>}/>
+                <Route path="/lobbyPage" element={<PageWrapper><LobbyPage/></PageWrapper>}/>
+                <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
+                <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+            </Routes>
+        </AnimatePresence>
+    )
+}
 
 function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <SecurityContextProvider>
                 <BrowserRouter>
-                    <Routes>
-                        <Route path="/" element={<HomePage/>}/>
-                        <Route path="/about" element={<AboutPage/>}/>
-                        <Route path="/lobbyPage" element={<LobbyPage/>}/>
-                        <Route path="/profile" element={<RouteGuard><ProfilePage/></RouteGuard>}/>
-                    </Routes>
+                    <AppRoutes/>
                     <Toaster position="top-right" richColors closeButton/>
                 </BrowserRouter>
             </SecurityContextProvider>

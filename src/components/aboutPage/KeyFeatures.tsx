@@ -83,9 +83,6 @@ export default function KeyFeatures() {
 
     return (
         <section className="py-32 px-4 sm:px-6 lg:px-8 relative" id="features">
-            <div
-                className="absolute top-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl -translate-y-1/2"></div>
-
             <div className="max-w-6xl mx-auto relative z-10 space-y-6">
                 {/* First Question - Why Choose BanditGames */}
                 <div className="text-center">
