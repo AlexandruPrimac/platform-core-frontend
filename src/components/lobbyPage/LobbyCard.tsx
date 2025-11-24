@@ -4,6 +4,7 @@ import SearchingState from './SearchingState.tsx';
 import MatchFoundState from './MatchFoundState.tsx';
 import AIPlayCard from "./PlayAICard.tsx";
 import {toast} from "sonner";
+import {api} from "../../services/api.ts";
 
 
 interface LobbyCardProps {
@@ -57,14 +58,31 @@ export default function LobbyCard({isSearching, setIsSearching, playerFound, set
     };
 
     const handleCancel = () => {
+        console.log("Match cancelled.");
         setIsSearching(false);
         setPlayerFound(false);
         setMatchTimer(0);
     };
 
-    const handleStartGame = () => {
-        toast.success('Starting game with opponent!');
-    };
+    async function handleStartGame() {
+        try {
+            const response = await api.post("/api/game-sessions", {
+                gameId: "11111111-1111-1111-1111-111111111111",
+                player1Id: "eb9ba0fc-7ce8-4f8f-97d4-462b659c0d1d",
+                player2Id: "11111111-1111-1111-1111-111111111111",
+                mode: "MULTIPLAYER"
+            });
+
+            const data = response.data;
+
+            console.log("Game session created:", data);
+
+            // ⭐ Open game in a new tab
+            window.open(data.launchUrl, "_blank");
+        } catch (err) {
+            console.error("Failed to start game:", err);
+        }
+    }
 
     const handlePlayAI = () => {
         toast.success('Starting game vs AI!');
