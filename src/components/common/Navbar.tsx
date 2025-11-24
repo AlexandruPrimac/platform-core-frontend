@@ -1,4 +1,4 @@
-import {LogIn, LogOut, Zap} from 'lucide-react'
+import {LogIn, LogOut, Zap, Users} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {HashLink} from 'react-router-hash-link'
 import {useContext} from "react";
@@ -64,6 +64,13 @@ export default function Navbar() {
                             className="text-foreground/70 hover:text-primary transition-colors"
                         >
                             Library
+                        </Link>
+                        <Link
+                            to="/friends"
+                            className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2"
+                        >
+                            <Users size={18} />
+                            Social
                         </Link>
                         <Link
                             to="/about"

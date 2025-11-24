@@ -11,6 +11,7 @@ import {RouteGuard} from "./components/common/RouteGuard.tsx";
 import LibraryPage from "./pages/LibraryPage.tsx";
 import {AnimatePresence} from "framer-motion";
 import {PageWrapper} from "./components/common/PageWrapper.tsx";
+import FriendsPage from "./pages/FriendsPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -25,6 +26,7 @@ function AppRoutes() {
                 <Route path="/lobbyPage" element={<PageWrapper><LobbyPage/></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/friends" element={<PageWrapper><RouteGuard><FriendsPage/></RouteGuard></PageWrapper>}/>
             </Routes>
         </AnimatePresence>
     )

@@ -4,15 +4,15 @@ import {isExpired} from "react-jwt";
 import type {User} from "../model/user";
 import Keycloak from "keycloak-js";
 
-// Create Keycloak instance from environment
+// Ensure environment variables are loaded correctly
 const keycloakConfig = {
-    url: import.meta.env.VITE_KC_URL,
-    realm: import.meta.env.VITE_KC_REALM,
-    clientId: import.meta.env.VITE_KC_CLIENT_ID,
+    url: import.meta.env.VITE_KC_URL || "http://localhost:8180",
+    realm: import.meta.env.VITE_KC_REALM || "platform-core",
+    clientId: import.meta.env.VITE_KC_CLIENT_ID || "backend-client",
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const keycloak = new Keycloak(keycloakConfig); // works now
+export const keycloak = new Keycloak(keycloakConfig);
 
 export default function SecurityContextProvider({children}: PropsWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined);
@@ -24,18 +24,28 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         didInit.current = true;
 
         // Initialize Keycloak session
-        keycloak.init({onLoad: "check-sso"});
+        keycloak.init({
+            onLoad: "check-sso",
+            checkLoginIframe: false, // <--- CRITICAL FIX FOR TIMEOUT ERROR
+            enableLogging: true
+        }).then((authenticated) => {
+            console.log("Keycloak initialized, authenticated:", authenticated);
+            setIsInitialised(true);
+            if (authenticated) {
+                updateUserFromToken();
+            }
+        }).catch((err) => {
+            console.error("Keycloak init failed", err);
+            setIsInitialised(true); // Allow app to load even if auth fails
+        });
 
-        keycloak.onReady = () => setIsInitialised(true);
-
-        // eslint-disable-next-line react-hooks/immutability
         keycloak.onAuthSuccess = updateUserFromToken;
         keycloak.onAuthLogout = () => setLoggedInUser(undefined);
         keycloak.onAuthError = () => setLoggedInUser(undefined);
 
         keycloak.onTokenExpired = async () => {
             try {
-                await keycloak.updateToken(-1);
+                await keycloak.updateToken(30);
                 updateUserFromToken();
             } catch (err) {
                 console.warn("⚠️ Failed to refresh token:", err);
@@ -43,21 +53,19 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         };
     }, []);
 
-    // --- Keycloak Helpers ---
     function login() {
         keycloak.login({redirectUri: `${window.location.origin}/profile`});
     }
 
-
     function isAuthenticated() {
-        return keycloak.token ? !isExpired(keycloak.token) : false;
+        return !!keycloak.token && !isExpired(keycloak.token);
     }
 
     function updateUserFromToken() {
         if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return;
 
         const name = keycloak.idTokenParsed.given_name || keycloak.idTokenParsed.preferred_username;
-        const email = keycloak.idTokenParsed.email; // <-- Add this
+        const email = keycloak.idTokenParsed.email;
         const roles = keycloak.tokenParsed.realm_access?.roles ?? [];
 
         setLoggedInUser({name, email, roles});

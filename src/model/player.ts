@@ -1,6 +1,7 @@
 export interface Player {
     id: string;
     name: string;
+    discriminator: string;
     email: string;
     avatarUrl: string;
     bio: string;
