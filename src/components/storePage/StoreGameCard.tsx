@@ -1,4 +1,4 @@
-import {ShoppingCart} from "lucide-react"
+import {ShoppingCart, Tag} from "lucide-react"
 import type {StoreGame} from "../../services/storeService.ts";
 
 interface StoreGameCardProps {
@@ -11,38 +11,76 @@ export default function StoreGameCard({game, onClick, onAddToCart}: StoreGameCar
     return (
         <div
             onClick={() => onClick(game)}
-            className="group cursor-pointer relative h-64 rounded-xl overflow-hidden bg-gradient-to-br from-purple-500/10 to-blue-500/10 border border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
+            className="group relative cursor-pointer h-80 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105"
         >
-            {/* Game Image */}
-            <img
-                src={game.iconUrl || "/placeholder.svg?height=256&width=256&query=game"}
-                alt={game.name}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
+            {/* Background image with overlay */}
+            <div className="absolute inset-0">
+                <img
+                    src={game.iconUrl || "/placeholder.svg?height=400&width=400&query=game"}
+                    alt={game.name}
+                    className="w-full h-full object-cover group-hover:brightness-75 transition-all duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"/>
+            </div>
 
-            {/* Overlay */}
+            {/* Glass effect overlay */}
             <div
-                className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2">{game.name}</h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">{game.description}</p>
+                className="absolute inset-0 bg-white/5 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
+
+            {/* Content */}
+            <div className="absolute inset-0 flex flex-col justify-between p-4">
+                {/* Top section - Genre badge */}
+                <div className="flex justify-between items-start">
+                    {game.genre && (
+                        <div
+                            className="bg-purple-500/90 backdrop-blur-sm border border-purple-400/30 rounded-full px-3 py-1">
+                            <span className="text-xs font-bold text-white uppercase tracking-wide">
+                                {game.genre}
+                            </span>
+                        </div>
+                    )}
+                </div>
+
+                {/* Bottom section */}
+                <div className="space-y-3">
+                    {/* Game name and price */}
+                    <div className="space-y-2">
+                        <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors duration-300 line-clamp-2">
+                            {game.name}
+                        </h3>
+
+                        {/* Description - shown on hover */}
+                        <p className="text-sm text-white/80 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            {game.description}
+                        </p>
+
+                        {game.price && (
+                            <div className="flex items-center gap-2">
+                                <Tag className="w-4 h-4 text-green-400"/>
+                                <span className="text-lg font-bold text-green-400">
+                                    ${game.price}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Action button - shown on hover */}
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            onAddToCart?.(game)
+                        }}
+                        className="w-full bg-purple-500 hover:bg-purple-600 text-white px-4 py-2.5 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 duration-300 shadow-lg"
+                    >
+                        <ShoppingCart className="w-4 h-4"/>
+                        <span className="text-sm">Add to Cart</span>
+                    </button>
+                </div>
             </div>
 
-            {/* Game Title Badge */}
-            <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-background/80 to-transparent p-3">
-                <h3 className="text-sm font-bold text-foreground line-clamp-2">{game.name}</h3>
-            </div>
-
-            {/* Add to Cart Button */}
-            <button
-                onClick={(e) => {
-                    e.stopPropagation()
-                    onAddToCart?.(game)
-                }}
-                className="absolute bottom-3 right-3 bg-primary hover:bg-primary/90 text-primary-foreground p-2 rounded-lg transition-all opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 duration-300"
-                title="Add to cart"
-            >
-                <ShoppingCart className="w-5 h-5"/>
-            </button>
+            {/* Glow effect on hover */}
+            <div
+                className="absolute inset-0 border-2 border-purple-500 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"/>
         </div>
     )
 }
