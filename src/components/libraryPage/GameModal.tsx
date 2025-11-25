@@ -1,11 +1,11 @@
 "use client"
 
-import {useEffect, useState} from "react"
-import {Star, X} from "lucide-react"
-import type {Game} from "../../model/game.ts"
-import {Link} from "react-router-dom"
-import {useGameFavourite} from "../../hooks/useGameFavorite.ts";
-
+import { useEffect, useState } from "react"
+import { Star, X } from "lucide-react"
+import type { Game } from "../../model/game.ts"
+import { useNavigate } from "react-router-dom"
+import { useGameFavourite } from "../../hooks/useGameFavorite.ts"
+import { useCreateLobby } from "../../hooks/useCreateLobby.ts"
 
 interface GameModalProps {
     game: Game
@@ -13,18 +13,27 @@ interface GameModalProps {
     onPlay: () => void
 }
 
-export default function GameModal({game, onClose}: GameModalProps) {
+export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
     const [isVisible, setIsVisible] = useState(false)
-    const {toggleFavourite, isLoading} = useGameFavourite(game.gameId)
+    const { toggleFavourite, isLoading } = useGameFavourite(game.gameId)
+
+    const navigate = useNavigate()
+    const {
+        createLobbyForGame,
+        isLoading: isCreatingLobby,
+        error: createLobbyError
+    } = useCreateLobby(game.gameId)
 
     useEffect(() => {
         // Trigger animation after mount
-        setTimeout(() => setIsVisible(true), 10)
+        const timeout = setTimeout(() => setIsVisible(true), 10)
+        return () => clearTimeout(timeout)
     }, [])
 
     useEffect(() => {
         // Sync local state with game prop
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsFavorite(game.favourite)
     }, [game.favourite])
 
@@ -37,6 +46,19 @@ export default function GameModal({game, onClose}: GameModalProps) {
         const newFavouriteState = !isFavorite
         setIsFavorite(newFavouriteState) // Optimistic update
         toggleFavourite(newFavouriteState)
+    }
+
+    const handlePlayNow = async () => {
+        const lobby = await createLobbyForGame()
+        if (!lobby) {
+            return
+        }
+
+        // Optional: let parent know something was played
+        onPlay()
+
+        // Navigate to /lobby/{id}
+        navigate(`/lobby/${lobby.id}`)
     }
 
     return (
@@ -69,15 +91,14 @@ export default function GameModal({game, onClose}: GameModalProps) {
                                 alt={game.name}
                                 className="w-full h-full object-cover"
                             />
-                            <div
-                                className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"/>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
 
                             {/* Close button */}
                             <button
                                 onClick={handleClose}
                                 className="absolute top-4 right-4 bg-destructive/80 hover:bg-destructive rounded-full p-2 transition-colors"
                             >
-                                <X className="w-5 h-5"/>
+                                <X className="w-5 h-5" />
                             </button>
 
                             {/* Favorite button */}
@@ -124,12 +145,20 @@ export default function GameModal({game, onClose}: GameModalProps) {
                             </div>
 
                             {/* Play button */}
-                            <Link
-                                to="/lobbyPage"
-                                className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all flex justify-center"
+                            <button
+                                type="button"
+                                onClick={handlePlayNow}
+                                disabled={isCreatingLobby}
+                                className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all flex justify-center disabled:opacity-60 disabled:cursor-not-allowed"
                             >
-                                Play Now
-                            </Link>
+                                {isCreatingLobby ? "Creating lobby..." : "Play Now"}
+                            </button>
+
+                            {createLobbyError && (
+                                <p className="mt-2 text-sm text-red-400 text-center">
+                                    {createLobbyError}
+                                </p>
+                            )}
                         </div>
                     </div>
                 </div>

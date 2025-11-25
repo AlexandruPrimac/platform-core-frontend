@@ -67,7 +67,7 @@ const platformFeatures = [
     },
     {
         icon: Gamepad2,
-        title: 'Extensible Platform',
+        title: 'Extensiblee Platform',
         description: 'Easy integration of new games through our documented API and SDK, with support for external game integration.',
     },
 ]

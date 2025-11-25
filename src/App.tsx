@@ -4,15 +4,18 @@ import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import AboutPage from "./pages/AboutPage.tsx";
-import LobbyPage from "./pages/LobbyPage.tsx";
+// import OldLobbyPage from "./pages/OldLobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
 import LibraryPage from "./pages/LibraryPage.tsx";
 import {AnimatePresence} from "framer-motion";
 import {PageWrapper} from "./components/common/PageWrapper.tsx";
+import GameSummaryPage from "./pages/GameSummaryPage.tsx";
+import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
 
 const queryClient = new QueryClient()
+
 
 function AppRoutes() {
     const location = useLocation(); // <-- Needed for AnimatePresence
@@ -22,9 +25,12 @@ function AppRoutes() {
             <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageWrapper><HomePage/></PageWrapper>}/>
                 <Route path="/about" element={<PageWrapper><AboutPage/></PageWrapper>}/>
-                <Route path="/lobbyPage" element={<PageWrapper><LobbyPage/></PageWrapper>}/>
+                <Route path="/lobby/:lobbyId"
+                       element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/game-summary/:id"
+                       element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
             </Routes>
         </AnimatePresence>
     )
