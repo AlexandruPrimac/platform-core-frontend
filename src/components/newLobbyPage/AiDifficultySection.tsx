@@ -1,8 +1,9 @@
 import type {Difficulty} from "../../model/lobby.ts";
 
+// ============= AiDifficultySection =============
 interface AiDifficultySectionProps {
-    difficulty: Difficulty | null;
-    onChangeDifficulty: (value: Difficulty) => void;
+    difficulty: Difficulty | null
+    onChangeDifficulty: (value: Difficulty) => void
 }
 
 export function AiDifficultySection({
@@ -10,9 +11,9 @@ export function AiDifficultySection({
                                         onChangeDifficulty,
                                     }: AiDifficultySectionProps) {
     const difficulties: {
-        label: string;
-        value: Difficulty;
-        description: string;
+        label: string
+        value: Difficulty
+        description: string
     }[] = [
         {
             label: "Easy",
@@ -29,12 +30,12 @@ export function AiDifficultySection({
             value: "HARD",
             description: "Stronger AI, expects optimal play.",
         },
-    ];
+    ]
 
     return (
         <div>
-            <h3 className="text-sm font-semibold mb-2">Choose difficulty</h3>
-            <p className="text-xs text-slate-300 mb-4">
+            <h3 className="text-sm font-semibold mb-2 text-foreground">Choose difficulty</h3>
+            <p className="text-xs text-muted-foreground mb-4">
                 You can always come back and change this later.
             </p>
 
@@ -44,18 +45,17 @@ export function AiDifficultySection({
                         key={item.value}
                         type="button"
                         onClick={() => onChangeDifficulty(item.value)}
-                        className={[
-                            "rounded-xl border px-3 py-3 text-left text-xs transition",
+                        className={`rounded-xl border px-3 py-3 text-left text-xs transition-all ${
                             difficulty === item.value
-                                ? "border-emerald-500 bg-emerald-500/10 shadow"
-                                : "border-slate-700 bg-slate-900/50 hover:border-slate-500",
-                        ].join(" ")}
+                                ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
+                                : "border-border glass-effect hover:border-primary/50"
+                        }`}
                     >
-                        <div className="font-semibold mb-1">{item.label}</div>
-                        <div className="text-slate-300">{item.description}</div>
+                        <div className="font-semibold mb-1 text-foreground">{item.label}</div>
+                        <div className="text-muted-foreground">{item.description}</div>
                     </button>
                 ))}
             </div>
         </div>
-    );
+    )
 }

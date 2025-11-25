@@ -1,33 +1,31 @@
 interface LobbyStepProps {
-    stepNumber: number;
-    label: string;
-    active: boolean;
-    completed: boolean;
+    stepNumber: number
+    label: string
+    active: boolean
+    completed: boolean
 }
 
-export function LobbyStep({ stepNumber, label, active, completed }: LobbyStepProps) {
+export function LobbyStep({stepNumber, label, active, completed}: LobbyStepProps) {
     return (
         <div className="flex items-center gap-2">
             <div
-                className={[
-                    "w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border",
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border transition-all ${
                     completed
-                        ? "bg-emerald-500 text-slate-950 border-emerald-400"
+                        ? "bg-primary text-primary-foreground border-primary"
                         : active
-                            ? "bg-slate-100 text-slate-900 border-slate-100"
-                            : "bg-slate-900 text-slate-400 border-slate-700",
-                ].join(" ")}
+                            ? "bg-foreground text-background border-foreground"
+                            : "glass-effect text-muted-foreground border-border"
+                }`}
             >
                 {stepNumber}
             </div>
             <span
-                className={[
-                    "uppercase tracking-wide",
-                    active || completed ? "text-slate-100" : "text-slate-500",
-                ].join(" ")}
+                className={`uppercase tracking-wide text-xs ${
+                    active || completed ? "text-foreground" : "text-muted-foreground"
+                }`}
             >
         {label}
       </span>
         </div>
-    );
+    )
 }

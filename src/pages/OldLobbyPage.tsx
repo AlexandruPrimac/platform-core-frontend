@@ -1,18 +1,18 @@
-import { type JSX, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import {type JSX, useEffect, useState} from "react";
+import {useParams} from "react-router-dom";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import LobbyCard from "../components/lobbyPage/LobbyCard.tsx";
-import { useLobbyWebSocket } from "../hooks/useLobbyWebSocket.ts";
-import { getCurrentPlayerId } from "../services/playerService.ts";
-import { keycloak } from "../context/SecurityContextProvider";
+import LobbyCard from "../components/oldlobbyPage/LobbyCard.tsx";
+import {useLobbyWebSocket} from "../hooks/useLobbyWebSocket.ts";
+import {getCurrentPlayerId} from "../services/playerService.ts";
+import {keycloak} from "../context/SecurityContextProvider";
 
 export default function OldLobbyPage(): JSX.Element {
     const [isSearching, setIsSearching] = useState(false);
     const [playerFound, setPlayerFound] = useState(false);
 
     // Read lobbyId from /lobby/:lobbyId
-    const { lobbyId } = useParams<{ lobbyId: string }>();
+    const {lobbyId} = useParams<{ lobbyId: string }>();
 
     // Extract current playerId from Keycloak token (sub)
     const currentPlayerId = getCurrentPlayerId();
@@ -24,7 +24,7 @@ export default function OldLobbyPage(): JSX.Element {
     if (!lobbyId) {
         return (
             <div className="bg-transparent">
-                <Navbar />
+                <Navbar/>
                 <main className="pt-24 pb-20 px-4">
                     <div className="max-w-2xl mx-auto text-center">
                         <h1 className="text-2xl font-bold mb-4">Invalid lobby link</h1>
@@ -33,14 +33,14 @@ export default function OldLobbyPage(): JSX.Element {
                         </p>
                     </div>
                 </main>
-                <Footer />
+                <Footer/>
             </div>
         );
     }
 
     // Connect to WebSocket
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const { isConnected, lobbyStatus, opponentJoined } = useLobbyWebSocket({
+    const {isConnected, lobbyStatus, opponentJoined} = useLobbyWebSocket({
         lobbyId,
         currentPlayerId,
         accessToken,
@@ -60,7 +60,7 @@ export default function OldLobbyPage(): JSX.Element {
 
     return (
         <div className="bg-transparent">
-            <Navbar />
+            <Navbar/>
             <main className="pt-24 pb-20 px-4">
                 <div className="max-w-2xl mx-auto">
                     {/* Header */}
@@ -100,7 +100,7 @@ export default function OldLobbyPage(): JSX.Element {
                     />
                 </div>
             </main>
-            <Footer />
+            <Footer/>
         </div>
     );
 }

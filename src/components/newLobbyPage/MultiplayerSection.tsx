@@ -1,8 +1,8 @@
 interface MultiplayerSectionProps {
-    inviteLink: string;
-    inviteCode: string;
-    isOpponentJoined: boolean;
-    onSimulateJoin: () => void;
+    inviteLink: string
+    inviteCode: string
+    isOpponentJoined: boolean
+    onSimulateJoin: () => void
 }
 
 export function MultiplayerSection({
@@ -13,8 +13,8 @@ export function MultiplayerSection({
                                    }: MultiplayerSectionProps) {
     return (
         <div>
-            <h3 className="text-sm font-semibold mb-2">Invite a friend</h3>
-            <p className="text-xs text-slate-300 mb-4">
+            <h3 className="text-sm font-semibold mb-2 text-foreground">Invite a friend</h3>
+            <p className="text-xs text-muted-foreground mb-4">
                 Share the invite link or code with your friend. Once they join, you can
                 start the game.
             </p>
@@ -22,19 +22,18 @@ export function MultiplayerSection({
             <div className="space-y-3">
                 {/* Invite link */}
                 <div className="text-xs">
-                    <label className="block mb-1 text-slate-300">Invite link</label>
+                    <label className="block mb-1 text-muted-foreground">Invite link</label>
                     <div className="flex gap-2">
                         <input
-                            className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs outline-none"
+                            className="flex-1 rounded-xl border border-border glass-effect px-3 py-2 text-xs outline-none text-foreground focus:border-primary/50 transition-colors"
                             value={inviteLink}
                             readOnly
                         />
                         <button
                             type="button"
-                            className="px-3 py-2 rounded-xl border border-slate-600 text-xs font-semibold hover:bg-slate-800"
+                            className="px-3 py-2 rounded-xl border border-border glass-effect text-xs font-semibold hover:border-primary/50 hover:bg-primary/10 text-foreground transition-all"
                             onClick={() => {
-                                // ignore clipboard errors for now
-                                navigator.clipboard.writeText(inviteLink).catch(() => undefined);
+                                navigator.clipboard.writeText(inviteLink).catch(() => undefined)
                             }}
                         >
                             Copy
@@ -44,37 +43,35 @@ export function MultiplayerSection({
 
                 {/* Invite code */}
                 <div className="text-xs">
-                    <label className="block mb-1 text-slate-300">Invite code</label>
+                    <label className="block mb-1 text-muted-foreground">Invite code</label>
                     <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm">
+            <span
+                className="inline-flex items-center justify-center rounded-xl border border-border glass-effect px-3 py-2 font-mono text-sm text-foreground">
               {inviteCode}
             </span>
-                        <span className="text-slate-400">
-              Your friend can join via “Join with code”.
+                        <span className="text-muted-foreground">
+              Your friend can join via "Join with code".
             </span>
                     </div>
                 </div>
 
                 {/* Waiting state */}
-                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-3 text-xs flex items-center justify-between">
+                <div
+                    className="mt-4 rounded-xl border border-border glass-effect px-3 py-3 text-xs flex items-center justify-between">
                     <div>
                         {isOpponentJoined ? (
                             <>
-                                <p className="font-semibold text-emerald-400">
-                                    Opponent joined
-                                </p>
-                                <p className="text-slate-300">
+                                <p className="font-semibold text-primary">Opponent joined</p>
+                                <p className="text-muted-foreground">
                                     You can now start the match from the top-right button.
                                 </p>
                             </>
                         ) : (
                             <>
-                                <p className="font-semibold text-slate-100">
-                                    Waiting for player…
-                                </p>
-                                <p className="text-slate-300">
-                                    We’ll update this lobby as soon as someone joins with your
-                                    link or code.
+                                <p className="font-semibold text-foreground">Waiting for player…</p>
+                                <p className="text-muted-foreground">
+                                    We'll update this lobby as soon as someone joins with your link
+                                    or code.
                                 </p>
                             </>
                         )}
@@ -83,7 +80,7 @@ export function MultiplayerSection({
                     {!isOpponentJoined && (
                         <button
                             type="button"
-                            className="ml-4 px-3 py-2 rounded-xl border border-slate-700 text-[10px] text-slate-300 hover:bg-slate-800"
+                            className="ml-4 px-3 py-2 rounded-xl border border-border glass-effect text-[10px] text-muted-foreground hover:border-primary/50 hover:text-foreground transition-all"
                             onClick={onSimulateJoin}
                         >
                             Simulate join
@@ -92,5 +89,5 @@ export function MultiplayerSection({
                 </div>
             </div>
         </div>
-    );
+    )
 }
