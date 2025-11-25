@@ -15,6 +15,17 @@ function mapPlayerResponse(data: any): Player {
     };
 }
 
+export function getCurrentPlayerId(): string {
+    if (!keycloak.authenticated) {
+        throw new Error("User not authenticated");
+    }
+    const id = keycloak.tokenParsed?.sub;
+    if (!id) {
+        throw new Error("No player ID found in token");
+    }
+    return id;
+}
+
 export async function createPlayer(request: CreatePlayerRequest): Promise<Player> {
     if (!keycloak.token) throw new Error("User not authenticated");
 
