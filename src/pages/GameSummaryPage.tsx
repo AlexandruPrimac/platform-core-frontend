@@ -19,7 +19,7 @@ const MOCK_GAME_DATA = {
 }
 
 export default function GameSummaryPage() {
-    const {id} = useParams<{ id: string }>()
+    useParams<{ id: string; }>()
 
     // TODO: Replace with actual API call using the id parameter
     const gameData = MOCK_GAME_DATA
