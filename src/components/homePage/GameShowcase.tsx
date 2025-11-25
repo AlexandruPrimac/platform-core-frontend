@@ -1,7 +1,7 @@
 'use client'
 
 import {Gamepad2, Trophy, Users, Zap} from 'lucide-react'
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 import {Link} from "react-router-dom";
 
 interface GameShowcaseProps {

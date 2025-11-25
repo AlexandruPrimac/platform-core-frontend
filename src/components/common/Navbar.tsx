@@ -51,14 +51,12 @@ export default function Navbar() {
                         >
                             Games
                         </HashLink>
-                        <HashLink
-                            smooth
-                            to="/#features"
-                            scroll={scrollWithOffset}
+                        <Link
+                            to="/store"
                             className="text-foreground/70 hover:text-primary transition-colors"
                         >
                             Store
-                        </HashLink>
+                        </Link>
                         <Link
                             to="/library"
                             className="text-foreground/70 hover:text-primary transition-colors"

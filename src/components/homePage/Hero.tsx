@@ -1,5 +1,5 @@
 import {Play, Sparkles} from 'lucide-react'
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 export default function Hero() {
     const {ref, isVisible} = useScrollAnimation()
