@@ -1,8 +1,10 @@
+import {toast} from "sonner";
+
 interface MultiplayerSectionProps {
-    inviteLink: string
-    inviteCode: string
-    isOpponentJoined: boolean
-    onSimulateJoin: () => void
+    inviteLink: string;
+    inviteCode: string;
+    isOpponentJoined: boolean;
+    onSimulateJoin: () => void;
 }
 
 export function MultiplayerSection({
@@ -11,6 +13,15 @@ export function MultiplayerSection({
                                        isOpponentJoined,
                                        onSimulateJoin,
                                    }: MultiplayerSectionProps) {
+    const handleCopy = async (text: string) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            toast.success("Copied to clipboard!");
+        } catch {
+            toast.error("Failed to copy!");
+        }
+    };
+
     return (
         <div>
             <h3 className="text-sm font-semibold mb-2 text-foreground">Invite a friend</h3>
@@ -32,9 +43,7 @@ export function MultiplayerSection({
                         <button
                             type="button"
                             className="px-3 py-2 rounded-xl border border-border glass-effect text-xs font-semibold hover:border-primary/50 hover:bg-primary/10 text-foreground transition-all"
-                            onClick={() => {
-                                navigator.clipboard.writeText(inviteLink).catch(() => undefined)
-                            }}
+                            onClick={() => handleCopy(inviteLink)}
                         >
                             Copy
                         </button>
@@ -45,19 +54,21 @@ export function MultiplayerSection({
                 <div className="text-xs">
                     <label className="block mb-1 text-muted-foreground">Invite code</label>
                     <div className="flex items-center gap-2">
-            <span
-                className="inline-flex items-center justify-center rounded-xl border border-border glass-effect px-3 py-2 font-mono text-sm text-foreground">
-              {inviteCode}
-            </span>
+                        <span
+                            className="inline-flex items-center justify-center rounded-xl border border-border glass-effect px-3 py-2 font-mono text-sm text-foreground"
+                        >
+                            {inviteCode}
+                        </span>
                         <span className="text-muted-foreground">
-              Your friend can join via "Join with code".
-            </span>
+                            Your friend can join via "Join with code".
+                        </span>
                     </div>
                 </div>
 
                 {/* Waiting state */}
                 <div
-                    className="mt-4 rounded-xl border border-border glass-effect px-3 py-3 text-xs flex items-center justify-between">
+                    className="mt-4 rounded-xl border border-border glass-effect px-3 py-3 text-xs flex items-center justify-between"
+                >
                     <div>
                         {isOpponentJoined ? (
                             <>
@@ -89,5 +100,5 @@ export function MultiplayerSection({
                 </div>
             </div>
         </div>
-    )
+    );
 }

@@ -7,8 +7,11 @@ interface LobbyHeaderProps {
 export function LobbyHeader({isOwner, isConnected, lobbyStatus}: LobbyHeaderProps) {
     return (
         <div className="text-center mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
-                Find Your Opponent
+            <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-balance">
+                        <span
+                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                            Find Your Opponent
+                        </span>
             </h1>
             <p className="text-muted-foreground mb-4">
                 {isOwner

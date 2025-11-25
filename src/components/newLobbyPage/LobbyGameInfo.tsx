@@ -16,7 +16,7 @@ export function LobbyGameInfo({game}: LobbyGameInfoProps) {
                     <img
                         src={game.thumbnailUrl}
                         alt={game.title}
-                        className="w-full h-40 object-cover"
+                        className="w-full h-85 object-cover"
                     />
                 </div>
             )}

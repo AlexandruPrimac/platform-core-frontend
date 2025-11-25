@@ -25,8 +25,9 @@ function AppRoutes() {
             <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageWrapper><HomePage/></PageWrapper>}/>
                 <Route path="/about" element={<PageWrapper><AboutPage/></PageWrapper>}/>
-                {/*<Route path="/lobbyPage" element={<PageWrapper><LobbyPage/></PageWrapper>}/>*/}
-                <Route path="/lobby/:lobbyId" element={<PageWrapper><RouteGuard><LobbyPageWrapper /></RouteGuard></PageWrapper>}/>                <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
+                <Route path="/lobby/:lobbyId"
+                       element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
+                <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/game-summary/:id"
                        element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
