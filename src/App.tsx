@@ -13,6 +13,7 @@ import {PageWrapper} from "./components/common/PageWrapper.tsx";
 import GameSummaryPage from "./pages/GameSummaryPage.tsx";
 import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
 import StorePage from "./pages/StorePage.tsx";
+import BasketPage from "./pages/BasketPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -29,6 +30,7 @@ function AppRoutes() {
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/store" element={<PageWrapper><StorePage/></PageWrapper>}/>
                 <Route path="/game-summary/:id"
                        element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>

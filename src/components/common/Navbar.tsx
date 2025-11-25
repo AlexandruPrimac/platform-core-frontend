@@ -4,6 +4,7 @@ import {HashLink} from 'react-router-hash-link'
 import {useContext} from "react";
 import SecurityContext from "../../context/SecurityContext.ts";
 import {keycloak} from "../../context/SecurityContextProvider.tsx";
+import BasketIcon from "./BasketIcon.tsx";
 
 export default function Navbar() {
 
@@ -70,6 +71,8 @@ export default function Navbar() {
                             About
                         </Link>
                     </div>
+
+                    <BasketIcon/>
 
                     {/* Auth Button */}
                     {!isAuthenticated() ? (
