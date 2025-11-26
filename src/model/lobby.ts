@@ -30,6 +30,22 @@ export interface LobbyEvent {
     opponentPlayerId: string | null;
     redirectUrlForOwner: string | null;
     redirectUrlForOpponent: string | null;
+    matchId?: string; // Added to receive matchId when game starts
+}
+
+/**
+ * Event sent by backend when the game instance is ready.
+ * Sent to: /topic/game-sessions/{matchId}
+ */
+export interface GameReadyEvent {
+    type: "GAME_READY";
+    matchId: string;
+    gameId: string;
+    status: "READY";
+    players: Array<{
+        playerId: string;
+        playerUrl: string;
+    }>;
 }
 
 export type LobbyMode = "UNDECIDED" | "AI" | "MULTIPLAYER";
