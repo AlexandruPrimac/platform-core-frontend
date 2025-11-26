@@ -1,14 +1,17 @@
-import {LogIn, LogOut, Zap} from 'lucide-react'
+import {LogIn, LogOut, ShoppingCart, Zap} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {HashLink} from 'react-router-hash-link'
 import {useContext} from "react";
 import SecurityContext from "../../context/SecurityContext.ts";
 import {keycloak} from "../../context/SecurityContextProvider.tsx";
-import BasketIcon from "./BasketIcon.tsx";
+import {useBasketContext} from "../../context/BasketContext.tsx";
+import {useBasket} from "../../hooks/storeHooks.ts";
 
 export default function Navbar() {
 
     const {isAuthenticated, login} = useContext(SecurityContext);
+    const {basketId} = useBasketContext();
+    const {data: basket} = useBasket(basketId || '');
 
     function handleLogout() {
         keycloak.logout({redirectUri: window.location.origin});
@@ -20,6 +23,9 @@ export default function Navbar() {
         const yOffset = -80 // Offset for fixed navbar
         window.scrollTo({top: yCoordinate + yOffset, behavior: 'smooth'})
     }
+
+    // Calculate total items in basket
+    const itemCount = basket?.items?.length || 0;
 
     return (
         <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border glass-effect">
@@ -72,26 +78,41 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    <BasketIcon/>
+                    {/* Right side: Basket + Auth */}
+                    <div className="flex items-center gap-4">
+                        {/* Basket Icon */}
+                        <Link
+                            to="/basket"
+                            className="relative text-foreground/70 hover:text-primary transition-colors"
+                        >
+                            <ShoppingCart className="h-6 w-6"/>
+                            {itemCount > 0 && (
+                                <span
+                                    className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                                    {itemCount}
+                                </span>
+                            )}
+                        </Link>
 
-                    {/* Auth Button */}
-                    {!isAuthenticated() ? (
-                        <button
-                            onClick={login}
-                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
-                        >
-                            <LogIn className="h-4 w-4"/>
-                            Log In
-                        </button>
-                    ) : (
-                        <button
-                            onClick={handleLogout}
-                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
-                        >
-                            <LogOut className="h-4 w-4"/>
-                            Log Out
-                        </button>
-                    )}
+                        {/* Auth Button */}
+                        {!isAuthenticated() ? (
+                            <button
+                                onClick={login}
+                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                            >
+                                <LogIn className="h-4 w-4"/>
+                                Log In
+                            </button>
+                        ) : (
+                            <button
+                                onClick={handleLogout}
+                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                            >
+                                <LogOut className="h-4 w-4"/>
+                                Log Out
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
         </nav>
