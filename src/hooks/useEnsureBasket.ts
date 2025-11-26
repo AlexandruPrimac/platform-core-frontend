@@ -16,8 +16,8 @@ export const useEnsureBasket = () => {
             const basket = await basketService.createBasket();
             console.log("Basket created:", basket);
 
-            setBasketId(basket.basketId); // Use basketId instead of id
-            return basket.basketId; // Use basketId instead of id
+            setBasketId(basket.basketId);
+            return basket.basketId;
         } catch (error) {
             console.error("Failed to create basket:", error);
             throw error;

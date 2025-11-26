@@ -1,5 +1,5 @@
-import {useMutation} from "@tanstack/react-query";
-import {createPlayer} from "../services/playerService";
+import {useMutation, useQuery} from "@tanstack/react-query";
+import {createPlayer, playerApi} from "../services/playerService";
 import type {CreatePlayerRequest, Player} from "../model/player";
 
 export function useCreatePlayer() {
@@ -7,3 +7,10 @@ export function useCreatePlayer() {
         mutationFn: (payload: CreatePlayerRequest) => createPlayer(payload),
     });
 }
+
+export const usePlayer = (playerId: string) =>
+    useQuery<Player>({
+        queryKey: ["player", playerId],
+        queryFn: () => playerApi.getPlayerById(playerId),
+        enabled: !!playerId,
+    })
