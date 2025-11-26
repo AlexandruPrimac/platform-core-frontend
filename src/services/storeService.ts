@@ -1,34 +1,15 @@
 import {api} from "./api"
+import type {StoreCatalogEntry} from "../model/store.ts";
 
-export interface StoreGame {
-    id: string
-    developerId: string
-    name: string
-    description: string
-    rules: string
-    iconUrl: string
-    price: number
-    genre: string
-}
 
-const API_BASE = "/api/store"
+export const storeService = {
+    getAllGames: async (): Promise<StoreCatalogEntry[]> => {
+        const res = await api.get("/api/store/games");
+        return res.data;
+    },
 
-export async function fetchCatalogGames(): Promise<StoreGame[]> {
-    try {
-        const response = await api.get(`${API_BASE}/games`)
-        return Array.isArray(response.data) ? response.data : response.data.games
-    } catch (error) {
-        console.error("Failed to fetch catalog games:", error)
-        throw error
-    }
-}
-
-export async function fetchGameFromCatalog(gameId: string): Promise<StoreGame> {
-    try {
-        const response = await api.get(`${API_BASE}/games/${gameId}`)
-        return response.data
-    } catch (error) {
-        console.error("Failed to fetch game from catalog:", error)
-        throw error
-    }
-}
+    getGameById: async (gameId: string): Promise<StoreCatalogEntry> => {
+        const res = await api.get(`/api/store/games/${gameId}`);
+        return res.data;
+    },
+};

@@ -1,65 +1,28 @@
 import {api} from "./api"
+import type {AddToBasketRequest, Basket} from "../model/store.ts";
 
-export interface BasketItem {
-    gameId: string
-    name: string
-    price: number
-    iconUrl: string
-}
 
-export interface Basket {
-    id: string
-    items: BasketItem[]
-    totalPrice: number
-}
+export const basketService = {
+    createBasket: async (): Promise<Basket> => {
+        const res = await api.post("/api/store");
+        return res.data;
+    },
 
-const API_BASE = "/api/store"
+    getBasket: async (basketId: string): Promise<Basket> => {
+        const res = await api.get(`/api/store/${basketId}`);
+        return res.data;
+    },
 
-export async function createBasket(): Promise<Basket> {
-    try {
-        const response = await api.post(`${API_BASE}`)
-        return response.data
-    } catch (error) {
-        console.error("Failed to create basket:", error)
-        throw error
-    }
-}
+    addItem: async (basketId: string, gameId: string): Promise<void> => {
+        const body: AddToBasketRequest = {gameId};
+        await api.post(`/api/store/${basketId}/items`, body);
+    },
 
-export async function getBasket(basketId: string): Promise<Basket> {
-    try {
-        const response = await api.get(`${API_BASE}/${basketId}`)
-        return response.data
-    } catch (error) {
-        console.error("Failed to fetch basket:", error)
-        throw error
-    }
-}
+    removeItem: async (basketId: string, gameId: string): Promise<void> => {
+        await api.delete(`/api/store/${basketId}/items/${gameId}`);
+    },
 
-export async function addItemToBasket(basketId: string, gameId: string): Promise<Basket> {
-    try {
-        const response = await api.post(`${API_BASE}/${basketId}/items`, {gameId})
-        return response.data
-    } catch (error) {
-        console.error("Failed to add item to basket:", error)
-        throw error
-    }
-}
-
-export async function removeItemFromBasket(basketId: string, gameId: string): Promise<Basket> {
-    try {
-        const response = await api.delete(`${API_BASE}/${basketId}/items/${gameId}`)
-        return response.data
-    } catch (error) {
-        console.error("Failed to remove item from basket:", error)
-        throw error
-    }
-}
-
-export async function clearBasket(basketId: string): Promise<void> {
-    try {
-        await api.delete(`${API_BASE}/${basketId}/items`)
-    } catch (error) {
-        console.error("Failed to clear basket:", error)
-        throw error
-    }
-}
+    clearBasket: async (basketId: string): Promise<void> => {
+        await api.delete(`/api/store/${basketId}/items`);
+    },
+};

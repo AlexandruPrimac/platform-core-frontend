@@ -1,25 +1,26 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {StoreApi} from "../services/storeServicenew.ts";
 import {useEnsureBasket} from "./useEnsureBasket.ts";
+import {storeService} from "../services/storeService.ts";
+import {basketService} from "../services/basketService.ts";
 
 
 export const useGames = () =>
     useQuery({
         queryKey: ["games"],
-        queryFn: StoreApi.getAllGames,
+        queryFn: storeService.getAllGames,
     });
 
 export const useGame = (gameId: string) =>
     useQuery({
         queryKey: ["game", gameId],
-        queryFn: () => StoreApi.getGameById(gameId),
+        queryFn: () => storeService.getGameById(gameId),
         enabled: !!gameId,
     });
 
 export const useBasket = (basketId: string) =>
     useQuery({
         queryKey: ["basket", basketId],
-        queryFn: () => StoreApi.getBasket(basketId),
+        queryFn: () => basketService.getBasket(basketId),
         enabled: !!basketId,
     });
 
@@ -39,7 +40,7 @@ export const useAddToBasket = () => {
                     throw new Error("Failed to get basket ID");
                 }
 
-                await StoreApi.addItem(realBasketId, gameId);
+                await basketService.addItem(realBasketId, gameId);
             } catch (error) {
                 console.error("Failed to add item:", error);
                 throw error;
@@ -54,16 +55,28 @@ export const useAddToBasket = () => {
 
 export const useRemoveFromBasket = (basketId: string) => {
     const qc = useQueryClient();
+
     return useMutation({
-        mutationFn: (gameId: string) => StoreApi.removeItem(basketId, gameId),
-        onSuccess: () => qc.invalidateQueries(["basket", basketId]),
+        mutationFn: (gameId: string) =>
+            basketService.removeItem(basketId, gameId),
+        onSuccess: () => {
+            qc.invalidateQueries({
+                queryKey: ["basket", basketId],
+            });
+        },
     });
 };
 
+
 export const useClearBasket = (basketId: string) => {
     const qc = useQueryClient();
+
     return useMutation({
-        mutationFn: () => StoreApi.clearBasket(basketId),
-        onSuccess: () => qc.invalidateQueries(["basket", basketId]),
+        mutationFn: () => basketService.clearBasket(basketId),
+        onSuccess: () => {
+            qc.invalidateQueries({
+                queryKey: ["basket", basketId],
+            });
+        },
     });
 };
