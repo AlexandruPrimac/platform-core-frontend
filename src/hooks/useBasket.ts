@@ -16,8 +16,8 @@ export function useBasket() {
                     setBasketId(storedBasketId)
                 } else {
                     const newBasket = await createBasket()
-                    setBasketId(newBasket.id)
-                    localStorage.setItem("basketId", newBasket.id)
+                    setBasketId(newBasket.basketId)
+                    localStorage.setItem("basketId", newBasket.basketId)
                 }
             } catch (error) {
                 console.error("Failed to initialize basket:", error)

@@ -12,9 +12,10 @@ import {AnimatePresence} from "framer-motion";
 import {PageWrapper} from "./components/common/PageWrapper.tsx";
 import GameSummaryPage from "./pages/GameSummaryPage.tsx";
 import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
-import NewBasketPage from "./pages/newBasketPage.tsx";
+import BasketPage from "./pages/BasketPage.tsx";
 import {BasketProvider} from "./context/BasketContext.tsx";
-import NewStorePage from "./pages/NewStorePage.tsx";
+import StorePage from "./pages/StorePage.tsx";
+import SuccessPage from "./pages/PaymentSucessPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -31,8 +32,9 @@ function AppRoutes() {
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
-                <Route path="/basket" element={<PageWrapper><RouteGuard><NewBasketPage/></RouteGuard></PageWrapper>}/>
-                <Route path="/store" element={<PageWrapper><NewStorePage/></PageWrapper>}/>
+                <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/success" element={<PageWrapper><SuccessPage/></PageWrapper>}/>
+                <Route path="/store" element={<PageWrapper><StorePage/></PageWrapper>}/>
                 <Route path="/game-summary/:id"
                        element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
             </Routes>
