@@ -8,6 +8,7 @@ function mapPlayerResponse(data: any): Player {
     return {
         id: data.id ?? "",
         name: data.name ?? "",
+        discriminator: data.discriminator ?? "",
         email: data.email ?? "",
         avatarUrl: data.avatarUrl ?? "",
         bio: data.bio ?? "",
@@ -45,6 +46,7 @@ export const playerApi = {
         const player: Player = {
             id: backend.id,
             name: backend.playerInfoResponse.name,
+            discriminator: backend.playerInfoResponse.discriminator,
             email: backend.playerInfoResponse.email,
             avatarUrl: backend.playerInfoResponse.avatarUrl,
             bio: backend.playerInfoResponse.bio,
