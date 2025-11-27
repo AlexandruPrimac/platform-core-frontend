@@ -1,5 +1,5 @@
 import {Clock, Gamepad2, Zap} from "lucide-react"
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 interface GameSummaryStatsProps {
     moves: number

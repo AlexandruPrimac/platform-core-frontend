@@ -1,6 +1,6 @@
 import {useNavigate} from "react-router-dom"
 import {ArrowLeft, Home, RotateCcw} from "lucide-react"
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 export function GameSummaryActions() {
     const {ref, isVisible} = useScrollAnimation()

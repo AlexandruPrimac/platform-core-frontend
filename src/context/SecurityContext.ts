@@ -6,6 +6,7 @@ export type SecurityContext = {
     isAuthenticated: () => boolean
     loggedInUser: User | undefined
     login: () => void
+    playerId: string | null
 }
 
 export default createContext<SecurityContext>({
@@ -14,4 +15,5 @@ export default createContext<SecurityContext>({
     loggedInUser: undefined,
     login: () => {
     },
+    playerId: null,
 })

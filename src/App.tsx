@@ -4,7 +4,6 @@ import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import AboutPage from "./pages/AboutPage.tsx";
-// import OldLobbyPage from "./pages/OldLobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
@@ -13,12 +12,16 @@ import {AnimatePresence} from "framer-motion";
 import {PageWrapper} from "./components/common/PageWrapper.tsx";
 import GameSummaryPage from "./pages/GameSummaryPage.tsx";
 import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
+import BasketPage from "./pages/BasketPage.tsx";
+import {BasketProvider} from "./context/BasketContext.tsx";
+import StorePage from "./pages/StorePage.tsx";
+import SuccessPage from "./pages/PaymentSucessPage.tsx";
 
 const queryClient = new QueryClient()
 
 
 function AppRoutes() {
-    const location = useLocation(); // <-- Needed for AnimatePresence
+    const location = useLocation();
 
     return (
         <AnimatePresence mode="wait">
@@ -29,6 +32,9 @@ function AppRoutes() {
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/success" element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/store" element={<PageWrapper><RouteGuard><StorePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/game-summary/:id"
                        element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
             </Routes>
@@ -40,10 +46,12 @@ function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <SecurityContextProvider>
-                <BrowserRouter>
-                    <AppRoutes/>
-                    <Toaster position="top-right" richColors closeButton/>
-                </BrowserRouter>
+                <BasketProvider>
+                    <BrowserRouter>
+                        <AppRoutes/>
+                        <Toaster position="top-right" richColors closeButton/>
+                    </BrowserRouter>
+                </BasketProvider>
             </SecurityContextProvider>
         </QueryClientProvider>
     )

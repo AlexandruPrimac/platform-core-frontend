@@ -1,5 +1,5 @@
 import {Award, Brain, ChevronDown, Gamepad2, Shield, Target, TrendingUp, Users, Zap} from 'lucide-react'
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 import {useState} from 'react';
 
 
