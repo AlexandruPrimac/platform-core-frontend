@@ -1,4 +1,5 @@
 import {ChevronDown, LogIn, LogOut, ShoppingCart, User, Zap} from 'lucide-react'
+import {LogIn, LogOut, Zap, Users} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {useContext, useEffect, useRef, useState} from "react"
 import SecurityContext from "../../context/SecurityContext.ts"
@@ -19,7 +20,6 @@ export default function Navbar() {
         keycloak.logout({redirectUri: window.location.origin})
     }
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -31,7 +31,6 @@ export default function Navbar() {
         return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [])
 
-    // Calculate total items in basket
     const itemCount = basket?.items?.length || 0
 
     return (
@@ -70,6 +69,13 @@ export default function Navbar() {
                             Library
                         </Link>
                         <Link
+                            to="/friends"
+                            className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2"
+                        >
+                            <Users size={18} />
+                            Social
+                        </Link>
+                        <Link
                             to="/about"
                             className="text-foreground/70 hover:text-primary transition-colors"
                         >
@@ -77,7 +83,6 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    {/* Right side: Basket + User Menu */}
                     <div className="flex items-center gap-4">
                         {/* Basket Icon - Only show when authenticated */}
                         {isAuthenticated() && (

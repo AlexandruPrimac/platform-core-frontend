@@ -1,18 +1,16 @@
-import {type PropsWithChildren, useEffect, useRef, useState} from "react"
-import SecurityContext from "./SecurityContext"
-import {isExpired} from "react-jwt"
-import type {User} from "../model/user"
-import Keycloak from "keycloak-js"
+import {type PropsWithChildren, useEffect, useRef, useState} from "react";
+import SecurityContext from "./SecurityContext";
+import {isExpired} from "react-jwt";
+import type {User} from "../model/user";
+import Keycloak from "keycloak-js";
 
-// Create Keycloak instance from environment
 const keycloakConfig = {
     url: import.meta.env.VITE_KC_URL,
     realm: import.meta.env.VITE_KC_REALM,
     clientId: import.meta.env.VITE_KC_CLIENT_ID,
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
-export const keycloak = new Keycloak(keycloakConfig)
+export const keycloak = new Keycloak(keycloakConfig);
 
 export default function SecurityContextProvider({children}: PropsWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined)
@@ -24,8 +22,21 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         if (didInit.current) return
         didInit.current = true
 
-        // Initialize Keycloak session
         keycloak.init({onLoad: "check-sso"})
+        keycloak.init({
+            onLoad: "check-sso",
+            checkLoginIframe: false, // <--- CRITICAL FIX FOR TIMEOUT ERROR
+            enableLogging: true
+        }).then((authenticated) => {
+            console.log("Keycloak initialized, authenticated:", authenticated);
+            setIsInitialised(true);
+            if (authenticated) {
+                updateUserFromToken();
+            }
+        }).catch((err) => {
+            console.error("Keycloak init failed", err);
+            setIsInitialised(true); // Allow app to load even if auth fails
+        });
 
         keycloak.onReady = () => setIsInitialised(true)
 
@@ -39,9 +50,14 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
             setLoggedInUser(undefined)
             setPlayerId(null)
         }
+        keycloak.onAuthSuccess = updateUserFromToken;
+        keycloak.onAuthLogout = () => setLoggedInUser(undefined);
+        keycloak.onAuthError = () => setLoggedInUser(undefined);
 
         keycloak.onTokenExpired = async () => {
             try {
+                await keycloak.updateToken(30);
+                updateUserFromToken();
                 await keycloak.updateToken(-1)
                 updateUserFromToken()
             } catch (err) {
@@ -50,13 +66,12 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         }
     }, [])
 
-    // --- Keycloak Helpers ---
     function login() {
         keycloak.login({redirectUri: `${window.location.origin}/profile`})
     }
 
     function isAuthenticated() {
-        return keycloak.token ? !isExpired(keycloak.token) : false
+        return !!keycloak.token && !isExpired(keycloak.token);
     }
 
     function updateUserFromToken() {
@@ -67,6 +82,9 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         const roles = keycloak.tokenParsed.realm_access?.roles ?? []
 
         setLoggedInUser({name, email, roles})
+        const name = keycloak.idTokenParsed.given_name || keycloak.idTokenParsed.preferred_username;
+        const email = keycloak.idTokenParsed.email;
+        const roles = keycloak.tokenParsed.realm_access?.roles ?? [];
 
         // Extract player ID from token
         // Option 1: Use 'sub' (subject) claim - most common for user ID
