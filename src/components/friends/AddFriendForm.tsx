@@ -23,31 +23,33 @@ export default function AddFriendForm() {
                 </div>
                 <h2 className="text-xl font-bold">Add Friend</h2>
             </div>
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
-                <input
-                    type="text"
-                    placeholder="Username (e.g. PlayerOne)"
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                    className="flex-1 bg-secondary/20 border border-primary/30 rounded-lg px-4 py-2 focus:outline-none focus:border-primary text-white"
-                    required
-                />
-                <div className="flex items-center gap-2 bg-secondary/20 border border-primary/30 rounded-lg px-3 py-2">
-                    <span className="text-muted-foreground">#</span>
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 items-stretch">
+                <div className="flex-1 relative">
+                    <input
+                        type="text"
+                        placeholder="Username (e.g. PlayerOne)"
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                        className="w-full bg-secondary/20 border border-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary text-white h-full"
+                        required
+                    />
+                </div>
+                <div className="flex items-center gap-2 bg-secondary/20 border border-primary/30 rounded-lg px-3 w-full sm:w-32">
+                    <span className="text-muted-foreground select-none">#</span>
                     <input
                         type="text"
                         placeholder="12345"
                         value={discriminator}
                         onChange={e => setDiscriminator(e.target.value)}
                         maxLength={5}
-                        className="w-20 bg-transparent focus:outline-none text-white"
+                        className="w-full bg-transparent focus:outline-none text-white py-3"
                         required
                     />
                 </div>
                 <button
                     type="submit"
                     disabled={isPending}
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-lg font-semibold transition-all flex items-center gap-2 disabled:opacity-50"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50 whitespace-nowrap py-3"
                 >
                     <Send size={18}/>
                     {isPending ? 'Sending...' : 'Send Request'}
