@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import AboutPage from "./pages/AboutPage.tsx";
+import LobbyPage from "./pages/LobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
@@ -16,9 +17,9 @@ import BasketPage from "./pages/BasketPage.tsx";
 import {BasketProvider} from "./context/BasketContext.tsx";
 import StorePage from "./pages/StorePage.tsx";
 import SuccessPage from "./pages/PaymentSucessPage.tsx";
+import FriendsPage from "./pages/FriendsPage.tsx";
 
 const queryClient = new QueryClient()
-
 
 function AppRoutes() {
     const location = useLocation();
@@ -32,6 +33,7 @@ function AppRoutes() {
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/friends" element={<PageWrapper><RouteGuard><FriendsPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/success" element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/store" element={<PageWrapper><RouteGuard><StorePage/></RouteGuard></PageWrapper>}/>
