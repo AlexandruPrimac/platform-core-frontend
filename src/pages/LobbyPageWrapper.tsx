@@ -1,23 +1,23 @@
 // pages/LobbyPageWrapper.tsx
-import { useEffect, useState, useContext } from 'react';
-import { useParams } from 'react-router-dom';
-import { LobbyPage } from './LobbyPage';
-import { getLobbyById } from '../services/lobbyService';
-import type { LobbyResponse } from '../model/lobbyResponse';
-import { getCurrentPlayerId } from '../services/playerService';
+import {useContext, useEffect, useState} from 'react';
+import {useParams} from 'react-router-dom';
+import {LobbyPage} from './LobbyPage';
+import {getLobbyById} from '../services/lobbyService';
+import type {LobbyResponse} from '../model/lobbyResponse';
+import {getCurrentPlayerId} from '../services/playerService';
 import SecurityContext from '../context/SecurityContext';
 
 // Import your GameInfo type
-import type { GameInfo } from '../model/game-info';
+import type {GameInfo} from '../model/game-info';
 
 export function LobbyPageWrapper() {
-    const { lobbyId } = useParams<{ lobbyId: string }>();
+    const {lobbyId} = useParams<{ lobbyId: string }>();
     const [lobbyData, setLobbyData] = useState<LobbyResponse | null>(null);
     const [gameInfo, setGameInfo] = useState<GameInfo | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const { isInitialised, isAuthenticated } = useContext(SecurityContext);
+    const {isInitialised, isAuthenticated} = useContext(SecurityContext);
     const currentPlayerId = getCurrentPlayerId();
 
     // Wait for Keycloak to initialize
@@ -25,7 +25,8 @@ export function LobbyPageWrapper() {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center">
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
+                    <div
+                        className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
                     <p className="text-slate-300">Initializing...</p>
                 </div>
             </div>
@@ -97,7 +98,8 @@ export function LobbyPageWrapper() {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center">
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
+                    <div
+                        className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
                     <p className="text-slate-300">Loading lobby...</p>
                 </div>
             </div>

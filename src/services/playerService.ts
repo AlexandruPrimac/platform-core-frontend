@@ -1,10 +1,10 @@
 import {keycloak} from "../context/SecurityContextProvider";
-import type {CreatePlayerRequest, Player} from "../model/player";
+import type {CreatePlayerRequest, Player, PlayerProfile} from "../model/player";
 import {api} from "./api";
 
 const API_BASE = "/api/players";
 
-export function mapPlayerResponse(data: any): Player {
+export function mapPlayerResponse(data: any): PlayerProfile {
     const info = data.playerInfoResponse || data;
 
     return {
@@ -49,13 +49,14 @@ export async function searchPlayers(query: string): Promise<Player[]> {
     const response = await api.get(`${API_BASE}/search?query=${encodeURIComponent(query)}`);
     return response.data.map(mapPlayerResponse);
 }
+
 export const playerApi = {
     getPlayerById: async (playerId: string): Promise<Player> => {
         const res = await api.get(`/api/players/${playerId}`)
 
         const backend = res.data
 
-        const player: Player = {
+        const player: PlayerProfile = {
             id: backend.id,
             name: backend.playerInfoResponse.name,
             discriminator: backend.playerInfoResponse.discriminator,

@@ -4,7 +4,6 @@ import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import AboutPage from "./pages/AboutPage.tsx";
-import LobbyPage from "./pages/LobbyPage.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/common/RouteGuard.tsx";
