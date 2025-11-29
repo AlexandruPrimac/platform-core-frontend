@@ -1,5 +1,5 @@
 import {Award, Brain, ChevronDown, Gamepad2, Shield, Target, TrendingUp, Users, Zap} from 'lucide-react'
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 import {useState} from 'react';
 
 
@@ -67,7 +67,7 @@ const platformFeatures = [
     },
     {
         icon: Gamepad2,
-        title: 'Extensible Platform',
+        title: 'Extensiblee Platform',
         description: 'Easy integration of new games through our documented API and SDK, with support for external game integration.',
     },
 ]

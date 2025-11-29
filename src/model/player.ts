@@ -10,6 +10,7 @@ export interface Player {
 
 export interface CreatePlayerRequest {
     name: string;
+    discriminator: string;
     email: string;
     avatarUrl: string;
     bio: string;

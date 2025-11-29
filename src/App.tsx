@@ -11,22 +11,34 @@ import {RouteGuard} from "./components/common/RouteGuard.tsx";
 import LibraryPage from "./pages/LibraryPage.tsx";
 import {AnimatePresence} from "framer-motion";
 import {PageWrapper} from "./components/common/PageWrapper.tsx";
+import GameSummaryPage from "./pages/GameSummaryPage.tsx";
+import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
+import BasketPage from "./pages/BasketPage.tsx";
+import {BasketProvider} from "./context/BasketContext.tsx";
+import StorePage from "./pages/StorePage.tsx";
+import SuccessPage from "./pages/PaymentSucessPage.tsx";
 import FriendsPage from "./pages/FriendsPage.tsx";
 
 const queryClient = new QueryClient()
 
 function AppRoutes() {
-    const location = useLocation(); // <-- Needed for AnimatePresence
+    const location = useLocation();
 
     return (
         <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageWrapper><HomePage/></PageWrapper>}/>
                 <Route path="/about" element={<PageWrapper><AboutPage/></PageWrapper>}/>
-                <Route path="/lobbyPage" element={<PageWrapper><LobbyPage/></PageWrapper>}/>
+                <Route path="/lobby/:lobbyId"
+                       element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
                 <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
                 <Route path="/library" element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/friends" element={<PageWrapper><RouteGuard><FriendsPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/success" element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/store" element={<PageWrapper><RouteGuard><StorePage/></RouteGuard></PageWrapper>}/>
+                <Route path="/game-summary/:id"
+                       element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
             </Routes>
         </AnimatePresence>
     )
@@ -36,10 +48,12 @@ function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <SecurityContextProvider>
-                <BrowserRouter>
-                    <AppRoutes/>
-                    <Toaster position="top-right" richColors closeButton/>
-                </BrowserRouter>
+                <BasketProvider>
+                    <BrowserRouter>
+                        <AppRoutes/>
+                        <Toaster position="top-right" richColors closeButton/>
+                    </BrowserRouter>
+                </BasketProvider>
             </SecurityContextProvider>
         </QueryClientProvider>
     )

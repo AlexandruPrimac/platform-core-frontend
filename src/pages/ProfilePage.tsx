@@ -79,9 +79,12 @@ export default function ProfilePage() {
         <div>
             <Navbar/>
             <main className="bg-transparent">
-                <div className="max-w-4xl mx-auto">
-                    <h1 className="text-center text-4xl sm:text-5xl font-bold text-balance mb-6">
-                        Choose Your Path
+                <div className="max-w-4xl mx-auto pt-25">
+                    <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
+                        <span
+                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                            Choose your path
+                        </span>
                     </h1>
                     <p className="text-center text-lg text-muted-foreground mb-12">
                         Welcome to BanditGames! Pick your role to start your journey.

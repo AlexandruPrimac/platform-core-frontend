@@ -1,4 +1,4 @@
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.tsx";
+import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 export default function Header() {
     const {ref, isVisible} = useScrollAnimation();
