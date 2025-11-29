@@ -4,7 +4,6 @@ import {Check, Clock, X} from "lucide-react";
 import {getPlayerById} from "../../services/playerService.ts";
 import type {Player} from "../../model/player.ts";
 
-// Helper component to fetch and display requester details
 function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: string }) {
     const [player, setPlayer] = useState<Player | null>(null);
     const {accept, decline} = useManageRequest();
@@ -13,7 +12,7 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
         getPlayerById(requesterId).then(setPlayer).catch(console.error);
     }, [requesterId]);
 
-    if (!player) return <div className="animate-pulse h-16 bg-white/5 rounded-xl"></div>;
+    if (!player) return <div className="animate-pulse h-20 bg-white/5 rounded-xl mb-2"></div>;
 
     return (
         <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:border-primary/30 transition-all">
@@ -23,9 +22,7 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
                 <div>
                     <div className="font-bold text-white flex items-center gap-1">
                         {player.name}
-                        <span className="text-muted-foreground text-sm">#{player.role}</span>
-                        {/* Note: Using role field as placeholder if discriminator isn't in Player model yet,
-                            ensure Player model has discriminator if you want to show it properly */}
+                        <span className="text-muted-foreground text-sm font-normal">#{player.discriminator}</span>
                     </div>
                     <div className="text-xs text-muted-foreground flex items-center gap-1">
                         <Clock size={12}/>
@@ -38,6 +35,7 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
                     onClick={() => accept.mutate(player.id)}
                     disabled={accept.isPending}
                     className="p-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500 hover:text-white transition-colors"
+                    title="Accept"
                 >
                     <Check size={18}/>
                 </button>
@@ -45,6 +43,7 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
                     onClick={() => decline.mutate(player.id)}
                     disabled={decline.isPending}
                     className="p-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500 hover:text-white transition-colors"
+                    title="Decline"
                 >
                     <X size={18}/>
                 </button>
@@ -56,13 +55,14 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
 export default function RequestList() {
     const {data: requests, isLoading} = useFriendRequests();
 
-    if (isLoading) return <div className="text-center p-4">Loading requests...</div>;
+    if (isLoading) return <div className="text-center p-4 text-muted-foreground">Loading requests...</div>;
     if (!requests || requests.length === 0) return null;
 
     return (
-        <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-muted-foreground uppercase text-sm tracking-wider">Pending
-                Requests</h3>
+        <div className="space-y-4 mt-8">
+            <h3 className="text-lg font-semibold text-primary uppercase text-sm tracking-wider">
+                Pending Requests ({requests.length})
+            </h3>
             <div className="space-y-2">
                 {requests.map(req => (
                     <RequestItem key={req.requesterId} requesterId={req.requesterId} sentAt={req.sentAt}/>
