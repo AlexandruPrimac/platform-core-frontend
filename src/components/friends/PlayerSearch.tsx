@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
-import { Search, UserPlus, Loader2 } from "lucide-react";
-import { searchPlayers } from "../../services/playerService";
-import { useSendFriendRequest } from "../../hooks/useFriends";
-import type { Player } from "../../model/player";
-import { useDebounce } from "../../hooks/useDebounce";
+import {useEffect, useState} from "react";
+import {Loader2, Search, UserPlus} from "lucide-react";
+import {searchPlayers} from "../../services/playerService";
+import {useSendFriendRequest} from "../../hooks/useFriends";
+import type {PlayerProfile} from "../../model/player";
+import {useDebounce} from "../../hooks/useDebounce";
 
 export default function PlayerSearch() {
     const [query, setQuery] = useState("");
-    const [results, setResults] = useState<Player[]>([]);
+    const [results, setResults] = useState<PlayerProfile[]>([]);
     const [isSearching, setIsSearching] = useState(false);
 
 
     const debouncedQuery = useDebounce(query, 300);
 
-    const { mutate: sendRequest, isPending } = useSendFriendRequest();
+    const {mutate: sendRequest, isPending} = useSendFriendRequest();
 
 
     useEffect(() => {
@@ -48,19 +48,20 @@ export default function PlayerSearch() {
                     onChange={(e) => setQuery(e.target.value)}
                     className="w-full bg-secondary/20 border border-primary/30 rounded-lg pl-10 pr-4 py-2 text-white focus:outline-none focus:border-accent transition-all"
                 />
-                <Search className="absolute left-3 top-2.5 text-muted-foreground w-4 h-4" />
+                <Search className="absolute left-3 top-2.5 text-muted-foreground w-4 h-4"/>
 
                 {/* Spinner inside the input bar */}
                 {isSearching && (
                     <div className="absolute right-3 top-2.5">
-                        <Loader2 className="w-4 h-4 text-accent animate-spin" />
+                        <Loader2 className="w-4 h-4 text-accent animate-spin"/>
                     </div>
                 )}
             </div>
 
             <div className="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
                 {results.map(player => (
-                    <div key={player.id} className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                    <div key={player.id}
+                         className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                         <div className="flex items-center gap-3">
                             <img
                                 src={player.avatarUrl || "/placeholder.svg"}
@@ -81,7 +82,7 @@ export default function PlayerSearch() {
                             className="p-2 text-primary hover:bg-primary/20 rounded-md transition-colors"
                             title="Add Friend"
                         >
-                            <UserPlus size={18} />
+                            <UserPlus size={18}/>
                         </button>
                     </div>
                 ))}

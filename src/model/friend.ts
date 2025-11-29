@@ -1,4 +1,5 @@
-import {Player} from "./player.ts";
+import type {Player} from "./player.ts";
+
 
 export interface FriendRequest {
     requesterId: string;
@@ -8,6 +9,7 @@ export interface FriendRequest {
 
 export interface SendFriendRequestDto {
     name: string;
-    discriminator: string;
+    discriminator?: string;
 }
+
 export type Friend = Player;

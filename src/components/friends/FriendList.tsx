@@ -33,18 +33,21 @@ export default function FriendList() {
                                         alt={friend.name}
                                         className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
                                     />
-                                    <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-[#0a0516]"></div>
+                                    <div
+                                        className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-[#0a0516]"></div>
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-white flex items-center gap-1">
                                         {friend.name}
-                                        <span className="text-xs text-muted-foreground font-normal">#{friend.discriminator}</span>
+                                        <span
+                                            className="text-xs text-muted-foreground font-normal">#{friend.discriminator}</span>
                                     </h3>
                                     <p className="text-xs text-muted-foreground truncate max-w-[150px]">{friend.bio || "Ready to play"}</p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div
+                                className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <button
                                     title="Invite to game"
                                     className="p-2 hover:bg-primary/20 rounded-lg text-primary transition-colors"
@@ -55,7 +58,7 @@ export default function FriendList() {
                                 {/* Direct Remove Button */}
                                 <button
                                     onClick={() => {
-                                        if(confirm("Are you sure you want to remove this friend?")) {
+                                        if (confirm("Are you sure you want to remove this friend?")) {
                                             removeFriend(friend.id);
                                         }
                                     }}

@@ -5,16 +5,11 @@ export interface Player {
     avatarUrl: string;
     bio: string;
     role: string;
+    discriminator?: string;
 }
 
-export interface PlayerProfile {
-    id: string;
-    name: string;
-    discriminator: string;
-    email: string;
-    avatarUrl: string;
-    bio: string;
-    role: string;
+export interface PlayerProfile extends Player {
+    discriminator?: string;
 }
 
 export interface CreatePlayerRequest {

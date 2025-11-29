@@ -2,10 +2,10 @@ import {useEffect, useState} from "react";
 import {useFriendRequests, useManageRequest} from "../../hooks/useFriends.ts";
 import {Check, Clock, X} from "lucide-react";
 import {getPlayerById} from "../../services/playerService.ts";
-import type {Player} from "../../model/player.ts";
+import type {PlayerProfile} from "../../model/player.ts";
 
 function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: string }) {
-    const [player, setPlayer] = useState<Player | null>(null);
+    const [player, setPlayer] = useState<PlayerProfile | null>(null);
     const {accept, decline} = useManageRequest();
 
     useEffect(() => {
@@ -15,7 +15,8 @@ function RequestItem({requesterId, sentAt}: { requesterId: string, sentAt: strin
     if (!player) return <div className="animate-pulse h-20 bg-white/5 rounded-xl mb-2"></div>;
 
     return (
-        <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:border-primary/30 transition-all">
+        <div
+            className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:border-primary/30 transition-all">
             <div className="flex items-center gap-4">
                 <img src={player.avatarUrl || "/placeholder.svg"} alt={player.name}
                      className="w-10 h-10 rounded-full object-cover border border-primary/30"/>

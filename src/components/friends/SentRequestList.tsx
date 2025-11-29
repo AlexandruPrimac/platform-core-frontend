@@ -2,11 +2,11 @@ import {useEffect, useState} from "react";
 import {useCancelRequest, useSentRequests} from "../../hooks/useFriends.ts";
 import {Clock, X} from "lucide-react";
 import {getPlayerById} from "../../services/playerService.ts";
-import type {Player} from "../../model/player.ts";
+import type {PlayerProfile} from "../../model/player.ts";
 
 
 function SentRequestItem({targetId, sentAt}: { targetId: string, sentAt: string }) {
-    const [player, setPlayer] = useState<Player | null>(null);
+    const [player, setPlayer] = useState<PlayerProfile | null>(null);
     const {mutate: cancel, isPending} = useCancelRequest();
 
     useEffect(() => {
