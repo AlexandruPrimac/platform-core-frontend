@@ -12,7 +12,7 @@ const features = [
     {
         icon: Users,
         title: 'Social Gaming',
-        description: 'Invite friends, build your network, and compete in tournaments with integrated social features.',
+        description: 'Find other players, make friends, build your network, and play together with integrated social features.',
     },
     {
         icon: TrendingUp,
@@ -44,7 +44,7 @@ const aiFeatures = [
     },
     {
         icon: Target,
-        title: 'Dynamic Difficulty',
+        title: 'Adaptive Difficulty',
         description: 'AI opponents automatically adjust their skill level based on your performance, ensuring challenging yet enjoyable gameplay.',
     },
     {
@@ -83,13 +83,15 @@ export default function KeyFeatures() {
 
     return (
         <section className="py-32 px-4 sm:px-6 lg:px-8 relative" id="features">
+
             <div className="max-w-6xl mx-auto relative z-10 space-y-6">
                 <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
-                            <span
-                                className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
-                               About us
-                            </span>
+                    <span
+                        className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                        About us
+                    </span>
                 </h1>
+
                 {/* First Question - Why Choose BanditGames */}
                 <div className="text-center">
                     <button
@@ -114,10 +116,7 @@ export default function KeyFeatures() {
                 </div>
 
                 <div
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                        isOpen1 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
+                    className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen1 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}`}>
                     <div ref={ref1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8">
                         {features.map((feature, index) => {
                             const Icon = feature.icon
@@ -150,10 +149,8 @@ export default function KeyFeatures() {
 
                 {/* Second Question - AI & Machine Learning */}
                 <div className="text-center">
-                    <button
-                        onClick={() => setIsOpen2(!isOpen2)}
-                        className="group inline-flex items-center gap-3 liquid-glass rounded-2xl px-8 py-6 hover:border-purple-400/80 transition-all hover:shadow-lg hover:shadow-purple-500/10 w-full max-w-3xl mx-auto"
-                    >
+                    <button onClick={() => setIsOpen2(!isOpen2)}
+                            className="group inline-flex items-center gap-3 liquid-glass rounded-2xl px-8 py-6 hover:border-purple-400/80 transition-all hover:shadow-lg hover:shadow-purple-500/10 w-full max-w-3xl mx-auto">
                         <div className="flex-1 text-left">
                             <h2 className="text-3xl md:text-4xl font-bold text-balance">
                                 How Does Our <span className="text-purple-400">AI</span> Work?
@@ -172,10 +169,7 @@ export default function KeyFeatures() {
                 </div>
 
                 <div
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                        isOpen2 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
+                    className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen2 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}`}>
                     <div ref={ref2} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8">
                         {aiFeatures.map((feature, index) => {
                             const Icon = feature.icon
@@ -208,9 +202,8 @@ export default function KeyFeatures() {
 
                 {/* Third Question - Platform Technology */}
                 <div className="text-center">
-                    <button
-                        onClick={() => setIsOpen3(!isOpen3)}
-                        className="group inline-flex items-center gap-3 liquid-glass rounded-2xl px-8 py-6 hover:border-purple-400/80 transition-all hover:shadow-lg hover:shadow-purple-500/10 w-full max-w-3xl mx-auto"
+                    <button onClick={() => setIsOpen3(!isOpen3)}
+                            className="group inline-flex items-center gap-3 liquid-glass rounded-2xl px-8 py-6 hover:border-purple-400/80 transition-all hover:shadow-lg hover:shadow-purple-500/10 w-full max-w-3xl mx-auto"
                     >
                         <div className="flex-1 text-left">
                             <h2 className="text-3xl md:text-4xl font-bold text-balance">
@@ -230,10 +223,7 @@ export default function KeyFeatures() {
                 </div>
 
                 <div
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                        isOpen3 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
+                    className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen3 ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}`}>
                     <div ref={ref3} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8">
                         {platformFeatures.map((feature, index) => {
                             const Icon = feature.icon

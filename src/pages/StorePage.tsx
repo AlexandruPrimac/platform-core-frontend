@@ -1,6 +1,6 @@
 import {useMemo, useState} from "react"
 import {Gamepad2, ShoppingCart, Sparkles} from "lucide-react"
-import {useAddToBasket, useGames} from "../hooks/storeHooks"
+import {useAddToBasket, useGames} from "../hooks/useStore.ts"
 import {toast} from "sonner"
 import Navbar from "../components/common/Navbar"
 import Footer from "../components/common/Footer"

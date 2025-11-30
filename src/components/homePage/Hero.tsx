@@ -11,9 +11,8 @@ export default function Hero() {
             <div
                 className="absolute top-1/2 left-1/2 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
 
-            <div className={`max-w-6xl mx-auto relative z-10 transition-all duration-1000 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}>
+            <div
+                className={`max-w-6xl mx-auto relative z-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                 <div className="text-center">
                     {/* Badge */}
                     <div

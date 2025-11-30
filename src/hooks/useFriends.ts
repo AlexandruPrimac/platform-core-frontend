@@ -12,6 +12,9 @@ import {
 import type {SendFriendRequestDto} from "../model/friend.ts";
 import {toast} from "sonner";
 
+/**
+ * Fetches user's friends list
+ */
 export function useFriends() {
     return useQuery({
         queryKey: ['friends'],
@@ -19,6 +22,9 @@ export function useFriends() {
     });
 }
 
+/**
+ * Fetches pending friend requests (received)
+ */
 export function useFriendRequests() {
     return useQuery({
         queryKey: ['friendRequests'],
@@ -27,6 +33,9 @@ export function useFriendRequests() {
     });
 }
 
+/**
+ * Fetches sent friend requests
+ */
 export function useSentRequests() {
     return useQuery({
         queryKey: ['sentRequests'],
@@ -35,6 +44,9 @@ export function useSentRequests() {
     });
 }
 
+/**
+ * Cancels a sent friend request
+ */
 export function useCancelRequest() {
     const queryClient = useQueryClient();
     return useMutation({
@@ -47,6 +59,9 @@ export function useCancelRequest() {
     });
 }
 
+/**
+ * Sends a friend request to another player
+ */
 export function useSendFriendRequest() {
     const queryClient = useQueryClient();
     return useMutation({
@@ -61,6 +76,9 @@ export function useSendFriendRequest() {
     });
 }
 
+/**
+ * Accepts or declines friend requests
+ */
 export function useManageRequest() {
     const queryClient = useQueryClient();
 
@@ -86,6 +104,9 @@ export function useManageRequest() {
     return {accept, decline};
 }
 
+/**
+ * Removes a friend from friends list
+ */
 export function useRemoveFriend() {
     const queryClient = useQueryClient();
     return useMutation({

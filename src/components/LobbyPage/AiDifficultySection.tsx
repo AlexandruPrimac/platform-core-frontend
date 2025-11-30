@@ -1,6 +1,5 @@
 import type {Difficulty} from "../../model/lobby.ts";
 
-// ============= AiDifficultySection =============
 interface AiDifficultySectionProps {
     difficulty: Difficulty | null
     onChangeDifficulty: (value: Difficulty) => void

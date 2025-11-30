@@ -1,14 +1,18 @@
-// src/models/Basket.ts
-
+/**
+ * Represents a single item in the shopping basket
+ */
 export interface BasketItem {
-    gameId: string;      // UUID of the game
-    name: string;        // Game name
-    price: number;       // Game price (from catalog)
-    iconUrl?: string;    // Optional: icon image URL
+    gameId: string;
+    name: string;
+    price: number;
+    iconUrl?: string;
 }
 
+/**
+ * Represents the user's shopping basket
+ */
 export interface Basket {
-    basketId: string;  // Change from "id" to "basketId"
+    basketId: string;
     items: BasketItem[];
     totalPrice: number;
     status?: "OPEN" | "CHECKED_OUT";

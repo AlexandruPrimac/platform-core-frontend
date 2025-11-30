@@ -4,6 +4,7 @@ import {api} from "./api";
 
 const API_BASE = "/api/players";
 
+/** Maps backend player response to frontend Player model */
 export function mapPlayerResponse(data: any): PlayerProfile {
     const info = data.playerInfoResponse || data;
 
@@ -18,6 +19,7 @@ export function mapPlayerResponse(data: any): PlayerProfile {
     };
 }
 
+/** Gets the currently authenticated player's ID from Keycloak token */
 export function getCurrentPlayerId(): string {
     if (!keycloak.authenticated) {
         throw new Error("User not authenticated");
@@ -29,6 +31,7 @@ export function getCurrentPlayerId(): string {
     return id;
 }
 
+/** Creates a new player profile */
 export async function createPlayer(request: CreatePlayerRequest): Promise<Player> {
     if (!keycloak.token) throw new Error("User not authenticated");
 
@@ -39,21 +42,26 @@ export async function createPlayer(request: CreatePlayerRequest): Promise<Player
     return mapPlayerResponse(response.data);
 }
 
+/** Fetches player by ID */
 export async function getPlayerById(id: string): Promise<Player> {
     const response = await api.get(`${API_BASE}/${id}`);
     return mapPlayerResponse(response.data);
 }
 
+/** Searches for players by name or discriminator */
 export async function searchPlayers(query: string): Promise<Player[]> {
     if (!query || query.length < 2) return [];
     const response = await api.get(`${API_BASE}/search?query=${encodeURIComponent(query)}`);
     return response.data.map(mapPlayerResponse);
 }
 
+/**
+ * Alternative player API with manual mapping
+ */
 export const playerApi = {
+    /** Fetches player by ID with manual response mapping */
     getPlayerById: async (playerId: string): Promise<Player> => {
         const res = await api.get(`/api/players/${playerId}`)
-
         const backend = res.data
 
         const player: PlayerProfile = {

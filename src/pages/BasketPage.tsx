@@ -1,5 +1,5 @@
 import {useBasketContext} from "../context/BasketContext"
-import {useBasket, useClearBasket, useRemoveFromBasket} from "../hooks/storeHooks"
+import {useBasket, useClearBasket, useRemoveFromBasket} from "../hooks/useStore.ts"
 import {PaymentApi} from "../services/paymentService"
 import Footer from "../components/common/Footer"
 import Navbar from "../components/common/Navbar"

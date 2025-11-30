@@ -1,11 +1,14 @@
 import {useEffect, useRef, useState} from "react";
 
+/**
+ * Triggers animation when element scrolls into viewport
+ */
 export function useScrollAnimation(options = {}) {
     const ref = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        if (!ref.current) return; // Wait until element is actually in DOM
+        if (!ref.current) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -15,8 +18,8 @@ export function useScrollAnimation(options = {}) {
                 }
             },
             {
-                threshold: 0,      // detect even 1px of visibility
-                rootMargin: "0px", // no shrinking viewport
+                threshold: 0,
+                rootMargin: "0px",
                 ...options,
             }
         );

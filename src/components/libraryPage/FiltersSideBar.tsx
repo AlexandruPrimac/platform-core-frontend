@@ -36,9 +36,10 @@ export default function FilterSidebar({
                         <h2 className="text-lg font-semibold text-white">Filters</h2>
                         {activeFiltersCount > 0 && (
                             <span className="bg-purple-600 text-white text-xs px-2 py-1 rounded-full">
-                {activeFiltersCount}
-              </span>
+                                {activeFiltersCount}
+                            </span>
                         )}
+
                     </div>
                     {activeFiltersCount > 0 && (
                         <button

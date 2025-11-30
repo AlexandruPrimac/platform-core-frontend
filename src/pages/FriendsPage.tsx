@@ -4,14 +4,15 @@ import AddFriendForm from "../components/friendsPage/AddFriendForm.tsx";
 import PlayerSearch from "../components/friendsPage/PlayerSearch.tsx";
 import RequestList from "../components/friendsPage/RequestList.tsx";
 import FriendList from "../components/friendsPage/FriendList.tsx";
-import SentRequestList from "../components/friendsPage/SentRequestList.tsx"; // NEW IMPORT
+import SentRequestList from "../components/friendsPage/SentRequestList.tsx";
 
 export default function FriendsPage() {
     return (
         <div className="min-h-screen bg-background">
             <Navbar/>
+
             <main className="flex-grow pt-24 px-4 sm:px-6 lg:px-8 pb-12">
-                <div className="max-w-6xl mx-auto space-y-8"> {/* Increased max-width */}
+                <div className="max-w-6xl mx-auto space-y-8">
                     <div>
                         <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
                             <span
@@ -34,15 +35,15 @@ export default function FriendsPage() {
                         {/* Right Column: Management (7 cols) */}
                         <div className="md:col-span-7 space-y-8">
                             <RequestList/>
-                            <SentRequestList/> {/* NEW COMPONENT */}
+                            <SentRequestList/>
                         </div>
                     </div>
-
                     <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"/>
 
                     <FriendList/>
                 </div>
             </main>
+
             <Footer/>
         </div>
     );

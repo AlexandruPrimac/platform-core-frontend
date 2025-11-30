@@ -4,17 +4,17 @@ import Navbar from "../components/common/Navbar.tsx"
 import Footer from "../components/common/Footer.tsx"
 import type {GameInfo} from "../model/game-info.ts"
 import type {Difficulty, LobbyMode} from "../model/lobby.ts"
-import {LobbyStep} from "../components/newLobbyPage/LobbyStep.tsx"
-import {AiDifficultySection} from "../components/newLobbyPage/AiDifficultySection.tsx"
-import {MultiplayerSection} from "../components/newLobbyPage/MultiplayerSection.tsx"
+import {LobbyStep} from "../components/LobbyPage/LobbyStep.tsx"
+import {AiDifficultySection} from "../components/LobbyPage/AiDifficultySection.tsx"
+import {MultiplayerSection} from "../components/LobbyPage/MultiplayerSection.tsx"
 import {useLobbyWebSocket} from "../hooks/useLobbyWebSocket.ts"
 import {getCurrentPlayerId} from "../services/playerService.ts"
 import {keycloak} from "../context/SecurityContextProvider"
-import {LobbyHeader} from "../components/newLobbyPage/LobbyHeader.tsx";
-import {LobbyGameInfo} from "../components/newLobbyPage/LobbyGameInfo.tsx";
-import {LobbyPlayerWaiting} from "../components/newLobbyPage/LobbyPlayerWaiting.tsx";
-import {LobbyModeSelection} from "../components/newLobbyPage/LobbyModeSelection.tsx";
-import {LobbyStartSection} from "../components/newLobbyPage/LobbyStartSection.tsx";
+import {LobbyHeader} from "../components/LobbyPage/LobbyHeader.tsx";
+import {LobbyGameInfo} from "../components/LobbyPage/LobbyGameInfo.tsx";
+import {LobbyPlayerWaiting} from "../components/LobbyPage/LobbyPlayerWaiting.tsx";
+import {LobbyModeSelection} from "../components/LobbyPage/LobbyModeSelection.tsx";
+import {LobbyStartSection} from "../components/LobbyPage/LobbyStartSection.tsx";
 import {toast} from "sonner";
 
 interface LobbyPageProps {

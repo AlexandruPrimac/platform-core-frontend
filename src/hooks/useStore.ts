@@ -3,20 +3,18 @@ import {useEnsureBasket} from "./useEnsureBasket.ts";
 import {storeService} from "../services/storeService.ts";
 import {basketService} from "../services/basketService.ts";
 
-
+/**
+ * Fetches all available games from the store catalog
+ */
 export const useGames = () =>
     useQuery({
         queryKey: ["games"],
         queryFn: storeService.getAllGames,
     });
 
-export const useGame = (gameId: string) =>
-    useQuery({
-        queryKey: ["game", gameId],
-        queryFn: () => storeService.getGameById(gameId),
-        enabled: !!gameId,
-    });
-
+/**
+ * Fetches basket details by ID
+ */
 export const useBasket = (basketId: string) =>
     useQuery({
         queryKey: ["basket", basketId],
@@ -24,6 +22,9 @@ export const useBasket = (basketId: string) =>
         enabled: !!basketId,
     });
 
+/**
+ * Adds a game to the basket. Creates basket if it doesn't exist.
+ */
 export const useAddToBasket = () => {
     const qc = useQueryClient();
     const ensureBasket = useEnsureBasket();
@@ -52,7 +53,9 @@ export const useAddToBasket = () => {
     });
 };
 
-
+/**
+ * Removes a game from the basket
+ */
 export const useRemoveFromBasket = (basketId: string) => {
     const qc = useQueryClient();
 
@@ -67,7 +70,9 @@ export const useRemoveFromBasket = (basketId: string) => {
     });
 };
 
-
+/**
+ * Clears all items from the basket
+ */
 export const useClearBasket = (basketId: string) => {
     const qc = useQueryClient();
 

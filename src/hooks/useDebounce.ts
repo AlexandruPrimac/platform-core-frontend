@@ -1,5 +1,9 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
+/**
+ * Delays updating a value until after a specified delay.
+ * Useful for search inputs to avoid excessive API calls.
+ */
 export function useDebounce<T>(value: T, delay: number): T {
     const [debouncedValue, setDebouncedValue] = useState(value);
 
@@ -7,7 +11,6 @@ export function useDebounce<T>(value: T, delay: number): T {
         const handler = setTimeout(() => {
             setDebouncedValue(value);
         }, delay);
-
 
         return () => {
             clearTimeout(handler);

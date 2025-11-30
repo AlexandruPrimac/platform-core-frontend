@@ -1,4 +1,3 @@
-import './App.css'
 import {Toaster} from "sonner";
 import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";

@@ -4,7 +4,7 @@ import {useContext, useEffect, useRef, useState} from "react"
 import SecurityContext from "../../context/SecurityContext.ts"
 import {keycloak} from "../../context/SecurityContextProvider.tsx"
 import {useBasketContext} from "../../context/BasketContext.tsx"
-import {useBasket} from "../../hooks/storeHooks.ts"
+import {useBasket} from "../../hooks/useStore.ts"
 import {usePlayer} from "../../hooks/usePlayer.ts"
 
 export default function Navbar() {

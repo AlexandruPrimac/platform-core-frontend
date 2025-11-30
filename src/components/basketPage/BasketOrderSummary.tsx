@@ -20,10 +20,7 @@ export default function BasketOrderSummary({
 
     return (
         <div
-            className={`h-fit transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-        >
+            className={`h-fit transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             <div className="glass-effect border-2 border-primary/30 rounded-2xl p-8 sticky top-24 shadow-xl">
 
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">

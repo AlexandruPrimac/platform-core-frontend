@@ -1,7 +1,9 @@
 import {useBasketContext} from "../context/BasketContext";
 import {basketService} from "../services/basketService.ts";
 
-
+/**
+ * Ensures a basket exists for the user. Creates one if needed.
+ */
 export const useEnsureBasket = () => {
     const {basketId, setBasketId} = useBasketContext();
 
