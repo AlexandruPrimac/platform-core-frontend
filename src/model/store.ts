@@ -6,7 +6,6 @@ export interface StoreCatalogEntry {
     name: string;
     description: string;
     price: number;
-    imageUrl: string;
     genre: string;
     rules?: string;
     iconUrl?: string;

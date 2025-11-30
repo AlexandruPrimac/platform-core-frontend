@@ -35,7 +35,7 @@ export default function StoreGameModal({game, isAddingToCart, onClose, onAddToCa
 
                 <div className="flex flex-col md:flex-row">
                     {/* Game Image */}
-                    <div className="md:w-2/5 relative overflow-hidden">
+                    <div className="md:w-3/5  relative overflow-hidden">
                         <div
                             className="aspect-[3/4] md:aspect-auto md:h-full relative bg-gradient-to-br from-primary/10 to-accent/10"
                             style={{
@@ -43,7 +43,7 @@ export default function StoreGameModal({game, isAddingToCart, onClose, onAddToCa
                             }}
                         >
                             <img
-                                src={game.imageUrl || "/placeholder.svg?height=600&width=400&query=game"}
+                                src={game.iconUrl}
                                 alt={game.name}
                                 className="w-full h-full object-cover"
                                 style={{

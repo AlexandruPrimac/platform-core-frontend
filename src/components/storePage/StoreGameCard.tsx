@@ -29,9 +29,9 @@ export default function StoreGameCard({
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
         >
-            <div className="relative h-56 overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
+            <div className="relative h-75 overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
                 <img
-                    src={game.imageUrl || "/placeholder.svg?height=224&width=320&query=game"}
+                    src={game.iconUrl || "/placeholder.svg?height=224&width=320&query=game"}
                     alt={game.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
