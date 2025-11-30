@@ -84,6 +84,12 @@ export default function KeyFeatures() {
     return (
         <section className="py-32 px-4 sm:px-6 lg:px-8 relative" id="features">
             <div className="max-w-6xl mx-auto relative z-10 space-y-6">
+                <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
+                            <span
+                                className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                               About us
+                            </span>
+                </h1>
                 {/* First Question - Why Choose BanditGames */}
                 <div className="text-center">
                     <button

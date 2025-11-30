@@ -13,10 +13,13 @@ export default function FriendsPage() {
             <main className="flex-grow pt-24 px-4 sm:px-6 lg:px-8 pb-12">
                 <div className="max-w-6xl mx-auto space-y-8"> {/* Increased max-width */}
                     <div>
-                        <h1 className="text-4xl font-bold bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent mb-2">
-                            Social Hub
+                        <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
+                            <span
+                                className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                                Social Hub
+                            </span>
                         </h1>
-                        <p className="text-muted-foreground">
+                        <p className="text-muted-foreground text-center">
                             Connect with other players, manage requests, and build your squad.
                         </p>
                     </div>
@@ -24,7 +27,7 @@ export default function FriendsPage() {
                     <div className="grid md:grid-cols-12 gap-8">
                         {/* Left Column: Find Friends (5 cols) */}
                         <div className="md:col-span-5 space-y-6">
-                            <PlayerSearch />
+                            <PlayerSearch/>
                             <AddFriendForm/>
                         </div>
 
@@ -35,7 +38,7 @@ export default function FriendsPage() {
                         </div>
                     </div>
 
-                    <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                    <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"/>
 
                     <FriendList/>
                 </div>
