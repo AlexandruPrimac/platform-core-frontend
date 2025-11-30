@@ -7,8 +7,8 @@ import ProfileView from "../components/profilePage/ProfileView";
 import SecurityContext from "../context/SecurityContext";
 import {useCreatePlayer, usePlayer} from "../hooks/usePlayer";
 import type {CreatePlayerRequest} from "../model/player.ts";
-import LoadingState from "../components/profilePage/LoadingState.tsx";
-import EmptyState from "../components/profilePage/EmptyState.tsx";
+import LoadingState from "../components/common/LoadingState.tsx";
+import EmptyState from "../components/common/EmptyState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
 
 type RoleType = "player" | "developer" | "no_role";
@@ -90,7 +90,7 @@ export default function ProfilePage() {
         return (
             <div>
                 <Navbar/>
-                <main className="bg-transparent min-h-screen py-12 px-4">
+                <main className="min-h-screen bg-background">
                     <ProfileView
                         playerData={playerData}
                         selectedRole={selectedRole}

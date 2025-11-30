@@ -1,5 +1,5 @@
-import Navbar from "../common/Navbar";
-import Footer from "../common/Footer";
+import Navbar from "./Navbar.tsx";
+import Footer from "./Footer.tsx";
 
 interface EmptyStateProps {
     message?: string;

@@ -98,7 +98,7 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
     );
 
     return (
-        <div className="bg-transparent">
+        <div className="min-h-screen bg-background">
 
             <Navbar/>
 

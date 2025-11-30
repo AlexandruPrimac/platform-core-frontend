@@ -4,6 +4,7 @@ import {useAddToBasket, useGames} from "../hooks/storeHooks"
 import {toast} from "sonner"
 import Navbar from "../components/common/Navbar"
 import Footer from "../components/common/Footer"
+import LoadingState from "../components/common/LoadingState"
 import type {StoreCatalogEntry} from "../model/store"
 import StoreSearchBar from "../components/storePage/StoreSearchBar.tsx"
 import StoreGenreFilters from "../components/storePage/filters/StoreGenreFilters.tsx"
@@ -86,26 +87,11 @@ export default function StorePage() {
 
     // Loading state
     if (isLoading) {
-        return (
-            <div className="min-h-screen bg-background">
-                <Navbar/>
-                <main className="max-w-7xl mx-auto px-4 pt-24 pb-12">
-                    <div className="flex flex-col items-center justify-center py-24 gap-4">
-                        <div className="relative">
-                            <div
-                                className="w-16 h-16 border-4 border-primary/30 border-t-primary rounded-full animate-spin"/>
-                            <Gamepad2
-                                className="w-8 h-8 text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
-                        </div>
-                        <p className="text-muted-foreground animate-pulse">Loading amazing games...</p>
-                    </div>
-                </main>
-            </div>
-        )
+        return <LoadingState message="Loading amazing games..."/>
     }
 
     return (
-        <div className="bg-transparent">
+        <div className="min-h-screen bg-background">
             <Navbar/>
 
             {/* Hero Section */}
@@ -236,61 +222,3 @@ export default function StorePage() {
         </div>
     )
 }
-
-// Add custom keyframe animations
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes modalSlideIn {
-        from {
-            opacity: 0;
-            transform: scale(0.95) translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-    }
-    
-    @keyframes imageSlideIn {
-        from {
-            opacity: 0;
-            transform: translateX(-30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    
-    @keyframes imageZoom {
-        from {
-            transform: scale(1.1);
-        }
-        to {
-            transform: scale(1);
-        }
-    }
-    
-    @keyframes contentSlideIn {
-        from {
-            opacity: 0;
-            transform: translateX(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    
-    @keyframes fadeSlideUp {
-        from {
-            opacity: 0;
-            transform: translateY(15px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-`;
-document.head.appendChild(style);

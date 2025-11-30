@@ -7,7 +7,7 @@ export default function HomePage() {
     // const [searchQuery, setSearchQuery] = useState('')
 
     return (
-        <main className="bg-transparent">
+        <main className="min-h-screen bg-background">
             <Navbar/>
             <Hero/>
             <CallToAction/>

@@ -5,7 +5,7 @@ import Footer from "../components/common/Footer.tsx";
 
 export default function AboutPage() {
     return (
-        <main className="bg-transparent">
+        <main className="min-h-screen bg-background">
             <Navbar/>
             <KeyFeatures/>
             <CallToAction/>

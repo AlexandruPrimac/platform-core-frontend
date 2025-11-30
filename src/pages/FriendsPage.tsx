@@ -8,7 +8,7 @@ import SentRequestList from "../components/friendsPage/SentRequestList.tsx"; // 
 
 export default function FriendsPage() {
     return (
-        <div className="min-h-screen flex flex-col bg-transparent">
+        <div className="min-h-screen bg-background">
             <Navbar/>
             <main className="flex-grow pt-24 px-4 sm:px-6 lg:px-8 pb-12">
                 <div className="max-w-6xl mx-auto space-y-8"> {/* Increased max-width */}
