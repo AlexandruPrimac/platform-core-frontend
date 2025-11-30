@@ -72,7 +72,7 @@ export default function EnhancedLibraryPage() {
     }, [games])
 
     return (
-        <div className="bg-transparent">
+        <div className="min-h-screen bg-background">
             <Navbar/>
             <LibraryHeader
                 searchTerm={searchTerm}

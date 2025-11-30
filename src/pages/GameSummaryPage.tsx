@@ -25,7 +25,7 @@ export default function GameSummaryPage() {
     const gameData = MOCK_GAME_DATA
 
     return (
-        <main className="bg-transparent">
+        <main className="min-h-screen bg-background">
             <Navbar/>
             <div className="max-w-2xl mx-auto px-4 pt-30">
                 <GameSummaryHeader

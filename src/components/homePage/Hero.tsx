@@ -1,5 +1,6 @@
 import {Play, Sparkles} from 'lucide-react'
 import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
+import {Link} from "react-router-dom";
 
 export default function Hero() {
     const {ref, isVisible} = useScrollAnimation()
@@ -26,8 +27,8 @@ export default function Hero() {
                         Play Board Games{' '}
                         <span
                             className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
-              Powered by AI
-            </span>
+                            Powered by AI
+                        </span>
                     </h1>
 
                     {/* Subheading */}
@@ -38,11 +39,12 @@ export default function Hero() {
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-                        <button
+                        <Link
+                            to="/library"
                             className="px-8 py-3 bg-purple-500 text-white font-semibold rounded-lg flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-purple-500/50 transition-all hover:scale-105">
                             <Play size={20}/>
                             Start Playing
-                        </button>
+                        </Link>
                         <button
                             className="px-8 py-3 border border-blue-400/50 text-blue-400 rounded-lg font-semibold hover:bg-blue-500/10 transition-colors">
                             Watch Demo

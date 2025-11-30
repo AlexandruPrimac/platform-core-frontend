@@ -1,22 +1,26 @@
 import {useContext, useEffect, useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import RoleSelection from "../components/profilePage/RoleSelection";
-import InfoText from "../components/profilePage/Info";
 import PlayerForm from "../components/profilePage/PlayerForm";
 import SetupProfileScreen from "../components/profilePage/SetupProfileScreen";
+import ProfileView from "../components/profilePage/ProfileView";
 import SecurityContext from "../context/SecurityContext";
-import {useCreatePlayer} from "../hooks/usePlayer";
+import {useCreatePlayer, usePlayer} from "../hooks/usePlayer";
 import type {CreatePlayerRequest} from "../model/player.ts";
+import LoadingState from "../components/common/LoadingState.tsx";
+import EmptyState from "../components/common/EmptyState.tsx";
+import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
 
 type RoleType = "player" | "developer" | "no_role";
 
 export default function ProfilePage() {
-    const {loggedInUser, isInitialised} = useContext(SecurityContext);
+    const {loggedInUser, isInitialised, playerId} = useContext(SecurityContext);
     const [selectedRole, setSelectedRole] = useState<RoleType>("no_role");
     const [submitted, setSubmitted] = useState(false);
+    const [viewMode, setViewMode] = useState<"view" | "edit">("view");
 
     const createPlayerMutation = useCreatePlayer();
+    const {data: playerData, isLoading: playerLoading} = usePlayer(playerId || "");
 
     // Set user role on load
     useEffect(() => {
@@ -49,55 +53,65 @@ export default function ProfilePage() {
 
         const payload: CreatePlayerRequest = {
             name: data.displayName,
-            email: loggedInUser.email, // use Keycloak email
-            avatarUrl: data.pfp || "", // optional
+            email: loggedInUser.email,
+            avatarUrl: data.pfp || "",
             bio: data.bio || "",
         };
 
         try {
             await createPlayerMutation.mutateAsync(payload);
             setSubmitted(true);
+            setViewMode("view");
         } catch (err: any) {
             console.error("Failed to create player:", err);
             alert(err.response?.data?.message || err.message || "Failed to create player");
         }
     };
 
+    const handleEditProfile = () => {
+        setViewMode("edit");
+    };
 
-    // Show PlayerForm if player role not submitted
-    if (selectedRole === "player" && !submitted) {
+    // Show PlayerForm if player role not submitted OR in edit mode
+    if (selectedRole === "player" && (!submitted || viewMode === "edit")) {
         return <PlayerForm onSubmit={handlePlayerFormSubmit}/>;
     }
 
-    // Show SetupProfileScreen for submitted players or developers
-    if (submitted && (selectedRole === "player" || selectedRole === "developer")) {
+    // Show profile view for players with existing data
+    if (submitted && selectedRole === "player" && viewMode === "view") {
+        if (playerLoading) {
+            return <LoadingState/>;
+        }
+
+        if (!playerData) {
+            return <EmptyState/>;
+        }
+
+        return (
+            <div>
+                <Navbar/>
+                <main className="min-h-screen bg-background">
+                    <ProfileView
+                        playerData={playerData}
+                        selectedRole={selectedRole}
+                        onEditClick={handleEditProfile}
+                    />
+                </main>
+                <Footer/>
+            </div>
+        );
+    }
+
+    // Show SetupProfileScreen for developers
+    if (submitted && selectedRole === "developer") {
         return <SetupProfileScreen selectedRole={selectedRole}/>;
     }
 
     // Default: show role selection for new users
     return (
-        <div>
-            <Navbar/>
-            <main className="bg-transparent">
-                <div className="max-w-4xl mx-auto pt-25">
-                    <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
-                        <span
-                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
-                            Choose your path
-                        </span>
-                    </h1>
-                    <p className="text-center text-lg text-muted-foreground mb-12">
-                        Welcome to BanditGames! Pick your role to start your journey.
-                    </p>
-
-                    <RoleSelection
-                        selectedRole={selectedRole === "no_role" ? null : selectedRole}
-                        onSelectRole={handleRoleSelect}
-                    />
-                    <InfoText/>
-                </div>
-            </main>
-            <Footer/>
-        </div>
+        <RoleSelectionView
+            selectedRole={selectedRole}
+            onSelectRole={handleRoleSelect}
+        />
     );
 }
