@@ -16,6 +16,8 @@ import {BasketProvider} from "./context/BasketContext.tsx";
 import StorePage from "./pages/StorePage.tsx";
 import SuccessPage from "./pages/PaymentSucessPage.tsx";
 import FriendsPage from "./pages/FriendsPage.tsx";
+import DeveloperDashboardPage from "./pages/DeveloperDashboardPage.tsx";
+import AdminDashboardPage from "./pages/AdminDashboardPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -35,8 +37,9 @@ function AppRoutes() {
                 <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/success" element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
                 <Route path="/store" element={<PageWrapper><RouteGuard><StorePage/></RouteGuard></PageWrapper>}/>
-                <Route path="/game-summary/:id"
-                       element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/game-summary/:id" element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/developer" element={<PageWrapper><RouteGuard><DeveloperDashboardPage/></RouteGuard></PageWrapper>}/>
+                <Route path="/admin" element={<PageWrapper><RouteGuard><AdminDashboardPage/></RouteGuard></PageWrapper>}/>
             </Routes>
         </AnimatePresence>
     )

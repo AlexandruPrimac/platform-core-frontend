@@ -1,4 +1,4 @@
-import {ChevronDown, LogIn, LogOut, ShoppingCart, User, Zap} from 'lucide-react'
+import {ChevronDown, Code2, LogIn, LogOut, Shield, ShoppingCart, User, Users, Zap} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {useContext, useEffect, useRef, useState} from "react"
 import SecurityContext from "../../context/SecurityContext.ts"
@@ -71,8 +71,9 @@ export default function Navbar() {
                         </Link>
                         <Link
                             to="/friends"
-                            className="text-foreground/70 hover:text-primary transition-colors"
+                            className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2"
                         >
+                            <Users size={18} />
                             Social
                         </Link>
                         <Link
@@ -145,6 +146,32 @@ export default function Navbar() {
                                             <User className="h-4 w-4"/>
                                             Profile
                                         </Link>
+
+                                        {/* Developer Link (Only if role present) */}
+                                        {player?.role === "developer" && (
+                                            <Link
+                                                to="/developer"
+                                                onClick={() => setIsDropdownOpen(false)}
+                                                className="flex items-center gap-3 px-4 py-2 text-sm text-foreground/70 hover:text-secondary hover:bg-secondary/10 transition-colors"
+                                            >
+                                                <Code2 className="h-4 w-4"/>
+                                                Developer Portal
+                                            </Link>
+                                        )}
+
+                                        {/* Admin Link (Only if role present) */}
+                                        {/* Note: Since 'role' is a single string in your current frontend model, this checks for admin-specific logic if needed later */}
+                                        {/* If you use multiple roles array, change condition to: player?.roles?.includes("admin") */}
+                                        {player?.role === "admin" && (
+                                            <Link
+                                                to="/admin"
+                                                onClick={() => setIsDropdownOpen(false)}
+                                                className="flex items-center gap-3 px-4 py-2 text-sm text-foreground/70 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                                            >
+                                                <Shield className="h-4 w-4"/>
+                                                Admin Console
+                                            </Link>
+                                        )}
 
                                         <div className="border-t border-border my-2"></div>
 
