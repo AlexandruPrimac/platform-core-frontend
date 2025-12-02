@@ -1,60 +1,82 @@
-import type {Difficulty} from "../../model/lobby.ts";
+import type { Difficulty } from "../../model/lobby.ts";
 
 interface AiDifficultySectionProps {
-    difficulty: Difficulty | null
-    onChangeDifficulty: (value: Difficulty) => void
+    difficulty: Difficulty | null;
+    onChangeDifficulty: (value: Difficulty) => void;
 }
 
 export function AiDifficultySection({
                                         difficulty,
                                         onChangeDifficulty,
                                     }: AiDifficultySectionProps) {
+
     const difficulties: {
-        label: string
-        value: Difficulty
-        description: string
+        label: string;
+        value: Difficulty;
+        description: string;
+        image: string;
     }[] = [
         {
             label: "Easy",
             value: "EASY",
             description: "Good for learning the rules.",
+            image: "/images/ai/easy.png",
         },
         {
-            label: "Normal",
-            value: "NORMAL",
-            description: "Balanced challenge for most players.",
+            label: "Medium",
+            value: "MEDIUM",
+            description: "Balanced for most players.",
+            image: "/images/ai/medium.png",
         },
         {
             label: "Hard",
             value: "HARD",
-            description: "Stronger AI, expects optimal play.",
+            description: "Strong AI, expects optimal play.",
+            image: "/images/ai/hard.png",
         },
-    ]
+        {
+            label: "Very Hard",
+            value: "VERY_HARD",
+            description: "Top-tier AI. Extremely punishing.",
+            image: "/images/ai/veryhard.png",
+        },
+    ];
 
     return (
         <div>
-            <h3 className="text-sm font-semibold mb-2 text-foreground">Choose difficulty</h3>
-            <p className="text-xs text-muted-foreground mb-4">
-                You can always come back and change this later.
-            </p>
+            <h3 className="text-sm font-semibold mb-3 text-foreground">
+                Select AI Difficulty
+            </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {difficulties.map((item) => (
                     <button
                         key={item.value}
                         type="button"
                         onClick={() => onChangeDifficulty(item.value)}
-                        className={`rounded-xl border px-3 py-3 text-left text-xs transition-all ${
+                        className={`rounded-xl border px-2 py-2 text-left text-xs transition-all flex gap-2 items-center ${
                             difficulty === item.value
-                                ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
+                                ? "border-primary bg-primary/10 shadow-md shadow-primary/20"
                                 : "border-border glass-effect hover:border-primary/50"
                         }`}
                     >
-                        <div className="font-semibold mb-1 text-foreground">{item.label}</div>
-                        <div className="text-muted-foreground">{item.description}</div>
+                        {/* AI Image */}
+                        <img
+                            src={item.image}
+                            alt={item.label}
+                            className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+                        />
+
+                        {/* Text */}
+                        <div className="flex flex-col">
+                            <div className="font-semibold text-foreground">{item.label}</div>
+                            <div className="text-muted-foreground text-[10px] leading-tight">
+                                {item.description}
+                            </div>
+                        </div>
                     </button>
                 ))}
             </div>
         </div>
-    )
+    );
 }
