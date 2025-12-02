@@ -31,15 +31,19 @@ docker-build:
     - docker:27-dind
 
   variables:
-    VITE_BACKEND_URL: "http://app_backend:8080"
-    VITE_API_URL: "http://app_backend:8080"
-    VITE_WS_URL: "ws://app_backend:8080/ws"
-    VITE_KC_URL: "http://idp_keycloak:8180"
+    # These URLs are used by the BROWSER, so they must use localhost
+    VITE_BACKEND_URL: "http://localhost:8080"
+    VITE_API_URL: "http://localhost:8080"
+    VITE_WS_URL: "ws://localhost:8080/ws"
+    VITE_KC_URL: "http://localhost:8180"
     VITE_KC_REALM: "platform-core"
     VITE_KC_CLIENT_ID: "react-client"
 
   script:
-    - echo "🔵 Using Vite ENV variables:"
+    - echo "Using Vite ENV variables:"
+    - echo "VITE_BACKEND_URL=$VITE_BACKEND_URL"
+    - echo "VITE_API_URL=$VITE_API_URL"
+    - echo "VITE_WS_URL=$VITE_WS_URL"
     - echo "VITE_KC_URL=$VITE_KC_URL"
     - echo "VITE_KC_REALM=$VITE_KC_REALM"
     - echo "VITE_KC_CLIENT_ID=$VITE_KC_CLIENT_ID"
