@@ -30,7 +30,6 @@ docker-build:
   services:
     - docker:27-dind
 
-  # These values are passed to Docker build → Vite build
   variables:
     VITE_BACKEND_URL: "http://app_backend:8080"
     VITE_API_URL: "http://app_backend:8080"
@@ -45,10 +44,8 @@ docker-build:
     - echo "VITE_KC_REALM=$VITE_KC_REALM"
     - echo "VITE_KC_CLIENT_ID=$VITE_KC_CLIENT_ID"
 
-    # Login to GitLab Registry
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
 
-    # Build docker image with Vite build arguments
     - docker build \
       --build-arg VITE_BACKEND_URL="$VITE_BACKEND_URL" \
       --build-arg VITE_API_URL="$VITE_API_URL" \
@@ -62,7 +59,6 @@ docker-build:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-
 
 # ------------------------
 # 3. SECURITY TEMPLATES
