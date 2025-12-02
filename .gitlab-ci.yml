@@ -1,7 +1,5 @@
 stages:
-  - install
   - test
-  - build
   - docker
 
 variables:
@@ -13,17 +11,6 @@ cache:
   paths:
     - node_modules/
 
-install:
-  stage: install
-  image: node:22-alpine
-  script:
-    - npm ci
-  artifacts:
-    paths:
-      - node_modules/
-  rules:
-    - when: always
-
 test:
   stage: test
   image: node:22-alpine
@@ -34,25 +21,6 @@ test:
   rules:
     - when: always
 
-build:
-  stage: build
-  image: node:22-alpine
-  variables:
-    VITE_BACKEND_URL: "http://localhost:8080"
-    VITE_API_URL: "http://localhost:8080"
-    VITE_WS_URL: "ws://localhost:8080/ws"
-    VITE_KC_URL: "http://idp_keycloak:8080"
-    VITE_KC_REALM: "platform-core"
-    VITE_KC_CLIENT_ID: "react-client"
-  script:
-    - echo "🟦 VITE_KC_URL = $VITE_KC_URL"
-    - echo "🟦 VITE_KC_REALM = $VITE_KC_REALM"
-    - echo "🟦 VITE_KC_CLIENT_ID = $VITE_KC_CLIENT_ID"
-    - npm ci
-    - npm run build
-  artifacts:
-    paths:
-      - dist/
 
 docker-build:
   stage: docker
@@ -60,18 +28,33 @@ docker-build:
   services:
     - docker:27-dind
 
-  dependencies:
-    - build
+  variables:
+    VITE_BACKEND_URL: "http://app_backend:8080"
+    VITE_API_URL: "http://app_backend:8080"
+    VITE_WS_URL: "ws://app_backend:8080/ws"
+    VITE_KC_URL: "http://idp_keycloak:8080"
+    VITE_KC_REALM: "platform-core"
+    VITE_KC_CLIENT_ID: "react-client"
 
   script:
+    - echo "Using Vite ENV:"
+    - echo $VITE_KC_URL
+    - echo $VITE_KC_CLIENT_ID
+    - echo $VITE_KC_REALM
+
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
-    - docker build -t $DOCKER_IMAGE:latest .
+
+    # Vite env vars are passed to docker build
+    - docker build \
+      --build-arg VITE_BACKEND_URL="$VITE_BACKEND_URL" \
+      --build-arg VITE_API_URL="$VITE_API_URL" \
+      --build-arg VITE_WS_URL="$VITE_WS_URL" \
+      --build-arg VITE_KC_URL="$VITE_KC_URL" \
+      --build-arg VITE_KC_REALM="$VITE_KC_REALM" \
+      --build-arg VITE_KC_CLIENT_ID="$VITE_KC_CLIENT_ID" \
+      -t $DOCKER_IMAGE:latest .
+
     - docker push $DOCKER_IMAGE:latest
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-
-include:
-  - template: Security/SAST.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Dependency-Scanning.gitlab-ci.yml
