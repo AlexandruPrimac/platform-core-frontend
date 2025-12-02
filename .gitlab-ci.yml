@@ -38,20 +38,18 @@ build:
   stage: build
   image: node:22-alpine
   variables:
-    VITE_BACKEND_URL: "http://app_backend:8080"
-    VITE_API_URL: "http://app_backend:8080"
-    VITE_WS_URL: "ws://app_backend:8080/ws"
-    VITE_KC_URL: "http://idp_keycloak:8080"
+    VITE_BACKEND_URL: "http://localhost:8080"
+    VITE_API_URL: "http://localhost:8080"
+    VITE_WS_URL: "ws://localhost:8080/ws"
+    VITE_KC_URL: "http://localhost:8180"
     VITE_KC_REALM: "platform-core"
     VITE_KC_CLIENT_ID: "react-client"
   script:
+    - echo "🟦 VITE_KC_URL = $VITE_KC_URL"
+    - echo "🟦 VITE_KC_REALM = $VITE_KC_REALM"
+    - echo "🟦 VITE_KC_CLIENT_ID = $VITE_KC_CLIENT_ID"
     - npm ci
     - npm run build
-  artifacts:
-    paths:
-      - dist/
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
 
 docker-build:
   stage: docker
