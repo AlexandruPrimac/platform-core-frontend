@@ -1,5 +1,5 @@
 import BasketItemComponent from "./BasketItem"
-import type {Basket, BasketItem} from "../../model/store.ts";
+import type {Basket, BasketItem} from "../../model/basket.ts";
 
 
 interface BasketItemsListProps {
