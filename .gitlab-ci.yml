@@ -34,7 +34,7 @@ docker-build:
     VITE_BACKEND_URL: "http://app_backend:8080"
     VITE_API_URL: "http://app_backend:8080"
     VITE_WS_URL: "ws://app_backend:8080/ws"
-    VITE_KC_URL: "http://idp_keycloak:8080"
+    VITE_KC_URL: "http://idp_keycloak:8180"
     VITE_KC_REALM: "platform-core"
     VITE_KC_CLIENT_ID: "react-client"
 
