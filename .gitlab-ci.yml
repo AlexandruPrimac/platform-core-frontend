@@ -7,13 +7,6 @@ stages:
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
   DOCKER_DRIVER: overlay2
-  # Vite environment variables
-  VITE_BACKEND_URL: "http://localhost:8080"
-  VITE_KC_URL: "http://localhost:8180"
-  VITE_KC_REALM: "platform-core"
-  VITE_KC_CLIENT_ID: "react-client"
-  VITE_API_URL: "http://localhost:8080"
-  VITE_WS_URL: "ws://localhost:8080/ws"
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
