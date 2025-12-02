@@ -1,16 +1,15 @@
 stages:
   - test
   - docker
+  - security
 
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
   DOCKER_DRIVER: overlay2
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-
+# ------------------------
+# 1. TEST STAGE
+# ------------------------
 test:
   stage: test
   image: node:22-alpine
@@ -22,12 +21,16 @@ test:
     - when: always
 
 
+# ------------------------
+# 2. DOCKER BUILD STAGE
+# ------------------------
 docker-build:
   stage: docker
   image: docker:27
   services:
     - docker:27-dind
 
+  # These values are passed to Docker build → Vite build
   variables:
     VITE_BACKEND_URL: "http://app_backend:8080"
     VITE_API_URL: "http://app_backend:8080"
@@ -37,14 +40,15 @@ docker-build:
     VITE_KC_CLIENT_ID: "react-client"
 
   script:
-    - echo "Using Vite ENV:"
-    - echo $VITE_KC_URL
-    - echo $VITE_KC_CLIENT_ID
-    - echo $VITE_KC_REALM
+    - echo "🔵 Using Vite ENV variables:"
+    - echo "VITE_KC_URL=$VITE_KC_URL"
+    - echo "VITE_KC_REALM=$VITE_KC_REALM"
+    - echo "VITE_KC_CLIENT_ID=$VITE_KC_CLIENT_ID"
 
+    # Login to GitLab Registry
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
 
-    # Vite env vars are passed to docker build
+    # Build docker image with Vite build arguments
     - docker build \
       --build-arg VITE_BACKEND_URL="$VITE_BACKEND_URL" \
       --build-arg VITE_API_URL="$VITE_API_URL" \
@@ -58,3 +62,12 @@ docker-build:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+
+
+# ------------------------
+# 3. SECURITY TEMPLATES
+# ------------------------
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Dependency-Scanning.gitlab-ci.yml
