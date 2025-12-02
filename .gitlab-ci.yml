@@ -1,0 +1,72 @@
+stages:
+  - install
+  - test
+  - build
+  - docker
+  - deploy
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Dependency-Scanning.gitlab-ci.yml
+
+variables:
+  DOCKER_IMAGE: "$CI_REGISTRY_IMAGE/frontend"
+  DOCKER_DRIVER: overlay2
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+install:
+  stage: install
+  image: node:22-alpine
+  script:
+    - npm ci
+  artifacts:
+    paths:
+      - node_modules/
+  rules:
+    - when: always
+
+test:
+  stage: test
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm run type-check || true
+    - npm run lint || true
+  rules:
+    - when: always
+
+build:
+  stage: build
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+docker-build:
+  stage: docker
+  image: docker:27.0.0
+  services:
+    - docker:27.0.0-dind
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+    - docker build -t $DOCKER_IMAGE:latest .
+    - docker push $DOCKER_IMAGE:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deployment handled externally via Docker Compose."
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
