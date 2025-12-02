@@ -5,6 +5,11 @@ stages:
   - docker
   - deploy
 
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Dependency-Scanning.gitlab-ci.yml
+
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE/frontend"
   DOCKER_DRIVER: overlay2
