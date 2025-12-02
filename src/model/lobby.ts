@@ -26,6 +26,7 @@ export interface LobbyEvent {
     lobbyId: string;
     status: LobbyStatus;
     lobbyMode: LobbyMode;
+    aiDifficulty: Difficulty
     ownerPlayerId: string;
     opponentPlayerId: string | null;
     redirectUrlForOwner: string | null;
@@ -49,4 +50,4 @@ export interface GameReadyEvent {
 }
 
 export type LobbyMode = "UNDECIDED" | "AI" | "MULTIPLAYER";
-export type Difficulty = "EASY" | "NORMAL" | "HARD";
+export type Difficulty = "EASY" | "MEDIUM" | "HARD" | "VERY_HARD";
