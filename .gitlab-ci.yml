@@ -3,7 +3,6 @@ stages:
   - test
   - build
   - docker
-  - deploy
 
 variables:
   DOCKER_IMAGE: "$CI_REGISTRY_IMAGE"
@@ -45,14 +44,25 @@ test:
 build:
   stage: build
   image: node:22-alpine
+  variables:
+    VITE_BACKEND_URL: "http://localhost:8080"
+    VITE_KC_URL: "http://localhost:8180"
+    VITE_KC_REALM: "platform-core"
+    VITE_KC_CLIENT_ID: "react-client"
+    VITE_API_URL: "http://localhost:8080"
+    VITE_WS_URL: "ws://localhost:8080/ws"
   script:
+    - echo "Building with Keycloak URL = $VITE_KC_URL"  # Debug line
     - npm ci
     - npm run build
+    - echo "Build complete, checking output..."  # Debug line
+    - ls -la dist/
   artifacts:
     paths:
       - dist/
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+
 
 docker-build:
   stage: docker
@@ -63,13 +73,6 @@ docker-build:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
     - docker build -t $DOCKER_IMAGE:latest .
     - docker push $DOCKER_IMAGE:latest
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-
-deploy:
-  stage: deploy
-  script:
-    - echo "Deployment handled externally via Docker Compose."
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
 
