@@ -50,6 +50,9 @@ build:
     - echo "🟦 VITE_KC_CLIENT_ID = $VITE_KC_CLIENT_ID"
     - npm ci
     - npm run build
+  artifacts:
+    paths:
+      - dist/
 
 docker-build:
   stage: docker
