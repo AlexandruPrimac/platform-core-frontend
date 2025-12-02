@@ -2,7 +2,6 @@ import {type JSX, useEffect, useState} from "react"
 import {useParams} from "react-router-dom"
 import Navbar from "../components/common/Navbar.tsx"
 import Footer from "../components/common/Footer.tsx"
-import type {GameInfo} from "../model/game-info.ts"
 import type {Difficulty, LobbyMode} from "../model/lobby.ts"
 import {LobbyStep} from "../components/LobbyPage/LobbyStep.tsx"
 import {AiDifficultySection} from "../components/LobbyPage/AiDifficultySection.tsx"
@@ -16,6 +15,7 @@ import {LobbyPlayerWaiting} from "../components/LobbyPage/LobbyPlayerWaiting.tsx
 import {LobbyModeSelection} from "../components/LobbyPage/LobbyModeSelection.tsx";
 import {LobbyStartSection} from "../components/LobbyPage/LobbyStartSection.tsx";
 import {toast} from "sonner";
+import type {GameInfo} from "../model/game.ts";
 
 interface LobbyPageProps {
     game: GameInfo;
@@ -40,8 +40,10 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
         isConnected,
         lobbyStatus,
         lobbyMode,
+        aiDifficulty: serverAiDifficulty,
         opponentJoined,
         setLobbyModeOnServer,
+        setAiDifficultyOnServer,
         startGameOnServer,
         joinLobbyOnServer
     } = useLobbyWebSocket({
@@ -68,6 +70,12 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
         if (lobbyMode) setMode(lobbyMode);
     }, [lobbyMode]);
 
+    useEffect(() => {
+        // Sync local difficulty state with server
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (serverAiDifficulty) setDifficulty(serverAiDifficulty);
+    }, [serverAiDifficulty]);
+
     const isAiReady = mode === "AI" && difficulty !== null;
     const isMultiReady = mode === "MULTIPLAYER" && isOpponentJoined;
 
@@ -77,6 +85,11 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
         setLobbyModeOnServer(selectedMode);
 
         toast.info(`Mode set to ${selectedMode}`);
+    };
+
+    const handleDifficultyChange = (selectedDifficulty: Difficulty) => {
+        setDifficulty(selectedDifficulty);
+        setAiDifficultyOnServer(selectedDifficulty);
     };
 
     const handleStartGame = () => {
@@ -151,7 +164,7 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
                                             </p>
                                         )}
                                         {mode === "AI" && <AiDifficultySection difficulty={difficulty}
-                                                                               onChangeDifficulty={setDifficulty}/>}
+                                                                               onChangeDifficulty={handleDifficultyChange}/>}
                                         {mode === "MULTIPLAYER" &&
                                             <MultiplayerSection inviteLink={inviteLink} inviteCode={inviteCode}
                                                                 isOpponentJoined={isOpponentJoined}
