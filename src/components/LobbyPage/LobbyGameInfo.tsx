@@ -1,4 +1,4 @@
-import type {GameInfo} from "../../model/game-info.ts"
+import type {GameInfo} from "../../model/game.ts";
 
 interface LobbyGameInfoProps {
     game: GameInfo
