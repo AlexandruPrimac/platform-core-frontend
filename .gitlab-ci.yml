@@ -46,14 +46,15 @@ docker-build:
 
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
 
-    - docker build \
-      --build-arg VITE_BACKEND_URL="$VITE_BACKEND_URL" \
-      --build-arg VITE_API_URL="$VITE_API_URL" \
-      --build-arg VITE_WS_URL="$VITE_WS_URL" \
-      --build-arg VITE_KC_URL="$VITE_KC_URL" \
-      --build-arg VITE_KC_REALM="$VITE_KC_REALM" \
-      --build-arg VITE_KC_CLIENT_ID="$VITE_KC_CLIENT_ID" \
-      -t $DOCKER_IMAGE:latest .
+    - |
+      docker build \
+        --build-arg VITE_BACKEND_URL="$VITE_BACKEND_URL" \
+        --build-arg VITE_API_URL="$VITE_API_URL" \
+        --build-arg VITE_WS_URL="$VITE_WS_URL" \
+        --build-arg VITE_KC_URL="$VITE_KC_URL" \
+        --build-arg VITE_KC_REALM="$VITE_KC_REALM" \
+        --build-arg VITE_KC_CLIENT_ID="$VITE_KC_CLIENT_ID" \
+        -t $DOCKER_IMAGE:latest .
 
     - docker push $DOCKER_IMAGE:latest
 
