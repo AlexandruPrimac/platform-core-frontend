@@ -45,12 +45,12 @@ build:
   stage: build
   image: node:22-alpine
   variables:
-    VITE_BACKEND_URL: "http://localhost:8080"
-    VITE_KC_URL: "http://localhost:8180"
+    VITE_BACKEND_URL: "http://app_backend:8080"
+    VITE_API_URL: "http://app_backend:8080"
+    VITE_WS_URL: "ws://app_backend:8080/ws"
+    VITE_KC_URL: "http://idp_keycloak:8080"
     VITE_KC_REALM: "platform-core"
     VITE_KC_CLIENT_ID: "react-client"
-    VITE_API_URL: "http://localhost:8080"
-    VITE_WS_URL: "ws://localhost:8080/ws"
   script:
     - echo "Building with Keycloak URL = $VITE_KC_URL"  # Debug line
     - npm ci
