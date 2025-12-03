@@ -35,11 +35,14 @@ export default function RegisterGameForm({onSuccess}: Props) {
                     {/* Genre */}
                     <div>
                         <label className="block text-sm font-medium text-muted-foreground mb-1">Genre</label>
-                        <select {...register("genre", {required: true})} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-primary outline-none">
-                            <option value="STRATEGY">Strategy</option>
-                            <option value="ACTION">Action</option>
-                            <option value="PUZZLE">Puzzle</option>
-                            <option value="BOARD">Board</option>
+                        <select
+                            {...register("genre", {required: true})}
+                            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-primary outline-none"
+                        >
+                            <option value="STRATEGY" className="bg-gray-900 text-white">Strategy</option>
+                            <option value="ACTION" className="bg-gray-900 text-white">Action</option>
+                            <option value="PUZZLE" className="bg-gray-900 text-white">Puzzle</option>
+                            <option value="BOARD" className="bg-gray-900 text-white">Board</option>
                         </select>
                     </div>
                 </div>
