@@ -13,6 +13,7 @@ import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
 
 type RoleType = "player" | "developer" | "no_role";
 
+
 export default function ProfilePage() {
     const {loggedInUser, isInitialised, playerId} = useContext(SecurityContext);
     const [selectedRole, setSelectedRole] = useState<RoleType>("no_role");
