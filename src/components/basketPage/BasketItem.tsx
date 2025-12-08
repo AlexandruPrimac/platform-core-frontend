@@ -36,7 +36,7 @@ export default function BasketItem({
                     <h3 className="font-bold text-xl mb-2 truncate">{item.name}</h3>
                     <span
                         className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                        {item.price === 0 ? "Free" : `€${item.price.toFixed(2)}`}
+                        {item.price === 0 ? "Fee" : `€${item.price.toFixed(2)}`}
                     </span>
                 </div>
 
