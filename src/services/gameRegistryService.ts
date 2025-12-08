@@ -18,6 +18,11 @@ export async function getAllGames(): Promise<Game[]> {
     return response.data;
 }
 
+export async function getActiveGames(): Promise<Game[]> {
+    const response = await api.get<Game[]>(`${API_BASE}/active`);
+    return response.data;
+}
+
 export async function updateGameStatus(gameId: string, status: GameStatus): Promise<Game> {
     const payload: UpdateGameStatusRequest = { status };
     const response = await api.put<Game>(`${API_BASE}/games/${gameId}/status`, payload);
