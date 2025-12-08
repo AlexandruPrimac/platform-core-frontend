@@ -16,16 +16,16 @@ export const useGames = () =>
 /**
  * Fetches basket details by ID
  */
-export const useBasket = (basketId: string) => {
+export const useBasket = (basketId: string | null) => { 
     const { resetBasket } = useBasketContext();
 
     return useQuery({
         queryKey: ["basket", basketId],
         queryFn: async () => {
+            if (!basketId) return null; // Don't fetch if no ID
             try {
                 return await basketService.getBasket(basketId);
             } catch (error: any) {
-                // FIX: If backend says 404 (ID invalid), create a new basket immediately
                 if (error.response?.status === 404) {
                     console.warn("Stale basket detected. Creating new session...");
                     resetBasket();
@@ -33,8 +33,8 @@ export const useBasket = (basketId: string) => {
                 throw error;
             }
         },
-        enabled: !!basketId,
-        retry: false, // Fail fast on 404 so we can reset
+        enabled: !!basketId, // Only fetch when ID exists
+        retry: false,
     });
 };
 
@@ -43,30 +43,37 @@ export const useBasket = (basketId: string) => {
  */
 export const useAddToBasket = () => {
     const qc = useQueryClient();
-    const { basketId, resetBasket } = useBasketContext(); // Use shared Context ID
+    // 1. Get setBasketId from context
+    const { basketId, setBasketId, resetBasket } = useBasketContext();
 
     return useMutation({
         mutationFn: async (gameId: string) => {
-            // Guard: If no ID exists locally, try to create one first
             let activeBasketId = basketId;
+
+            // Guard: If no ID exists locally, create one AND SAVE IT
             if (!activeBasketId) {
                 console.log("No basket ID found. Creating new basket...");
                 const newBasket = await basketService.createBasket();
-                activeBasketId = newBasket.basketId; // Use the new ID immediately
+                activeBasketId = newBasket.basketId;
+
+                // 2. CRITICAL FIX: Update the global context immediately
+                setBasketId(activeBasketId);
             }
 
             console.log("Adding game to basket:", gameId, "basketId:", activeBasketId);
             await basketService.addItem(activeBasketId, gameId);
+
+            return activeBasketId; // Return ID to use in onSuccess
         },
-        onSuccess: () => {
-            // Refresh UI immediately
-            qc.invalidateQueries({queryKey: ["basket"]});
+        onSuccess: (activeBasketId) => {
+            // 3. Invalidate specific basket query
+            qc.invalidateQueries({ queryKey: ["basket", activeBasketId] });
+            qc.invalidateQueries({ queryKey: ["basket"] }); // General invalidation just in case
             toast.success("Added to cart");
         },
         onError: async (error: any) => {
             console.error("Failed to add item:", error);
 
-            // FIX: If backend rejected the ID (404), make a new one for next time
             if (error.response?.status === 404) {
                 await resetBasket();
                 toast.warning("Session refreshed. Please click 'Add' again.");
