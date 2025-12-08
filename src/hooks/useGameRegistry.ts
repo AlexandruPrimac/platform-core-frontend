@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getAllGames, getMyGames, registerGame, updateGameStatus} from "../services/gameRegistryService";
+import {getAllGames, getActiveGames, getMyGames, registerGame, updateGameStatus} from "../services/gameRegistryService";
 import type {GameStatus, RegisterGameRequest} from "../model/gameRegistry";
 import {toast} from "sonner";
 
@@ -14,6 +14,13 @@ export function useAllGames() {
     return useQuery({
         queryKey: ['allGames'],
         queryFn: getAllGames
+    });
+}
+
+export function useActiveGames() {
+    return useQuery({
+        queryKey: ['activeGames'],
+        queryFn: getActiveGames
     });
 }
 
@@ -39,6 +46,7 @@ export function useUpdateGameStatus() {
         onSuccess: (_, variables) => {
             toast.success(`Game status updated to ${variables.status}`);
             queryClient.invalidateQueries({queryKey: ['allGames']});
+            queryClient.invalidateQueries({queryKey: ['activeGames']}); // Refresh store too
         },
         onError: () => {
             toast.error("Failed to update game status");
