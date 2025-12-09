@@ -88,7 +88,7 @@ export default function StorePage() {
 
     // Loading state
     if (isLoading) {
-        return <LoadingState message="Loading amazing games..."/>
+        return <LoadingState message="Loading amazing games...."/>
     }
 
     return (
