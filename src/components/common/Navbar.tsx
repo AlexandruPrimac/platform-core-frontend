@@ -32,8 +32,12 @@ export default function Navbar() {
 
     const itemCount = basket?.items?.length || 0
 
-    // Helper to check roles safely from Keycloak token
+    const isGuest = !isAuthenticated();
     const hasRole = (role: string) => loggedInUser?.roles?.includes(role);
+
+    const isDeveloper = hasRole("developer");
+    const isAdmin = hasRole("admin");
+    const showPlayerUI = isGuest || (!isDeveloper && !isAdmin);
 
     return (
         <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border glass-effect">
@@ -59,13 +63,19 @@ export default function Navbar() {
                     {/* Nav Links */}
                     <div className="hidden md:flex gap-6 items-center">
                         <Link to="/store" className="text-foreground/70 hover:text-primary transition-colors">Store</Link>
-                        <Link to="/library" className="text-foreground/70 hover:text-primary transition-colors">Library</Link>
-                        <Link to="/friends" className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2">
-                            <Users size={18} /> Social
-                        </Link>
 
-                        {/* DEVELOPER LINK - Visible only if user has 'developer' role */}
-                        {hasRole("developer") && (
+                        {/* Show Library/Social for Guests OR Normal Players. HIDE for Admin/Dev */}
+                        {showPlayerUI && (
+                            <>
+                                <Link to="/library" className="text-foreground/70 hover:text-primary transition-colors">Library</Link>
+                                <Link to="/friends" className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2">
+                                    <Users size={18} /> Social
+                                </Link>
+                            </>
+                        )}
+
+                        {/* DEVELOPER LINK */}
+                        {isDeveloper && (
                             <Link
                                 to="/developer"
                                 className="flex items-center gap-2 text-secondary hover:text-secondary/80 transition-colors font-medium bg-secondary/10 px-3 py-1 rounded-lg"
@@ -74,8 +84,8 @@ export default function Navbar() {
                             </Link>
                         )}
 
-                        {/* ADMIN LINK - Visible only if user has 'admin' role */}
-                        {hasRole("admin") && (
+                        {/* ADMIN LINK */}
+                        {isAdmin && (
                             <Link
                                 to="/admin"
                                 className="flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium bg-red-500/10 px-3 py-1 rounded-lg"
@@ -88,8 +98,9 @@ export default function Navbar() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        {/* Basket Icon */}
-                        {isAuthenticated() && (
+
+                        {/* Basket Icon: Visible to Guests (to click and login) OR Players. Hidden for Admin/Dev. */}
+                        {showPlayerUI && (
                             <Link to="/basket" className="relative text-foreground/70 hover:text-primary transition-colors">
                                 <ShoppingCart className="h-6 w-6"/>
                                 {itemCount > 0 && (
