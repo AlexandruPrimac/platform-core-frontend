@@ -8,8 +8,8 @@ import SecurityContext from "../context/SecurityContext";
 import {useCreatePlayer, usePlayer} from "../hooks/usePlayer";
 import type {CreatePlayerRequest} from "../model/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
-import EmptyState from "../components/common/EmptyState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
+import {AxiosError} from "axios";
 
 type RoleType = "player" | "developer" | "no_role";
 
@@ -23,14 +23,14 @@ export default function ProfilePage() {
     const createPlayerMutation = useCreatePlayer();
     const {data: playerData, isLoading: playerLoading} = usePlayer(playerId || "");
 
-    // Set user role on load
+    // Set user role on load based on Keycloak token
     useEffect(() => {
         if (!isInitialised || !loggedInUser) return;
 
-        const role: RoleType = loggedInUser.roles.includes("player")
-            ? "player"
-            : loggedInUser.roles.includes("developer")
-                ? "developer"
+        const role: RoleType = loggedInUser.roles.includes("developer") // Check Developer FIRST
+            ? "developer"
+            : loggedInUser.roles.includes("player")
+                ? "player"
                 : "no_role";
 
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -63,7 +63,9 @@ export default function ProfilePage() {
             await createPlayerMutation.mutateAsync(payload);
             setSubmitted(true);
             setViewMode("view");
-        } catch (err: any) {
+        } catch (error) {
+            // Fix: Use AxiosError for type safety
+            const err = error as AxiosError<{ message: string }>;
             console.error("Failed to create player:", err);
             alert(err.response?.data?.message || err.message || "Failed to create player");
         }
@@ -73,19 +75,20 @@ export default function ProfilePage() {
         setViewMode("edit");
     };
 
-    // Show PlayerForm if player role not submitted OR in edit mode
-    if (selectedRole === "player" && (!submitted || viewMode === "edit")) {
+    // 1. Show PlayerForm if role is selected but no profile exists yet (or in edit mode)
+    if ((selectedRole === "player" || selectedRole === "developer") && (!submitted || viewMode === "edit")) {
         return <PlayerForm onSubmit={handlePlayerFormSubmit}/>;
     }
 
-    // Show profile view for players with existing data
-    if (submitted && selectedRole === "player" && viewMode === "view") {
+    // 2. Show Profile View for BOTH Players and Developers if data exists
+    if (submitted && (selectedRole === "player" || selectedRole === "developer") && viewMode === "view") {
         if (playerLoading) {
             return <LoadingState/>;
         }
 
+        // If data failed to load or doesn't exist, fallback to form
         if (!playerData) {
-            return <EmptyState/>;
+            return <PlayerForm onSubmit={handlePlayerFormSubmit}/>;
         }
 
         return (
@@ -95,6 +98,7 @@ export default function ProfilePage() {
                     <ProfileView
                         playerData={playerData}
                         selectedRole={selectedRole}
+                        loggedInUser={loggedInUser} // <--- ADD THIS LINE
                         onEditClick={handleEditProfile}
                     />
                 </main>
@@ -103,12 +107,12 @@ export default function ProfilePage() {
         );
     }
 
-    // Show SetupProfileScreen for developers
+    // 3. Fallback: Only show Setup screen if something goes wrong or role is unknown state
     if (submitted && selectedRole === "developer") {
         return <SetupProfileScreen selectedRole={selectedRole}/>;
     }
 
-    // Default: show role selection for new users
+    // 4. Default: Role Selection for brand new users
     return (
         <RoleSelectionView
             selectedRole={selectedRole}
