@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Client, type IMessage } from "@stomp/stompjs";
-import type { LobbyEvent, LobbyMode, LobbyStatus, GameReadyEvent } from "../model/lobby";
+import type { LobbyEvent, LobbyMode, LobbyStatus, GameReadyEvent, Difficulty } from "../model/lobby";
 
 interface UseLobbyWebSocketArgs {
     lobbyId: string;
@@ -13,17 +13,20 @@ interface UseLobbyWebSocketResult {
     isConnected: boolean;
     lobbyStatus: LobbyStatus | null;
     lobbyMode: LobbyMode;
+    aiDifficulty: Difficulty | null;
     opponentJoined: boolean;
     setLobbyModeOnServer: (mode: LobbyMode) => void;
+    setAiDifficultyOnServer: (difficulty: Difficulty) => void;
     startGameOnServer: () => void;
     joinLobbyOnServer: () => void;
 }
 
 interface LobbyClientMessage {
-    type: "SET_MODE" | "START_GAME" | "JOIN_LOBBY";
+    type: "SET_MODE" | "SET_AI_DIFFICULTY" | "START_GAME" | "JOIN_LOBBY";
     payload: {
         lobbyId: string;
         mode?: LobbyMode;
+        aiDifficulty?: Difficulty;
     };
 }
 
@@ -38,6 +41,7 @@ export function useLobbyWebSocket({
     const [isConnected, setIsConnected] = useState(false);
     const [lobbyStatus, setLobbyStatus] = useState<LobbyStatus | null>(null);
     const [lobbyMode, setLobbyMode] = useState<LobbyMode>("UNDECIDED");
+    const [aiDifficulty, setAiDifficulty] = useState<Difficulty | null>(null);
     const [opponentJoined, setOpponentJoined] = useState(false);
     const [matchId, setMatchId] = useState<string | null>(null);
 
@@ -92,6 +96,12 @@ export function useLobbyWebSocket({
 
                     setLobbyStatus(data.status);
                     setLobbyMode(data.lobbyMode);
+
+                    // Update AI difficulty from server
+                    // @ts-ignore
+                    if (data.aiDifficulty && data.aiDifficulty !== "NON") {
+                        setAiDifficulty(data.aiDifficulty);
+                    }
 
                     if (data.opponentPlayerId) {
                         setOpponentJoined(true);
@@ -246,6 +256,18 @@ export function useLobbyWebSocket({
         setLobbyMode(mode); // optimistic
     };
 
+    const setAiDifficultyOnServer = (difficulty: Difficulty) => {
+        sendMessage({
+            type: "SET_AI_DIFFICULTY",
+            payload: {
+                lobbyId,
+                aiDifficulty: difficulty,
+            },
+        });
+
+        setAiDifficulty(difficulty); // optimistic
+    };
+
     const startGameOnServer = () => {
         sendMessage({
             type: "START_GAME",
@@ -265,8 +287,10 @@ export function useLobbyWebSocket({
         isConnected,
         lobbyStatus,
         lobbyMode,
+        aiDifficulty,
         opponentJoined,
         setLobbyModeOnServer,
+        setAiDifficultyOnServer,
         startGameOnServer,
         joinLobbyOnServer,
     };

@@ -1,4 +1,3 @@
-// pages/LobbyPageWrapper.tsx
 import {useContext, useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {LobbyPage} from './LobbyPage';
@@ -6,9 +5,7 @@ import {getLobbyById} from '../services/lobbyService';
 import type {LobbyResponse} from '../model/lobbyResponse';
 import {getCurrentPlayerId} from '../services/playerService';
 import SecurityContext from '../context/SecurityContext';
-
-// Import your GameInfo type
-import type {GameInfo} from '../model/game-info';
+import type {GameInfo} from "../model/game.ts";
 
 export function LobbyPageWrapper() {
     const {lobbyId} = useParams<{ lobbyId: string }>();
