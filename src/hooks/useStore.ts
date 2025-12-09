@@ -16,13 +16,13 @@ export const useGames = () =>
 /**
  * Fetches basket details by ID
  */
-export const useBasket = (basketId: string | null) => { 
+export const useBasket = (basketId: string | null) => {
     const { resetBasket } = useBasketContext();
 
     return useQuery({
         queryKey: ["basket", basketId],
         queryFn: async () => {
-            if (!basketId) return null; // Don't fetch if no ID
+            if (!basketId) return null;
             try {
                 return await basketService.getBasket(basketId);
             } catch (error: any) {
@@ -33,7 +33,7 @@ export const useBasket = (basketId: string | null) => {
                 throw error;
             }
         },
-        enabled: !!basketId, // Only fetch when ID exists
+        enabled: !!basketId,
         retry: false,
     });
 };
@@ -43,32 +43,28 @@ export const useBasket = (basketId: string | null) => {
  */
 export const useAddToBasket = () => {
     const qc = useQueryClient();
-    // 1. Get setBasketId from context
     const { basketId, setBasketId, resetBasket } = useBasketContext();
 
     return useMutation({
         mutationFn: async (gameId: string) => {
             let activeBasketId = basketId;
 
-            // Guard: If no ID exists locally, create one AND SAVE IT
             if (!activeBasketId) {
                 console.log("No basket ID found. Creating new basket...");
                 const newBasket = await basketService.createBasket();
                 activeBasketId = newBasket.basketId;
-
-                // 2. CRITICAL FIX: Update the global context immediately
                 setBasketId(activeBasketId);
             }
 
             console.log("Adding game to basket:", gameId, "basketId:", activeBasketId);
             await basketService.addItem(activeBasketId, gameId);
 
-            return activeBasketId; // Return ID to use in onSuccess
+            return activeBasketId;
         },
         onSuccess: (activeBasketId) => {
             // 3. Invalidate specific basket query
             qc.invalidateQueries({ queryKey: ["basket", activeBasketId] });
-            qc.invalidateQueries({ queryKey: ["basket"] }); // General invalidation just in case
+            qc.invalidateQueries({ queryKey: ["basket"] });
             toast.success("Added to cart");
         },
         onError: async (error: any) => {
