@@ -1,6 +1,7 @@
 import {useMemo, useState} from "react"
 import {Gamepad2, ShoppingCart, Sparkles} from "lucide-react"
-import {useAddToBasket, useGames} from "../hooks/useStore.ts"
+import {useAddToBasket} from "../hooks/useStore.ts"
+import {useActiveGames} from "../hooks/useGameRegistry.ts"
 import {toast} from "sonner"
 import Navbar from "../components/common/Navbar"
 import Footer from "../components/common/Footer"
@@ -14,11 +15,11 @@ import StorePriceRange from "../components/storePage/filters/StorePriceRange.tsx
 import StoreGameModal from "../components/storePage/StoreModal.tsx"
 import StoreGameCard from "../components/storePage/StoreGameCard.tsx"
 
-
 type SortOption = "name" | "price-low" | "price-high"
 
 export default function StorePage() {
-    const {data: games = [], isLoading} = useGames()
+    //  Use active games (public) instead of all games (admin)
+    const {data: games = [], isLoading} = useActiveGames()
     const addToBasket = useAddToBasket()
 
     // State management
