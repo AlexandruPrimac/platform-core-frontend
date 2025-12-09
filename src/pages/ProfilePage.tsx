@@ -21,7 +21,7 @@ export default function ProfilePage() {
     const [viewMode, setViewMode] = useState<"view" | "edit">("view");
 
     const createPlayerMutation = useCreatePlayer();
-    const {data: playerData, isLoading: playerLoading} = usePlayer(playerId || "");
+    const {data: playerData, isLoading: playerLoading, isError: playerError, error} = usePlayer(playerId || "");
 
     // Set user role on load
     useEffect(() => {
@@ -82,6 +82,32 @@ export default function ProfilePage() {
     if (submitted && selectedRole === "player" && viewMode === "view") {
         if (playerLoading) {
             return <LoadingState/>;
+        }
+
+        if (playerError) {
+            return (
+                <div>
+                    <Navbar/>
+                    <main className="min-h-screen bg-background flex items-center justify-center">
+                        <div className="max-w-md mx-auto p-6 bg-gradient-to-br from-red-500/10 to-orange-500/10 rounded-xl border border-red-500/20">
+                            <h2 className="text-2xl font-bold mb-4 text-red-400">Error Loading Profile</h2>
+                            <p className="text-muted-foreground mb-4">
+                                Failed to load player profile. The backend may not be running or there's an issue with the player data.
+                            </p>
+                            <p className="text-sm text-muted-foreground mb-4">
+                                Error: {error?.message || "Unknown error"}
+                            </p>
+                            <button
+                                onClick={() => window.location.reload()}
+                                className="px-6 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors"
+                            >
+                                Retry
+                            </button>
+                        </div>
+                    </main>
+                    <Footer/>
+                </div>
+            );
         }
 
         if (!playerData) {

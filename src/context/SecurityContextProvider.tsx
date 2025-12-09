@@ -6,9 +6,12 @@ import Keycloak from "keycloak-js"
 
 // Create Keycloak instance from environment
 const keycloakConfig = {
-    url: import.meta.env.VITE_KC_URL,
-    realm: import.meta.env.VITE_KC_REALM,
-    clientId: import.meta.env.VITE_KC_CLIENT_ID,
+    // url: import.meta.env.VITE_KC_URL,
+    // realm: import.meta.env.VITE_KC_REALM,
+    // clientId: import.meta.env.VITE_KC_CLIENT_ID,
+    url: import.meta.env.VITE_KEYCLOAK_URL,
+    realm: import.meta.env.VITE_KEYCLOAK_REALM,
+    clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID,
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

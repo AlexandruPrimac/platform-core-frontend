@@ -9,10 +9,15 @@ export function RouteGuard({children}: PropsWithChildren) {
         if (isInitialised && !isAuthenticated()) {
             login()
         }
-    }, [isAuthenticated, login])
+    }, [isInitialised, isAuthenticated, login])
+
+    // Wait for Keycloak to initialize before checking authentication
+    if (!isInitialised) {
+        return <div>Loading...</div>
+    }
 
     if (!isAuthenticated()) {
-        return <div>Authenticating</div>
+        return <div>Authenticating...</div>
     }
 
     return children

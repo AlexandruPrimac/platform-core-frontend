@@ -1,4 +1,5 @@
 import type {PlayerProfile} from "../../model/player";
+import GameStatsSection from "./GameStatsSection";
 
 interface ProfileViewProps {
     playerData: PlayerProfile;
@@ -20,6 +21,9 @@ export default function ProfileView({playerData, selectedRole, onEditClick}: Pro
                 playerId={playerData.id}
                 selectedRole={selectedRole}
             />
+
+            {/* Game Statistics Section */}
+            <GameStatsSection playerId={playerData.id} />
 
             {/* Profile Details */}
             <ProfileDetails
