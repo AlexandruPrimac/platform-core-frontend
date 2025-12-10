@@ -1,7 +1,7 @@
 import {useParams} from "react-router-dom"
-import {GameSummaryHeader} from "../components/gameSummaryPage/GameSummaryHeader.tsx";
-import {GameSummaryStats} from "../components/gameSummaryPage/GameSummaryStats.tsx";
-import {GameSummaryActions} from "../components/gameSummaryPage/GameSummaryActions.tsx";
+import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
+import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
+import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 
