@@ -11,6 +11,7 @@ import BasketHeader from "../components/basketPage/BasketHeader.tsx";
 import BasketEmpty from "../components/basketPage/BasketEmpty.tsx";
 import BasketItemsList from "../components/basketPage/BasketItemList.tsx";
 import BasketOrderSummary from "../components/basketPage/BasketOrderSummary.tsx";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 
 export default function BasketPage() {
@@ -96,6 +97,7 @@ export default function BasketPage() {
 
             </main>
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )

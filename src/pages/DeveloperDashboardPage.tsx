@@ -4,6 +4,7 @@ import Footer from "../components/common/Footer";
 import RegisterGameForm from "../components/gameRegistry/RegisterGameForm";
 import {useMyGames} from "../hooks/useGameRegistry";
 import {Box, Code2, Plus} from "lucide-react";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 export default function DeveloperDashboardPage() {
     const [showForm, setShowForm] = useState(false);
@@ -80,6 +81,8 @@ export default function DeveloperDashboardPage() {
                     )}
                 </div>
             </main>
+
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );

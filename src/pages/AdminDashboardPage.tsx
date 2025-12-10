@@ -6,6 +6,7 @@ import {useAllGames, useUpdateGameStatus} from "../hooks/useGameRegistry";
 import {CheckCircle, Plus, Power} from "lucide-react";
 import type {GameStatus} from "../model/gameRegistry";
 import RegisterGameForm from "../components/gameRegistry/RegisterGameForm";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 export default function AdminDashboardPage() {
     const {data: games, isLoading} = useAllGames();
@@ -115,6 +116,7 @@ export default function AdminDashboardPage() {
                     </div>
                 </div>
             </main>
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );

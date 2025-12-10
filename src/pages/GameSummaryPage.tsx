@@ -4,6 +4,7 @@ import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
 import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 
 // Mock data - in real app, fetch from API using matchId
@@ -42,6 +43,8 @@ export default function GameSummaryPage() {
 
                 <GameSummaryActions/>
             </div>
+
+            <ChatbotFloatingButton/>
             <Footer/>
         </main>
     )

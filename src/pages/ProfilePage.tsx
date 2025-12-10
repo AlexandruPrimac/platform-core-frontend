@@ -10,6 +10,7 @@ import type {CreatePlayerRequest} from "../model/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
 import {AxiosError} from "axios";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 type RoleType = "player" | "developer" | "no_role";
 
@@ -102,6 +103,7 @@ export default function ProfilePage() {
                         onEditClick={handleEditProfile}
                     />
                 </main>
+                <ChatbotFloatingButton/>
                 <Footer/>
             </div>
         );
