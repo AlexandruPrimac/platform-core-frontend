@@ -1,38 +1,42 @@
-import {Clock, Gamepad2, Zap} from "lucide-react"
+import {Clock, Gamepad2, Users} from "lucide-react"
 import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 interface GameSummaryStatsProps {
-    moves: number
-    durationSeconds: number
-    randomValue: number
+    stats: {
+        total_moves: number
+        player_1_moves: number
+        player_2_moves: number
+        game_duration_seconds: number
+        final_board?: any
+    }
 }
 
-export function GameSummaryStats({moves, durationSeconds, randomValue}: GameSummaryStatsProps) {
+export function GameSummaryStats({stats}: GameSummaryStatsProps) {
     const {ref, isVisible} = useScrollAnimation()
 
     const formatDuration = (seconds: number) => {
         const mins = Math.floor(seconds / 60)
-        const secs = seconds % 60
+        const secs = Math.floor(seconds % 60)
         return `${mins}m ${secs}s`
     }
 
-    const stats = [
+    const displayStats = [
         {
             icon: Gamepad2,
-            label: "Moves",
-            value: moves,
+            label: "Total Moves",
+            value: stats.total_moves,
             color: "text-primary",
         },
         {
             icon: Clock,
             label: "Duration",
-            value: formatDuration(durationSeconds),
+            value: formatDuration(stats.game_duration_seconds),
             color: "text-accent",
         },
         {
-            icon: Zap,
-            label: "Efficiency",
-            value: `${(randomValue * 100).toFixed(1)}%`,
+            icon: Users,
+            label: "Moves Split",
+            value: `${stats.player_1_moves} / ${stats.player_2_moves}`,
             color: "text-secondary",
         },
     ]
@@ -45,7 +49,7 @@ export function GameSummaryStats({moves, durationSeconds, randomValue}: GameSumm
             }`}
         >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                {stats.map((stat, index) => {
+                {displayStats.map((stat, index) => {
                     const Icon = stat.icon
                     return (
                         <div

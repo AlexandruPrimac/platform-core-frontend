@@ -1,14 +1,13 @@
 import type {PlayerProfile} from "../../model/player";
-import type {User} from "../../model/user"; // Import User type
+import GameStatsSection from "./GameStatsSection";
 
 interface ProfileViewProps {
     playerData: PlayerProfile;
     selectedRole: string;
-    loggedInUser: User | undefined; // <--- Add this
     onEditClick: () => void;
 }
 
-export default function ProfileView({playerData, selectedRole, loggedInUser, onEditClick}: ProfileViewProps) {
+export default function ProfileView({playerData, selectedRole, onEditClick}: ProfileViewProps) {
     return (
         <div className="max-w-4xl mx-auto">
             {/* Profile Header */}
@@ -23,10 +22,13 @@ export default function ProfileView({playerData, selectedRole, loggedInUser, onE
                 selectedRole={selectedRole}
             />
 
+            {/* Game Statistics Section */}
+            <GameStatsSection playerId={playerData.id} />
+
             {/* Profile Details */}
             <ProfileDetails
                 playerData={playerData}
-                loggedInUser={loggedInUser} // <--- Pass it down
+                selectedRole={selectedRole}
             />
         </div>
     );
@@ -39,14 +41,18 @@ interface ProfileHeaderProps {
 
 function ProfileHeader({playerData, onEditClick}: ProfileHeaderProps) {
     return (
+
         <div className="relative">
             <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center pt-25">
-                <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
-                    My Profile Page
-                </span>
+                        <span
+                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                            My Profile Page
+                        </span>
             </h1>
-            <div className="bg-gradient-to-br from-purple-500/10 via-blue-500/10 to-violet-500/10 rounded-2xl p-8 mb-8 border border-purple-500/20">
+            <div
+                className="bg-gradient-to-br from-purple-500/10 via-blue-500/10 to-violet-500/10 rounded-2xl p-8 mb-8 border border-purple-500/20">
                 <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+                    {/* Avatar */}
                     <div className="relative">
                         <img
                             src={playerData.avatarUrl || "https://via.placeholder.com/150"}
@@ -54,11 +60,14 @@ function ProfileHeader({playerData, onEditClick}: ProfileHeaderProps) {
                             className="w-32 h-32 rounded-full object-cover border-4 border-purple-400/50"
                         />
                     </div>
+
+                    {/* User Info */}
                     <div className="flex-1 text-center md:text-left">
                         <h1 className="text-4xl font-bold mb-2">
-                            <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
-                                {playerData.name}
-                            </span>
+                        <span
+                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                            {playerData.name}
+                        </span>
                         </h1>
                         {playerData.discriminator && (
                             <p className="text-muted-foreground text-lg mb-1">
@@ -68,6 +77,7 @@ function ProfileHeader({playerData, onEditClick}: ProfileHeaderProps) {
                         <p className="text-muted-foreground mb-4">
                             {playerData.email}
                         </p>
+
                         <button
                             onClick={onEditClick}
                             className="px-6 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors"
@@ -76,10 +86,16 @@ function ProfileHeader({playerData, onEditClick}: ProfileHeaderProps) {
                         </button>
                     </div>
                 </div>
+
+                {/* Bio Section */}
                 {playerData.bio && (
                     <div className="mt-6 pt-6 border-t border-purple-500/20">
-                        <h2 className="text-xl font-semibold mb-2 text-purple-400">About Me</h2>
-                        <p className="text-muted-foreground leading-relaxed">{playerData.bio}</p>
+                        <h2 className="text-xl font-semibold mb-2 text-purple-400">
+                            About Me
+                        </h2>
+                        <p className="text-muted-foreground leading-relaxed">
+                            {playerData.bio}
+                        </p>
                     </div>
                 )}
             </div>
@@ -101,6 +117,7 @@ function StatsGrid({playerId, selectedRole}: StatsGridProps) {
                 gradient="from-purple-500/5 to-blue-500/5"
                 border="border-purple-500/10"
             />
+
             <StatCard
                 title="Account Type"
                 value={selectedRole}
@@ -108,6 +125,7 @@ function StatsGrid({playerId, selectedRole}: StatsGridProps) {
                 border="border-blue-500/10"
                 capitalize
             />
+
             <StatCard
                 title="Status"
                 value="Active"
@@ -131,7 +149,9 @@ interface StatCardProps {
 function StatCard({title, value, gradient, border, capitalize, valueClassName}: StatCardProps) {
     return (
         <div className={`bg-gradient-to-br ${gradient} rounded-xl p-6 border ${border}`}>
-            <h3 className="text-sm font-medium text-muted-foreground mb-2">{title}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-2">
+                {title}
+            </h3>
             <p className={`text-lg font-semibold truncate ${capitalize ? 'capitalize' : ''} ${valueClassName || ''}`}>
                 {value}
             </p>
@@ -141,15 +161,10 @@ function StatCard({title, value, gradient, border, capitalize, valueClassName}: 
 
 interface ProfileDetailsProps {
     playerData: PlayerProfile;
-    loggedInUser: User | undefined; // <--- Add this
+    selectedRole: string;
 }
 
-function ProfileDetails({playerData, loggedInUser}: ProfileDetailsProps) {
-    // Calculate the display role based on Keycloak roles
-    const displayRole = loggedInUser?.roles?.includes("admin") ? "Administrator" :
-        loggedInUser?.roles?.includes("developer") ? "Game Developer" :
-            "Player";
-
+function ProfileDetails({playerData, selectedRole}: ProfileDetailsProps) {
     return (
         <div className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10">
             <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
@@ -157,14 +172,17 @@ function ProfileDetails({playerData, loggedInUser}: ProfileDetailsProps) {
             </h2>
             <div className="space-y-4">
                 <DetailRow label="Display Name" value={playerData.name}/>
+
                 {playerData.discriminator && (
                     <DetailRow label="Discriminator" value={`#${playerData.discriminator}`}/>
                 )}
+
                 <DetailRow label="Email" value={playerData.email}/>
 
                 <DetailRow
                     label="Role"
-                    value={displayRole} // Use the calculated role
+                    value={playerData.role || selectedRole}
+                    capitalize
                     isLast
                 />
             </div>
