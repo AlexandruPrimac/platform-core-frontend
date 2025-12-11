@@ -17,8 +17,8 @@ export default function BasketPage() {
     const navigate = useNavigate()
     const {basketId} = useBasketContext()
     const {data: basket} = useBasket(basketId!)
-    const removeItem = useRemoveFromBasket(basketId!)
-    const clearBasket = useClearBasket(basketId!)
+    const removeItem = useRemoveFromBasket()
+    const clearBasket = useClearBasket()
 
     const {ref, isVisible} = useScrollAnimation()
     const [isCheckingOut, setIsCheckingOut] = useState(false)

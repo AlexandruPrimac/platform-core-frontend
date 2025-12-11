@@ -3,7 +3,7 @@ import type {Basket, BasketItem} from "../../model/basket.ts";
 
 
 interface BasketItemsListProps {
-    basket: Basket | undefined
+    basket: Basket | null | undefined
     isVisible: boolean
     handleRemoveItem: (gameId: string) => void
 }
