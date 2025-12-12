@@ -16,6 +16,7 @@ import {LobbyModeSelection} from "../components/LobbyPage/LobbyModeSelection.tsx
 import {LobbyStartSection} from "../components/LobbyPage/LobbyStartSection.tsx";
 import {toast} from "sonner";
 import type {GameInfo} from "../model/game.ts";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 interface LobbyPageProps {
     game: GameInfo;
@@ -183,6 +184,8 @@ export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}:
                     </div>
                 </div>
             </main>
+
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );

@@ -14,6 +14,7 @@ import StoreActiveFilters from "../components/storePage/filters/StoreActiveFilte
 import StorePriceRange from "../components/storePage/filters/StorePriceRange.tsx"
 import StoreGameModal from "../components/storePage/StoreModal.tsx"
 import StoreGameCard from "../components/storePage/StoreGameCard.tsx"
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 type SortOption = "name" | "price-low" | "price-high"
 
@@ -219,6 +220,7 @@ export default function StorePage() {
                 />
             )}
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )
