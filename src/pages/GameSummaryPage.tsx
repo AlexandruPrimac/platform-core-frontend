@@ -1,29 +1,68 @@
 import {useParams} from "react-router-dom"
-import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
-import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
-import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
+import {useContext, useEffect, useState} from "react"
+import {GameSummaryHeader} from "../components/gameSummaryPage/GameSummaryHeader.tsx";
+import {GameSummaryStats} from "../components/gameSummaryPage/GameSummaryStats.tsx";
+import {GameSummaryActions} from "../components/gameSummaryPage/GameSummaryActions.tsx";
+import {GameAchievements} from "../components/gameSummaryPage/GameAchievements.tsx";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
-
-
-// Mock data - in real app, fetch from API using matchId
-const MOCK_GAME_DATA = {
-    message: "Game simulated successfully",
-    matchId: "be3546b4-e6f1-436c-9a33-bf39a7b4c059",
-    winner: "eb9ba0fc-7ce8-4f8f-97d4-462b659c0d1d",
-    stats: {
-        moves: 24,
-        durationSeconds: 51,
-        randomValue: 0.9863488063172243,
-    },
-}
+import SecurityContext from "../context/SecurityContext";
+import {gameStatsApi} from "../services/gameStatsService";
+import type {GameSessionStats} from "../model/gameSessionStats";
 
 export default function GameSummaryPage() {
-    useParams<{ id: string; }>()
+    const {id: matchId} = useParams<{ id: string }>()
+    const {playerId} = useContext(SecurityContext)
+    const [gameData, setGameData] = useState<GameSessionStats | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
 
-    // TODO: Replace with actual API call using the id parameter
-    const gameData = MOCK_GAME_DATA
+    useEffect(() => {
+        if (!matchId) {
+            setError("No match ID provided")
+            setLoading(false)
+            return
+        }
+
+        const fetchGameData = async () => {
+            try {
+                setLoading(true)
+                const data = await gameStatsApi.getGameSessionStats(matchId)
+                setGameData(data)
+            } catch (err) {
+                console.error("Failed to fetch game session stats:", err)
+                setError("Failed to load game results")
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchGameData()
+    }, [matchId])
+
+    if (loading) {
+        return (
+            <main className="min-h-screen bg-background">
+                <Navbar/>
+                <div className="max-w-2xl mx-auto px-4 pt-30 text-center">
+                    <p className="text-muted-foreground">Loading game results...</p>
+                </div>
+                <Footer/>
+            </main>
+        )
+    }
+
+    if (error || !gameData) {
+        return (
+            <main className="min-h-screen bg-background">
+                <Navbar/>
+                <div className="max-w-2xl mx-auto px-4 pt-30 text-center">
+                    <p className="text-destructive">{error || "Failed to load game data"}</p>
+                </div>
+                <Footer/>
+            </main>
+        )
+    }
 
     return (
         <main className="min-h-screen bg-background">
@@ -31,20 +70,22 @@ export default function GameSummaryPage() {
             <div className="max-w-2xl mx-auto px-4 pt-30">
                 <GameSummaryHeader
                     matchId={gameData.matchId}
-                    winner={gameData.winner}
-                    playerName="eb9ba0fc-7ce8-4f8f-97d4-462b659c0d1d"
+                    winnerId={gameData.winner.playerId}
+                    winnerName={gameData.winner.playerName}
+                    currentPlayerId={playerId || ""}
                 />
 
                 <GameSummaryStats
-                    moves={gameData.stats.moves}
-                    durationSeconds={gameData.stats.durationSeconds}
-                    randomValue={gameData.stats.randomValue}
+                    stats={gameData.stats}
+                />
+
+                <GameAchievements
+                    achievements={gameData.achievements}
+                    currentPlayerId={playerId || ""}
                 />
 
                 <GameSummaryActions/>
             </div>
-
-            <ChatbotFloatingButton/>
             <Footer/>
         </main>
     )

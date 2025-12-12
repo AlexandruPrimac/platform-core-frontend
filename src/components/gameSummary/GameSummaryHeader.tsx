@@ -1,16 +1,17 @@
-import {Trophy, Zap} from "lucide-react"
+import {Trophy, Skull} from "lucide-react"
 import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
 
 interface GameSummaryHeaderProps {
     matchId: string
-    winner: string
-    playerName?: string
+    winnerId: string
+    winnerName: string
+    currentPlayerId: string
 }
 
-export function GameSummaryHeader({matchId, winner, playerName}: GameSummaryHeaderProps) {
+export function GameSummaryHeader({matchId, winnerId, winnerName, currentPlayerId}: GameSummaryHeaderProps) {
     const {ref, isVisible} = useScrollAnimation()
 
-    const isPlayerWinner = winner === playerName
+    const isPlayerWinner = winnerId === currentPlayerId
 
     return (
         <div
@@ -23,13 +24,16 @@ export function GameSummaryHeader({matchId, winner, playerName}: GameSummaryHead
                 {isPlayerWinner ? (
                     <Trophy className="w-16 h-16 text-primary glow-animation"/>
                 ) : (
-                    <Zap className="w-16 h-16 text-accent"/>
+                    <Skull className="w-16 h-16 text-destructive"/>
                 )}
             </div>
             <h1 className="text-5xl font-bold mb-3 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
                 {isPlayerWinner ? "Victory!" : "Defeat"}
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground text-lg mb-2">
+                Winner: <span className="text-primary font-semibold">{winnerName}</span>
+            </p>
+            <p className="text-muted-foreground text-sm">
                 Match ID: <span className="text-primary font-mono">{matchId}</span>
             </p>
         </div>
