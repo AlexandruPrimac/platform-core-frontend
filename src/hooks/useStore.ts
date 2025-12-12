@@ -17,7 +17,7 @@ export const useGames = () =>
  * Fetches basket details by ID
  */
 export const useBasket = (basketId: string | null) => {
-    const { resetBasket } = useBasketContext();
+    const {resetBasket} = useBasketContext();
 
     return useQuery({
         queryKey: ["basket", basketId],
@@ -43,7 +43,7 @@ export const useBasket = (basketId: string | null) => {
  */
 export const useAddToBasket = () => {
     const qc = useQueryClient();
-    const { basketId, setBasketId, resetBasket } = useBasketContext();
+    const {basketId, setBasketId, resetBasket} = useBasketContext();
 
     return useMutation({
         mutationFn: async (gameId: string) => {
@@ -63,9 +63,8 @@ export const useAddToBasket = () => {
         },
         onSuccess: (activeBasketId) => {
             // 3. Invalidate specific basket query
-            qc.invalidateQueries({ queryKey: ["basket", activeBasketId] });
-            qc.invalidateQueries({ queryKey: ["basket"] });
-            toast.success("Added to cart");
+            qc.invalidateQueries({queryKey: ["basket", activeBasketId]});
+            qc.invalidateQueries({queryKey: ["basket"]});
         },
         onError: async (error: any) => {
             console.error("Failed to add item:", error);
@@ -73,11 +72,9 @@ export const useAddToBasket = () => {
             if (error.response?.status === 404) {
                 await resetBasket();
                 toast.warning("Session refreshed. Please click 'Add' again.");
-            }
-            else if (error.response?.status === 409) {
+            } else if (error.response?.status === 409) {
                 toast.info("Item is already in your cart");
-            }
-            else {
+            } else {
                 toast.error("Failed to add item. Ensure you are logged in.");
             }
         }
@@ -89,13 +86,13 @@ export const useAddToBasket = () => {
  */
 export const useRemoveFromBasket = () => {
     const qc = useQueryClient();
-    const { basketId } = useBasketContext();
+    const {basketId} = useBasketContext();
 
     return useMutation({
         mutationFn: (gameId: string) =>
             basketService.removeItem(basketId || "", gameId),
         onSuccess: () => {
-            qc.invalidateQueries({ queryKey: ["basket"] });
+            qc.invalidateQueries({queryKey: ["basket"]});
             toast.success("Item removed");
         },
     });
@@ -106,12 +103,12 @@ export const useRemoveFromBasket = () => {
  */
 export const useClearBasket = () => {
     const qc = useQueryClient();
-    const { basketId } = useBasketContext();
+    const {basketId} = useBasketContext();
 
     return useMutation({
         mutationFn: () => basketService.clearBasket(basketId || ""),
         onSuccess: () => {
-            qc.invalidateQueries({ queryKey: ["basket"] });
+            qc.invalidateQueries({queryKey: ["basket"]});
             toast.success("Basket cleared");
         },
     });

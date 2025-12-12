@@ -1,14 +1,15 @@
 import {useParams} from "react-router-dom"
 import {useContext, useEffect, useState} from "react"
-import {GameSummaryHeader} from "../components/gameSummaryPage/GameSummaryHeader.tsx";
-import {GameSummaryStats} from "../components/gameSummaryPage/GameSummaryStats.tsx";
-import {GameSummaryActions} from "../components/gameSummaryPage/GameSummaryActions.tsx";
-import {GameAchievements} from "../components/gameSummaryPage/GameAchievements.tsx";
+
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import SecurityContext from "../context/SecurityContext";
 import {gameStatsApi} from "../services/gameStatsService";
 import type {GameSessionStats} from "../model/gameSessionStats";
+import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
+import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
+import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";
+import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 
 export default function GameSummaryPage() {
     const {id: matchId} = useParams<{ id: string }>()

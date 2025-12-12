@@ -1,7 +1,6 @@
 import {useMemo, useState} from "react"
 import {Gamepad2, ShoppingCart, Sparkles} from "lucide-react"
-import {useAddToBasket} from "../hooks/useStore.ts"
-import {useActiveGames} from "../hooks/useGameRegistry.ts"
+import {useAddToBasket, useGames} from "../hooks/useStore.ts"
 import {toast} from "sonner"
 import Navbar from "../components/common/Navbar"
 import Footer from "../components/common/Footer"
@@ -14,13 +13,12 @@ import StoreActiveFilters from "../components/storePage/filters/StoreActiveFilte
 import StorePriceRange from "../components/storePage/filters/StorePriceRange.tsx"
 import StoreGameModal from "../components/storePage/StoreModal.tsx"
 import StoreGameCard from "../components/storePage/StoreGameCard.tsx"
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+
 
 type SortOption = "name" | "price-low" | "price-high"
 
 export default function StorePage() {
-    //  Use active games (public) instead of all games (admin)
-    const {data: games = [], isLoading} = useActiveGames()
+    const {data: games = [], isLoading} = useGames()
     const addToBasket = useAddToBasket()
 
     // State management
@@ -89,7 +87,7 @@ export default function StorePage() {
 
     // Loading state
     if (isLoading) {
-        return <LoadingState message="Loading amazing games...."/>
+        return <LoadingState message="Loading amazing games..."/>
     }
 
     return (
@@ -220,7 +218,6 @@ export default function StorePage() {
                 />
             )}
 
-            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )
