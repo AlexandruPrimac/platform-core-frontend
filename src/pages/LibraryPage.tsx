@@ -12,6 +12,7 @@ import type {Game} from "../model/game.ts"
 import FilterSidebar from "../components/libraryPage/FiltersSideBar.tsx";
 import GamesGridView from "../components/libraryPage/GameGridView.tsx";
 import StatsSidebar from "../components/libraryPage/StatsSideBar.tsx";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 type SortOption = "name" | "date" | "favorites"
 type ViewMode = "grid" | "list"
@@ -166,6 +167,7 @@ export default function EnhancedLibraryPage() {
                 />
             )}
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )

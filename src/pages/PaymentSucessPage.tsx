@@ -7,6 +7,7 @@ import Navbar from "../components/common/Navbar.tsx"
 import Footer from "../components/common/Footer"
 import {useBasketContext} from "../context/BasketContext"
 import {toast} from "sonner"
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 export default function SuccessPage() {
     const navigate = useNavigate()
@@ -143,6 +144,7 @@ export default function SuccessPage() {
                 </div>
             </main>
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )

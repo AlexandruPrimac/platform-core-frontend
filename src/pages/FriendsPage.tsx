@@ -5,6 +5,7 @@ import PlayerSearch from "../components/friendsPage/PlayerSearch.tsx";
 import RequestList from "../components/friendsPage/RequestList.tsx";
 import FriendList from "../components/friendsPage/FriendList.tsx";
 import SentRequestList from "../components/friendsPage/SentRequestList.tsx";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
 
 export default function FriendsPage() {
     return (
@@ -44,6 +45,7 @@ export default function FriendsPage() {
                 </div>
             </main>
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );
