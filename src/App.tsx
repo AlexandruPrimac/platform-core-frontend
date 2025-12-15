@@ -20,6 +20,7 @@ import DeveloperDashboardPage from "./pages/DeveloperDashboardPage.tsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.tsx";
 import { useContext } from "react";
 import SecurityContext from "./context/SecurityContext";
+import AchievementsPage from "./pages/AchievementsPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -58,6 +59,7 @@ function AppRoutes() {
                         <Route path="/friends" element={<PageWrapper><RouteGuard><FriendsPage/></RouteGuard></PageWrapper>}/>
                         <Route path="/basket" element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
                         <Route path="/success" element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
+                        <Route path="/achievements" element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>} />
                     </>
                 )}
 

@@ -10,6 +10,7 @@ import type {CreatePlayerRequest} from "../model/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
 import {AxiosError} from "axios";
+import {useNavigate} from "react-router-dom";
 
 type RoleType = "player" | "developer" | "no_role";
 
@@ -19,6 +20,8 @@ export default function ProfilePage() {
     const [selectedRole, setSelectedRole] = useState<RoleType>("no_role");
     const [submitted, setSubmitted] = useState(false);
     const [viewMode, setViewMode] = useState<"view" | "edit">("view");
+
+    const navigate = useNavigate();
 
     const createPlayerMutation = useCreatePlayer();
     const {data: playerData, isLoading: playerLoading} = usePlayer(playerId || "");
@@ -95,12 +98,35 @@ export default function ProfilePage() {
             <div>
                 <Navbar/>
                 <main className="min-h-screen bg-background">
-                    <ProfileView
-                        playerData={playerData}
-                        selectedRole={selectedRole}
-                        loggedInUser={loggedInUser} // <--- ADD THIS LINE
-                        onEditClick={handleEditProfile}
-                    />
+
+                    <div className="max-w-4xl mx-auto px-6 py-12">
+                        <ProfileView
+                            playerData={playerData}
+                            selectedRole={selectedRole}
+                            loggedInUser={loggedInUser}
+                            onEditClick={handleEditProfile}
+                        />
+
+                        <div className="flex justify-center mt-10">
+                            <button
+                                onClick={() => navigate("/achievements")}
+                                className="
+                                    glass-effect
+                                    border border-primary/30
+                                    hover:border-primary/60
+                                    px-6 py-3
+                                    rounded-xl
+                                    font-semibold
+                                    text-white
+                                    hover:scale-105
+                                    transition-all
+                                "
+                            >
+                                View Achievements
+                            </button>
+                        </div>
+                    </div>
+
                 </main>
                 <Footer/>
             </div>

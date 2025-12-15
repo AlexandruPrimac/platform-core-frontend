@@ -1,0 +1,18 @@
+export interface AchievementMetadata {
+    description?: string;
+    category?: string;
+    progress?: number;
+    target?: number;
+    percentage?: number;
+    completed: boolean;
+    icon_url?: string;
+    points?: number;
+}
+
+export interface Achievement {
+    achievementId: string;
+    achievementName: string;
+    playerId: string;
+    timestamp: string;
+    metadata: AchievementMetadata;
+}

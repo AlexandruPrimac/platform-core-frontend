@@ -1,6 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import { Client, type IMessage } from "@stomp/stompjs";
-import type { LobbyEvent, LobbyMode, LobbyStatus, GameReadyEvent, Difficulty } from "../model/lobby";
+import type {
+    LobbyEvent,
+    LobbyMode,
+    LobbyStatus,
+    Difficulty
+} from "../model/lobby";
+import { showAchievementToast } from "../components/achievementsPage/AchievementUnlockToast";
+import type { Achievement } from "../model/achievement";
+
+interface GameReadyPlayer {
+    playerId: string;
+    playerUrl: string;
+}
+
+interface GameReadyEvent {
+    type: "GAME_READY";
+    players: GameReadyPlayer[];
+}
+
+interface GameEndedEvent {
+    type: "GAME_ENDED";
+    achievements?: Achievement[];
+}
+
+type GameSessionEvent = GameReadyEvent | GameEndedEvent;
+
 
 interface UseLobbyWebSocketArgs {
     lobbyId: string;
@@ -15,6 +40,7 @@ interface UseLobbyWebSocketResult {
     lobbyMode: LobbyMode;
     aiDifficulty: Difficulty | null;
     opponentJoined: boolean;
+    unlockedAchievements: Achievement[];
     setLobbyModeOnServer: (mode: LobbyMode) => void;
     setAiDifficultyOnServer: (difficulty: Difficulty) => void;
     startGameOnServer: () => void;
@@ -34,7 +60,7 @@ export function useLobbyWebSocket({
                                       lobbyId,
                                       currentPlayerId,
                                       accessToken,
-                                      onGameStarted,
+                                      onGameStarted
                                   }: UseLobbyWebSocketArgs): UseLobbyWebSocketResult {
     const clientRef = useRef<Client | null>(null);
 
@@ -45,89 +71,64 @@ export function useLobbyWebSocket({
     const [opponentJoined, setOpponentJoined] = useState(false);
     const [matchId, setMatchId] = useState<string | null>(null);
 
-    // Keep callback fresh
+    const [unlockedAchievements, setUnlockedAchievements] = useState<Achievement[]>([]);
+
     const onGameStartedRef = useRef(onGameStarted);
     useEffect(() => {
         onGameStartedRef.current = onGameStarted;
     }, [onGameStarted]);
 
     useEffect(() => {
-        console.log("[WS][Lobby] Initializing WebSocket connection...");
-        console.log("   - lobbyId:", lobbyId);
-        console.log("   - currentPlayerId:", currentPlayerId);
-
-        if (!lobbyId || !currentPlayerId) {
-            console.log("[WS][Lobby] Missing lobbyId or currentPlayerId, skipping connection");
-            return;
-        }
+        if (!lobbyId || !currentPlayerId) return;
 
         const wsUrl = import.meta.env.VITE_WS_URL;
-        console.log("   - WebSocket URL:", wsUrl);
-
         if (!wsUrl) {
-            console.error("VITE_WS_URL missing!");
+            console.error("Missing VITE_WS_URL");
             return;
         }
 
-        const connectHeaders: Record<string, string> = {};
-        if (accessToken) {
-            connectHeaders.Authorization = `Bearer ${accessToken}`;
-            console.log("   - Auth token present:", accessToken.substring(0, 20) + "...");
-        } else {
-            console.log("   - No auth token");
-        }
+        const headers: Record<string, string> = {};
+        if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
         const client = new Client({
             brokerURL: wsUrl,
             reconnectDelay: 5000,
-            connectHeaders,
+            connectHeaders: headers,
             debug: (msg) => console.debug("[WS][Lobby]", msg),
         });
-        
 
         client.onConnect = () => {
             setIsConnected(true);
 
-            const topic = `/topic/lobbies/${lobbyId}`;
-
-            client.subscribe(topic, (message: IMessage) => {
+            client.subscribe(`/topic/lobbies/${lobbyId}`, (message: IMessage) => {
+                let data: LobbyEvent;
                 try {
-                    const data = JSON.parse(message.body) as LobbyEvent;
+                    data = JSON.parse(message.body);
+                } catch {
+                    console.error("Failed to parse LobbyEvent:", message.body);
+                    return;
+                }
 
-                    setLobbyStatus(data.status);
-                    setLobbyMode(data.lobbyMode);
+                setLobbyStatus(data.status);
+                setLobbyMode(data.lobbyMode);
 
-                    // Update AI difficulty from server
-                    // @ts-ignore
-                    if (data.aiDifficulty && data.aiDifficulty !== "NON") {
-                        setAiDifficulty(data.aiDifficulty);
-                    }
+                // FIX: remove invalid "NON" check
+                if (data.aiDifficulty) {
+                    setAiDifficulty(data.aiDifficulty);
+                }
 
-                    if (data.opponentPlayerId) {
-                        setOpponentJoined(true);
-                    }
+                if (data.opponentPlayerId) {
+                    setOpponentJoined(true);
+                }
 
-                    // Capture matchId when game is starting
-                    if (data.matchId) {
-                        setMatchId(data.matchId);
-                    } else {
-                    }
-                } catch (err) {
-                    console.error("Raw message:", message.body);
+                if (data.matchId) {
+                    setMatchId(data.matchId);
                 }
             });
-
         };
 
-        client.onStompError = (frame) => {
-            setIsConnected(false);
-            console.error("[WS][Lobby] STOMP error:", frame.headers["message"]);
-        };
-
-        client.onWebSocketClose = () => {
-            setIsConnected(false);
-            console.warn("[WS][Lobby] WebSocket closed");
-        };
+        client.onStompError = () => setIsConnected(false);
+        client.onWebSocketClose = () => setIsConnected(false);
 
         clientRef.current = client;
         client.activate();
@@ -139,101 +140,61 @@ export function useLobbyWebSocket({
         };
     }, [lobbyId, currentPlayerId, accessToken]);
 
-    // Log matchId changes
-    useEffect(() => {
-        console.log("[WS][GameSession] matchId state changed:", matchId);
-    }, [matchId]);
 
-    // Subscribe to game session topic when matchId is available
     useEffect(() => {
-        console.log("🔄 [WS][GameSession] Effect triggered - checking conditions...");
-        console.log("   - Client exists:", !!clientRef.current);
-        console.log("   - Client connected:", clientRef.current?.connected);
-        console.log("   - matchId:", matchId);
-        console.log("   - currentPlayerId:", currentPlayerId);
-
         const client = clientRef.current;
-        if (!client) {
-            console.log("[WS][GameSession] No client available");
-            return;
-        }
-        if (!client.connected) {
-            console.log("[WS][GameSession] Client not connected");
-            return;
-        }
-        if (!matchId) {
-            console.log("[WS][GameSession] No matchId yet - waiting...");
-            return;
-        }
-        if (!currentPlayerId) {
-            console.log("[WS][GameSession] No currentPlayerId");
-            return;
-        }
+        if (!client || !client.connected || !matchId || !currentPlayerId) return;
 
-        const gameSessionTopic = `/topic/game-sessions/${matchId}`;
-        console.log("[WS][GameSession] All conditions met! Subscribing to:", gameSessionTopic);
+        const subscription = client.subscribe(
+            `/topic/game-sessions/${matchId}`,
+            (message: IMessage) => {
+                let event: GameSessionEvent;
 
-        const subscription = client.subscribe(gameSessionTopic, (message: IMessage) => {
-            console.log("📨 [WS][GameSession] Received message:", message.body);
-            try {
-                const event = JSON.parse(message.body) as GameReadyEvent;
-                console.log("[WS][GameSession] Parsed event:", event);
-                console.log("   - Event type:", event.type);
-                console.log("   - Players:", event.players);
+                try {
+                    event = JSON.parse(message.body);
+                } catch {
+                    console.error("[WS] Error parsing game session message:", message.body);
+                    return;
+                }
 
+                // GAME READY → redirect player
                 if (event.type === "GAME_READY") {
-                    console.log("🎮 [WS][GameSession] Processing GAME_READY event");
-
-                    // Find the player URL for the current player
-                    const playerData = event.players.find(
+                    const player = event.players.find(
                         (p) => p.playerId === currentPlayerId
                     );
-
-                    console.log("🔍 [WS][GameSession] Looking for player:", currentPlayerId);
-                    console.log("   - Found player data:", playerData);
-
-                    if (playerData?.playerUrl) {
-                        console.log("[WS][GameSession] Redirecting to:", playerData.playerUrl);
-                        onGameStartedRef.current(playerData.playerUrl);
-                    } else {
-                        console.error("[WS][GameSession] No playerUrl found for current player");
-                        console.error("   - Current player ID:", currentPlayerId);
-                        console.error("   - Available players:", event.players);
+                    if (player) {
+                        onGameStartedRef.current(player.playerUrl);
                     }
                 }
-            } catch (err) {
-                console.error("[WS][GameSession] Failed to parse message:", err);
-                console.error("Raw message:", message.body);
+
+                // GAME ENDED → achievements
+                if (event.type === "GAME_ENDED") {
+                    if (Array.isArray(event.achievements)) {
+
+                        setUnlockedAchievements(event.achievements);
+
+                        event.achievements.forEach((achievement) => {
+                            try {
+                                showAchievementToast(achievement);
+                            } catch (err) {
+                                console.error("Toast error:", err);
+                            }
+                        });
+                    }
+                }
             }
-        });
+        );
 
-        console.log("[WS][GameSession] Subscription successful!");
-
-        return () => {
-            console.log("[WS][GameSession] Unsubscribing from", gameSessionTopic);
-            subscription.unsubscribe();
-        };
+        return () => subscription.unsubscribe();
     }, [matchId, currentPlayerId]);
 
-    // ---- Send Functions ----
 
     const sendMessage = (msg: LobbyClientMessage) => {
         const client = clientRef.current;
-        if (!client || !client.connected) {
-            console.warn("[WS][Lobby] Cannot send message - client not connected");
-            return;
-        }
+        if (!client || !client.connected) return;
 
-        // Include Authorization header in EACH message sent
         const headers: Record<string, string> = {};
-        if (accessToken) {
-            headers.Authorization = `Bearer ${accessToken}`;
-            console.debug("[WS][Lobby] Sending message with auth token:", accessToken.substring(0, 20) + "...");
-        } else {
-            console.warn("[WS][Lobby] No access token available when sending message!");
-        }
-
-        console.debug("[WS][Lobby] Publishing to:", `/app/lobbies/${lobbyId}`, "with headers:", headers);
+        if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
         client.publish({
             destination: `/app/lobbies/${lobbyId}`,
@@ -244,44 +205,21 @@ export function useLobbyWebSocket({
 
     const setLobbyModeOnServer = (mode: LobbyMode) => {
         if (mode === "UNDECIDED") return;
-
-        sendMessage({
-            type: "SET_MODE",
-            payload: {
-                lobbyId,
-                mode,
-            },
-        });
-
-        setLobbyMode(mode); // optimistic
+        sendMessage({ type: "SET_MODE", payload: { lobbyId, mode } });
+        setLobbyMode(mode);
     };
 
     const setAiDifficultyOnServer = (difficulty: Difficulty) => {
-        sendMessage({
-            type: "SET_AI_DIFFICULTY",
-            payload: {
-                lobbyId,
-                aiDifficulty: difficulty,
-            },
-        });
-
-        setAiDifficulty(difficulty); // optimistic
+        sendMessage({ type: "SET_AI_DIFFICULTY", payload: { lobbyId, aiDifficulty: difficulty } });
+        setAiDifficulty(difficulty);
     };
 
-    const startGameOnServer = () => {
-        sendMessage({
-            type: "START_GAME",
-            payload: { lobbyId },
-        });
-    };
+    const startGameOnServer = () =>
+        sendMessage({ type: "START_GAME", payload: { lobbyId } });
 
-    const joinLobbyOnServer = () => {
-        console.debug("[WS][Lobby] Joining lobby", lobbyId);
-        sendMessage({
-            type: "JOIN_LOBBY",
-            payload: { lobbyId },
-        });
-    };
+    const joinLobbyOnServer = () =>
+        sendMessage({ type: "JOIN_LOBBY", payload: { lobbyId } });
+
 
     return {
         isConnected,
@@ -289,6 +227,7 @@ export function useLobbyWebSocket({
         lobbyMode,
         aiDifficulty,
         opponentJoined,
+        unlockedAchievements,
         setLobbyModeOnServer,
         setAiDifficultyOnServer,
         startGameOnServer,
