@@ -1,31 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Client, type IMessage } from "@stomp/stompjs";
-import type {
-    LobbyEvent,
-    LobbyMode,
-    LobbyStatus,
-    Difficulty
-} from "../model/lobby";
-import { showAchievementToast } from "../components/achievementsPage/AchievementUnlockToast";
-import type { Achievement } from "../model/achievement";
-
-interface GameReadyPlayer {
-    playerId: string;
-    playerUrl: string;
-}
-
-interface GameReadyEvent {
-    type: "GAME_READY";
-    players: GameReadyPlayer[];
-}
-
-interface GameEndedEvent {
-    type: "GAME_ENDED";
-    achievements?: Achievement[];
-}
-
-type GameSessionEvent = GameReadyEvent | GameEndedEvent;
-
+import type { LobbyEvent, LobbyMode, LobbyStatus, GameReadyEvent, Difficulty } from "../model/lobby";
 
 interface UseLobbyWebSocketArgs {
     lobbyId: string;
@@ -40,7 +15,6 @@ interface UseLobbyWebSocketResult {
     lobbyMode: LobbyMode;
     aiDifficulty: Difficulty | null;
     opponentJoined: boolean;
-    unlockedAchievements: Achievement[];
     setLobbyModeOnServer: (mode: LobbyMode) => void;
     setAiDifficultyOnServer: (difficulty: Difficulty) => void;
     startGameOnServer: () => void;
@@ -60,7 +34,7 @@ export function useLobbyWebSocket({
                                       lobbyId,
                                       currentPlayerId,
                                       accessToken,
-                                      onGameStarted
+                                      onGameStarted,
                                   }: UseLobbyWebSocketArgs): UseLobbyWebSocketResult {
     const clientRef = useRef<Client | null>(null);
 
@@ -70,8 +44,6 @@ export function useLobbyWebSocket({
     const [aiDifficulty, setAiDifficulty] = useState<Difficulty | null>(null);
     const [opponentJoined, setOpponentJoined] = useState(false);
     const [matchId, setMatchId] = useState<string | null>(null);
-
-    const [unlockedAchievements, setUnlockedAchievements] = useState<Achievement[]>([]);
 
     const onGameStartedRef = useRef(onGameStarted);
     useEffect(() => {
@@ -83,7 +55,7 @@ export function useLobbyWebSocket({
 
         const wsUrl = import.meta.env.VITE_WS_URL;
         if (!wsUrl) {
-            console.error("Missing VITE_WS_URL");
+            console.error("VITE_WS_URL missing!");
             return;
         }
 
@@ -101,28 +73,18 @@ export function useLobbyWebSocket({
             setIsConnected(true);
 
             client.subscribe(`/topic/lobbies/${lobbyId}`, (message: IMessage) => {
-                let data: LobbyEvent;
                 try {
-                    data = JSON.parse(message.body);
+                    const data = JSON.parse(message.body) as LobbyEvent;
+
+                    setLobbyStatus(data.status);
+                    setLobbyMode(data.lobbyMode);
+
+                    if (data.aiDifficulty) setAiDifficulty(data.aiDifficulty);
+                    if (data.opponentPlayerId) setOpponentJoined(true);
+                    if (data.matchId) setMatchId(data.matchId);
+
                 } catch {
-                    console.error("Failed to parse LobbyEvent:", message.body);
-                    return;
-                }
-
-                setLobbyStatus(data.status);
-                setLobbyMode(data.lobbyMode);
-
-                // FIX: remove invalid "NON" check
-                if (data.aiDifficulty) {
-                    setAiDifficulty(data.aiDifficulty);
-                }
-
-                if (data.opponentPlayerId) {
-                    setOpponentJoined(true);
-                }
-
-                if (data.matchId) {
-                    setMatchId(data.matchId);
+                    console.error("Failed to parse lobby event:", message.body);
                 }
             });
         };
@@ -135,7 +97,7 @@ export function useLobbyWebSocket({
 
         return () => {
             setIsConnected(false);
-            client.deactivate();
+            void client.deactivate(); // FIX ESLint warning
             clientRef.current = null;
         };
     }, [lobbyId, currentPlayerId, accessToken]);
@@ -145,45 +107,25 @@ export function useLobbyWebSocket({
         const client = clientRef.current;
         if (!client || !client.connected || !matchId || !currentPlayerId) return;
 
-        const subscription = client.subscribe(
-            `/topic/game-sessions/${matchId}`,
-            (message: IMessage) => {
-                let event: GameSessionEvent;
+        const topic = `/topic/game-sessions/${matchId}`;
 
-                try {
-                    event = JSON.parse(message.body);
-                } catch {
-                    console.error("[WS] Error parsing game session message:", message.body);
-                    return;
-                }
+        const subscription = client.subscribe(topic, (message: IMessage) => {
+            try {
+                const event = JSON.parse(message.body) as GameReadyEvent;
 
-                // GAME READY → redirect player
                 if (event.type === "GAME_READY") {
                     const player = event.players.find(
                         (p) => p.playerId === currentPlayerId
                     );
-                    if (player) {
+                    if (player?.playerUrl) {
                         onGameStartedRef.current(player.playerUrl);
                     }
                 }
 
-                // GAME ENDED → achievements
-                if (event.type === "GAME_ENDED") {
-                    if (Array.isArray(event.achievements)) {
-
-                        setUnlockedAchievements(event.achievements);
-
-                        event.achievements.forEach((achievement) => {
-                            try {
-                                showAchievementToast(achievement);
-                            } catch (err) {
-                                console.error("Toast error:", err);
-                            }
-                        });
-                    }
-                }
+            } catch {
+                console.error("Failed to parse game session message:", message.body);
             }
-        );
+        });
 
         return () => subscription.unsubscribe();
     }, [matchId, currentPlayerId]);
@@ -220,14 +162,12 @@ export function useLobbyWebSocket({
     const joinLobbyOnServer = () =>
         sendMessage({ type: "JOIN_LOBBY", payload: { lobbyId } });
 
-
     return {
         isConnected,
         lobbyStatus,
         lobbyMode,
         aiDifficulty,
         opponentJoined,
-        unlockedAchievements,
         setLobbyModeOnServer,
         setAiDifficultyOnServer,
         startGameOnServer,
