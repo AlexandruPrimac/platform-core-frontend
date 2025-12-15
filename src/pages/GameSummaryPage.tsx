@@ -1,52 +1,93 @@
-import {useParams} from "react-router-dom";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
-import {GameSummaryHeader} from "../components/gameSummaryPage/GameSummaryHeader";
-import {GameSummaryStats} from "../components/gameSummaryPage/GameSummaryStats";
-import {GameSummaryActions} from "../components/gameSummaryPage/GameSummaryActions";
-import AchievementCard from "../components/achievementsPage/AchievementCard";
-import type { Achievement } from "../model/achievement";
+import {useParams} from "react-router-dom"
+import {useContext, useEffect, useState} from "react"
 
-const MOCK_GAME_DATA = {
-    message: "Game simulated successfully",
-    matchId: "be3546b4-e6f1-436c-9a33-bf39a7b4c059",
-    winner: "eb9ba0fc-7ce8-4f8f-97d4-462b659c0d1d",
-    stats: { moves: 24, durationSeconds: 51, randomValue: 0.86 },
-    achievements: [] as Achievement[],
-};
+import Navbar from "../components/common/Navbar.tsx";
+import Footer from "../components/common/Footer.tsx";
+import SecurityContext from "../context/SecurityContext";
+import {gameStatsApi} from "../services/gameStatsService";
+import type {GameSessionStats} from "../model/gameSessionStats";
+import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
+import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
+import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";
+import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 
 export default function GameSummaryPage() {
-    useParams<{ id: string; }>();
+    const {id: matchId} = useParams<{ id: string }>()
+    const {playerId} = useContext(SecurityContext)
+    const [gameData, setGameData] = useState<GameSessionStats | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
 
-    const gameData = MOCK_GAME_DATA;
+    useEffect(() => {
+        if (!matchId) {
+            setError("No match ID provided")
+            setLoading(false)
+            return
+        }
+
+        const fetchGameData = async () => {
+            try {
+                setLoading(true)
+                const data = await gameStatsApi.getGameSessionStats(matchId)
+                setGameData(data)
+            } catch (err) {
+                console.error("Failed to fetch game session stats:", err)
+                setError("Failed to load game results")
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchGameData()
+    }, [matchId])
+
+    if (loading) {
+        return (
+            <main className="min-h-screen bg-background">
+                <Navbar/>
+                <div className="max-w-2xl mx-auto px-4 pt-30 text-center">
+                    <p className="text-muted-foreground">Loading game results...</p>
+                </div>
+                <Footer/>
+            </main>
+        )
+    }
+
+    if (error || !gameData) {
+        return (
+            <main className="min-h-screen bg-background">
+                <Navbar/>
+                <div className="max-w-2xl mx-auto px-4 pt-30 text-center">
+                    <p className="text-destructive">{error || "Failed to load game data"}</p>
+                </div>
+                <Footer/>
+            </main>
+        )
+    }
 
     return (
         <main className="min-h-screen bg-background">
-            <Navbar />
+            <Navbar/>
             <div className="max-w-2xl mx-auto px-4 pt-30">
-
                 <GameSummaryHeader
                     matchId={gameData.matchId}
-                    winner={gameData.winner}
-                    playerName={gameData.winner}
+                    winnerId={gameData.winner.playerId}
+                    winnerName={gameData.winner.playerName}
+                    currentPlayerId={playerId || ""}
                 />
 
-                <GameSummaryStats {...gameData.stats} />
+                <GameSummaryStats
+                    stats={gameData.stats}
+                />
 
-                <GameSummaryActions />
+                <GameAchievements
+                    achievements={gameData.achievements}
+                    currentPlayerId={playerId || ""}
+                />
 
-                {gameData.achievements.length > 0 && (
-                    <div className="mt-12">
-                        <h2 className="text-2xl font-bold mb-4">New Achievements</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {gameData.achievements.map((ach) => (
-                                <AchievementCard achievement={ach} key={ach.achievementId} />
-                            ))}
-                        </div>
-                    </div>
-                )}
+                <GameSummaryActions/>
             </div>
-            <Footer />
+            <Footer/>
         </main>
-    );
+    )
 }
