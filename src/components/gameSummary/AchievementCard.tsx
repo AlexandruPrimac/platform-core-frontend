@@ -1,13 +1,13 @@
-import type { Achievement } from "../../model/achievement";
-import AchievementProgressBar from "./AchievementProgressBar";
-import { Lock, Trophy } from "lucide-react";
+import type {Achievement} from "../../model/achievement.ts";
+import AchievementProgressBar from "./AchievementProgressBar.tsx";
+import {Lock, Trophy} from "lucide-react";
 
 interface Props {
     achievement: Achievement;
     onClick?: () => void;
 }
 
-export default function AchievementCard({ achievement, onClick }: Props) {
+export default function AchievementCard({achievement, onClick}: Props) {
     const meta = achievement.metadata;
     const completed = meta.completed;
     const percentage = meta.percentage ?? 0;
@@ -28,7 +28,7 @@ export default function AchievementCard({ achievement, onClick }: Props) {
                     alt={achievement.achievementName}
                     className="w-12 h-12 rounded-md"
                 />
-                {!completed && <Lock className="text-muted-foreground" />}
+                {!completed && <Lock className="text-muted-foreground"/>}
             </div>
 
             <h3 className="font-bold text-lg">{achievement.achievementName}</h3>
@@ -43,7 +43,7 @@ export default function AchievementCard({ achievement, onClick }: Props) {
             {/* Progress */}
             {meta.target && (
                 <>
-                    <AchievementProgressBar percentage={percentage} />
+                    <AchievementProgressBar percentage={percentage}/>
                     <p className="text-xs text-muted-foreground mt-1">
                         {meta.progress}/{meta.target} — {percentage}%
                     </p>

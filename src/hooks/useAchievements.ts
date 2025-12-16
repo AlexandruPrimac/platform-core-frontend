@@ -3,7 +3,7 @@ import {achievementService} from '../services/achievementService'
 import type {PlayerAchievement} from '../model/achievement'
 
 export function usePlayerAchievements(
-    playerId?: string,
+    playerId?: string | null,
     gameId?: string
 ) {
     return useQuery<PlayerAchievement[], Error>({

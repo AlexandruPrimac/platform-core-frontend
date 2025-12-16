@@ -1,26 +1,24 @@
-"use client"
-
-import {useState} from "react"
+import {useContext, useState} from "react"
 import {useNavigate, useParams} from "react-router-dom"
 import {ArrowLeft, Award, Lock, Star, Target, TrendingUp, Trophy, Zap} from "lucide-react"
-
 import type {PlayerAchievement} from "../model/achievement"
 import {usePlayerAchievements} from "../hooks/useAchievements.ts";
-import {useScrollAnimation} from "../hooks/useScrollAnimation.ts";
 import Navbar from "../components/common/Navbar.tsx";
+import SecurityContext from "../context/SecurityContext.ts";
+import {usePlayerGame} from "../hooks/usePlayerGame.ts";
 
 type FilterType = "all" | "unlocked" | "locked" | "in-progress"
 
-export default function AchievementsPage() {
+export default function GameOverviewPage() {
     const {gameId} = useParams<{ gameId: string }>()
     const navigate = useNavigate()
 
-    // TODO: Get playerId from auth context/session
-    const playerId = "c6e32183-8086-4a18-93fa-efc19402798d"
+    const {playerId} = useContext(SecurityContext);
 
     const {data: achievements = [], isLoading, error} = usePlayerAchievements(playerId, gameId)
     const [filter, setFilter] = useState<FilterType>("all")
-    const headerAnimation = useScrollAnimation()
+
+    const {data: game} = usePlayerGame(gameId)
 
     // Calculate statistics
     const stats = {
@@ -40,47 +38,68 @@ export default function AchievementsPage() {
         return true
     })
 
-    // Get rarity based on points
-    const getRarity = (points: number) => {
-        if (points >= 100) return {name: "Legendary", color: "text-yellow-400", bg: "bg-yellow-400/10"}
-        if (points >= 50) return {name: "Epic", color: "text-purple-400", bg: "bg-purple-400/10"}
-        if (points >= 25) return {name: "Rare", color: "text-blue-400", bg: "bg-blue-400/10"}
-        return {name: "Common", color: "text-gray-400", bg: "bg-gray-400/10"}
-    }
-
     return (
         <div className="min-h-screen bg-background">
             <Navbar/>
 
-            <main className="max-w-7xl mx-auto px-4 pt-24 pb-12">
-                {/* Header with back button and title */}
-                <div
-                    ref={headerAnimation.ref}
-                    className={`transition-all duration-700 ${
-                        headerAnimation.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                    }`}
-                >
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6 group"
-                    >
-                        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform"/>
-                        <span className="font-medium">Back</span>
-                    </button>
+            <main className="max-w-screen-2xl mx-auto px-6 pt-24 pb-12">
 
-                    <div className="flex items-center gap-4 mb-8">
-                        <div
-                            className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-animation">
-                            <Trophy className="w-8 h-8 text-white"/>
+                <button
+                    onClick={() => navigate(-1)}
+                    className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6 group"
+                >
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform"/>
+                    <span className="font-medium">Back</span>
+                </button>
+                {/* Header with back button and title */}
+                <div>
+                    <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-center">
+                            <span
+                                className="bg-gradient-to-r from-purple-400 via-blue-400 to-violet-500 bg-clip-text text-transparent">
+                                Game Overview
+                            </span>
+                    </h1>
+                    <p className="text-muted-foreground text-center pb-15 ">
+                        Track your progress and earn rewards
+                    </p>
+                </div>
+                {/* Game info */}
+                {game && (
+                    <div className="glass-effect rounded-xl p-6 border border-border mb-10 flex items-center gap-6">
+                        {/* Game icon */}
+                        <div className="w-20 h-20 rounded-xl overflow-hidden border border-border flex-shrink-0">
+                            <img
+                                src={game.iconUrl || "/placeholder.svg"}
+                                alt={game.name}
+                                className="w-full h-full object-cover"
+                            />
                         </div>
-                        <div>
-                            <h1 className="text-4xl font-bold text-foreground bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
-                                Achievements
-                            </h1>
-                            <p className="text-muted-foreground mt-1">Track your progress and earn rewards</p>
+
+                        {/* Game details */}
+                        <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-3 mb-1">
+                                <h2 className="text-2xl font-bold text-foreground">
+                                    {game.name}
+                                </h2>
+
+                                {game.favourite && (
+                                    <Star className="w-5 h-5 text-yellow-400 fill-yellow-400"/>
+                                )}
+                            </div>
+
+                            <p className="text-muted-foreground line-clamp-2">
+                                {game.description}
+                            </p>
+
+                            <p className="text-xs text-muted-foreground mt-2">
+                                Purchased on{" "}
+                                {new Date(game.purchasedAt).toLocaleDateString()}
+                            </p>
                         </div>
                     </div>
+                )}
 
+                <div>
                     {/* Stats overview */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                         <div
@@ -181,9 +200,9 @@ export default function AchievementsPage() {
                         <p className="text-sm text-muted-foreground mt-1">Try adjusting your filters</p>
                     </div>
                 ) : (
-                    <div className="space-y-4">
-                        {filteredAchievements.map((achievement, index) => (
-                            <AchievementCard key={achievement.achievementKey} achievement={achievement} index={index}/>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {filteredAchievements.map((achievement) => (
+                            <AchievementCard key={achievement.achievementKey} achievement={achievement}/>
                         ))}
                     </div>
                 )}
@@ -193,31 +212,27 @@ export default function AchievementsPage() {
 }
 
 // Achievement card component
-function AchievementCard({achievement, index}: { achievement: PlayerAchievement; index: number }) {
-    const cardAnimation = useScrollAnimation()
+function AchievementCard({achievement}: { achievement: PlayerAchievement }) {
     const rarity = getRarity(achievement.points)
 
-    // Calculate progress percentage
     const progressPercent =
         achievement.currentProgress && achievement.targetValue
-            ? Math.min((achievement.currentProgress / achievement.targetValue) * 100, 100)
+            ? Math.min(
+                (achievement.currentProgress / achievement.targetValue) * 100,
+                100
+            )
             : 0
 
     return (
-        <div
-            ref={cardAnimation.ref}
-            style={{transitionDelay: `${index * 50}ms`}}
-            className={`transition-all duration-700 ${
-                cardAnimation.isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
-            }`}
-        >
+        <div className="h-full">
             <div
-                className={`glass-effect rounded-xl p-6 border transition-all hover:scale-[1.02] ${
+                className={`glass-effect rounded-xl p-6 border transition-all hover:scale-[1.02] h-full flex flex-col ${
                     achievement.unlocked
                         ? "border-primary hover:border-primary hover:shadow-[0_0_20px_rgba(167,139,250,0.3)]"
                         : "border-border hover:border-border/60"
                 } ${achievement.unlocked ? "" : "opacity-70"}`}
             >
+                {/* Top content */}
                 <div className="flex items-start gap-4">
                     {/* Icon */}
                     <div
@@ -248,54 +263,72 @@ function AchievementCard({achievement, index}: { achievement: PlayerAchievement;
                         )}
                     </div>
 
-                    {/* Content */}
+                    {/* Title + description */}
                     <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-4 mb-2">
                             <div className="flex-1 min-w-0">
-                                <h3 className="text-lg font-bold text-foreground mb-1">{achievement.name}</h3>
-                                <p className="text-sm text-muted-foreground line-clamp-2">{achievement.description}</p>
+                                <h3 className="text-lg font-bold text-foreground mb-1 line-clamp-1">
+                                    {achievement.name}
+                                </h3>
+                                <p className="text-sm text-muted-foreground line-clamp-2">
+                                    {achievement.description}
+                                </p>
                             </div>
+
                             <div className="flex items-center gap-3 flex-shrink-0">
-                <span className={`px-3 py-1 rounded-lg text-xs font-medium ${rarity.bg} ${rarity.color}`}>
-                  {rarity.name}
-                </span>
+                                <span
+                                    className={`px-3 py-1 rounded-lg text-xs font-medium ${rarity.bg} ${rarity.color}`}
+                                >
+                                    {rarity.name}
+                                </span>
                                 <div className="flex items-center gap-1 text-accent">
                                     <Star className="w-4 h-4 fill-accent"/>
-                                    <span className="font-bold">{achievement.points}</span>
+                                    <span className="font-bold">
+                                        {achievement.points}
+                                    </span>
                                 </div>
                             </div>
                         </div>
-
-                        {/* Progress bar for in-progress achievements */}
-                        {!achievement.unlocked && achievement.currentProgress !== null && achievement.targetValue && (
-                            <div className="mt-4">
-                                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                                    <span>Progress</span>
-                                    <span>
-                    {achievement.currentProgress} / {achievement.targetValue}
-                  </span>
-                                </div>
-                                <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden">
-                                    <div
-                                        className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-500 shimmer-effect"
-                                        style={{width: `${progressPercent}%`}}
-                                    />
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Completion date */}
-                        {achievement.unlocked && achievement.completedAt && (
-                            <p className="text-xs text-muted-foreground mt-3">
-                                Unlocked on {new Date(achievement.completedAt).toLocaleDateString()}
-                            </p>
-                        )}
                     </div>
                 </div>
+
+                {/* Spacer pushes bottom content down */}
+                <div className="flex-1"/>
+
+                {/* Bottom content */}
+                {!achievement.unlocked &&
+                    achievement.currentProgress !== null &&
+                    achievement.targetValue && (
+                        <div className="mt-4">
+                            <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                                <span>Progress</span>
+                                <span>
+                                    {achievement.currentProgress} /{" "}
+                                    {achievement.targetValue}
+                                </span>
+                            </div>
+                            <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden">
+                                <div
+                                    className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-500 shimmer-effect"
+                                    style={{width: `${progressPercent}%`}}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                {achievement.unlocked && achievement.completedAt && (
+                    <p className="text-xs text-muted-foreground mt-4">
+                        Unlocked on{" "}
+                        {new Date(
+                            achievement.completedAt
+                        ).toLocaleDateString()}
+                    </p>
+                )}
             </div>
         </div>
     )
 }
+
 
 // Helper function to get rarity
 function getRarity(points: number) {

@@ -20,7 +20,7 @@ import DeveloperDashboardPage from "./pages/DeveloperDashboardPage.tsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.tsx";
 import {useContext} from "react";
 import SecurityContext from "./context/SecurityContext";
-import AchievementsPage from "./pages/AchievementsPage.tsx";
+import GameOverviewPage from "./pages/GameOverviewPage.tsx";
 
 
 const queryClient = new QueryClient()
@@ -54,7 +54,7 @@ function AppRoutes() {
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
 
                 <Route path="/achievements/:gameId"
-                       element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>}/>
+                       element={<PageWrapper><RouteGuard><GameOverviewPage/></RouteGuard></PageWrapper>}/>
 
                 {/* --- PLAYER & GUEST ROUTES (Basket/Library/Social) --- */}
                 {/* Guests: Route exists -> Click -> RouteGuard redirects to Login */}
@@ -70,7 +70,7 @@ function AppRoutes() {
                         <Route path="/success"
                                element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
                         <Route path="/achievements"
-                               element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>}/>
+                               element={<PageWrapper><RouteGuard><GameOverviewPage/></RouteGuard></PageWrapper>}/>
 
                     </>
                 )}
