@@ -29,4 +29,38 @@ export interface PlayerAchievement {
     completedAt?: string | null
 }
 
+interface RarityInfo {
+    name: string
+    color: string
+    bg: string
+}
+
+export function getRarity(points: number): RarityInfo {
+    if (points >= 100) {
+        return {
+            name: "Legendary",
+            color: "text-yellow-400",
+            bg: "bg-yellow-400/10"
+        }
+    }
+    if (points >= 50) {
+        return {
+            name: "Epic",
+            color: "text-purple-400",
+            bg: "bg-purple-400/10"
+        }
+    }
+    if (points >= 25) {
+        return {
+            name: "Rare",
+            color: "text-blue-400",
+            bg: "bg-blue-400/10"
+        }
+    }
+    return {
+        name: "Common",
+        color: "text-gray-400",
+        bg: "bg-gray-400/10"
+    }
+}
 
