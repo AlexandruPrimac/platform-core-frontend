@@ -1,29 +1,14 @@
-import {api} from "./api"
+import {api} from './api'
+import type {PlayerAchievement} from '../model/achievement'
 
-export interface AchievementDTO {
-    achievementId: string;
-    achievementName: string;
-    playerId: string;
-    timestamp: string;
-    progress?: number;
-    metadata: {
-        description?: string;
-        category?: string;
-        progress?: number;
-        target?: number;
-        percentage?: number;
-        completed: boolean;
-        icon_url?: string;
-        points?: number;
-    };
-}
-
-export async function getAchievementsForPlayer(playerId: string) {
-    try {
-        const res = await api.get(`/players/${playerId}/achievements`);
-        return res.data as AchievementDTO[];
-    } catch (e) {
-        console.error("Failed to fetch achievements", e);
-        return [];
+export const achievementService = {
+    async getPlayerAchievements(
+        playerId: string,
+        gameId: string
+    ): Promise<PlayerAchievement[]> {
+        const response = await api.get<PlayerAchievement[]>(
+            `/api/players/${playerId}/games/${gameId}/achievements`
+        )
+        return response.data
     }
 }

@@ -1,10 +1,20 @@
-import {useQuery} from "@tanstack/react-query";
-import {getAchievementsForPlayer} from "../services/achievementService";
+import {useQuery} from '@tanstack/react-query'
+import {achievementService} from '../services/achievementService'
+import type {PlayerAchievement} from '../model/achievement'
 
-export function useAchievements(playerId: string) {
-    return useQuery({
-        queryKey: ["achievements", playerId],
-        queryFn: () => getAchievementsForPlayer(playerId),
-        enabled: !!playerId
-    });
+export function usePlayerAchievements(
+    playerId?: string,
+    gameId?: string
+) {
+    return useQuery<PlayerAchievement[], Error>({
+        queryKey: ['playerAchievements', playerId, gameId],
+        queryFn: () =>
+            achievementService.getPlayerAchievements(
+                playerId as string,
+                gameId as string
+            ),
+        enabled: !!playerId && !!gameId,
+        staleTime: 1000 * 60, // 1 minute
+        retry: 1,
+    })
 }

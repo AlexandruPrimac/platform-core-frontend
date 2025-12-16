@@ -53,6 +53,9 @@ function AppRoutes() {
                 <Route path="/lobby/:lobbyId"
                        element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
 
+                <Route path="/achievements/:gameId"
+                       element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>}/>
+
                 {/* --- PLAYER & GUEST ROUTES (Basket/Library/Social) --- */}
                 {/* Guests: Route exists -> Click -> RouteGuard redirects to Login */}
                 {/* Dev/Admin: Route DOES NOT EXIST -> Fallback to Home */}
@@ -66,7 +69,8 @@ function AppRoutes() {
                                element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
                         <Route path="/success"
                                element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
-                        <Route path="/achievements" element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>} />
+                        <Route path="/achievements"
+                               element={<PageWrapper><RouteGuard><AchievementsPage/></RouteGuard></PageWrapper>}/>
 
                     </>
                 )}
