@@ -10,7 +10,6 @@ import type {CreatePlayerRequest} from "../model/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
 import EmptyState from "../components/common/EmptyState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
-import {useNavigate} from "react-router-dom";
 
 type RoleType = "player" | "developer" | "no_role";
 
@@ -20,8 +19,6 @@ export default function ProfilePage() {
     const [selectedRole, setSelectedRole] = useState<RoleType>("no_role");
     const [submitted, setSubmitted] = useState(false);
     const [viewMode, setViewMode] = useState<"view" | "edit">("view");
-
-    const navigate = useNavigate();
 
     const createPlayerMutation = useCreatePlayer();
     const {data: playerData, isLoading: playerLoading, isError: playerError, error} = usePlayer(playerId || "");
@@ -92,10 +89,12 @@ export default function ProfilePage() {
                 <div>
                     <Navbar/>
                     <main className="min-h-screen bg-background flex items-center justify-center">
-                        <div className="max-w-md mx-auto p-6 bg-gradient-to-br from-red-500/10 to-orange-500/10 rounded-xl border border-red-500/20">
+                        <div
+                            className="max-w-md mx-auto p-6 bg-gradient-to-br from-red-500/10 to-orange-500/10 rounded-xl border border-red-500/20">
                             <h2 className="text-2xl font-bold mb-4 text-red-400">Error Loading Profile</h2>
                             <p className="text-muted-foreground mb-4">
-                                Failed to load player profile. The backend may not be running or there's an issue with the player data.
+                                Failed to load player profile. The backend may not be running or there's an issue with
+                                the player data.
                             </p>
                             <p className="text-sm text-muted-foreground mb-4">
                                 Error: {error?.message || "Unknown error"}
@@ -128,25 +127,6 @@ export default function ProfilePage() {
                             selectedRole={selectedRole}
                             onEditClick={handleEditProfile}
                         />
-
-                        <div className="flex justify-center mt-10">
-                            <button
-                                onClick={() => navigate("/achievements")}
-                                className="
-                                    glass-effect
-                                    border border-primary/30
-                                    hover:border-primary/60
-                                    px-6 py-3
-                                    rounded-xl
-                                    font-semibold
-                                    text-white
-                                    hover:scale-105
-                                    transition-all
-                                "
-                            >
-                                View Achievements
-                            </button>
-                        </div>
                     </div>
 
                 </main>

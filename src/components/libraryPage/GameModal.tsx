@@ -169,7 +169,7 @@ export default function GameModal({game, onClose, onPlay}: GameModalProps) {
                                     onClick={handleViewAchievements}
                                     className="w-full py-2 bg-blue-500/20 border border-blue-400/50 text-blue-300 rounded-lg font-semibold hover:bg-blue-500 hover:text-white transition-all flex justify-center"
                                 >
-                                    View Achievements
+                                    Overview
                                 </button>
                             </div>
 

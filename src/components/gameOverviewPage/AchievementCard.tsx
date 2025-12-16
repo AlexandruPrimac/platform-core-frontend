@@ -1,7 +1,6 @@
 import {Lock, Star, Trophy, Zap} from "lucide-react"
 import {getRarity, type PlayerAchievement} from "../../model/achievement"
 
-
 interface AchievementCardProps {
     achievement: PlayerAchievement
 }
@@ -96,7 +95,7 @@ export default function AchievementCard({achievement}: AchievementCardProps) {
                             </div>
                             <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden">
                                 <div
-                                    className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-[2000ms] ease-out shimmer-effect"
+                                    className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-[2000ms] ease-out"
                                     style={{width: `${progressPercent}%`}}
                                 />
                             </div>
