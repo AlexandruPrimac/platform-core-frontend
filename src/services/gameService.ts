@@ -45,3 +45,16 @@ export async function toggleGameFavourite(gameId: string, favourite: boolean): P
         await removeGameFromFavourites(gameId)
     }
 }
+
+/**
+ * Fetch a specific game for the authenticated player
+ */
+export async function fetchPlayerGame(gameId: string): Promise<Game> {
+    const playerId = getPlayerId()
+
+    const response = await api.get<Game>(
+        `/api/players/${playerId}/games/${gameId}`
+    )
+
+    return response.data
+}
