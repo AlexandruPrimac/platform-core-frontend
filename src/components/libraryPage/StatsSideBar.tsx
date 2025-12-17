@@ -1,4 +1,5 @@
-import {Gamepad2, Star, Target, TrendingUp, Trophy} from "lucide-react"
+import {BarChart3, Gamepad2, Star, Trophy} from "lucide-react"
+import {Link} from "react-router-dom"
 import type {Game} from "../../model/game.ts"
 
 interface StatsSidebarProps {
@@ -17,8 +18,10 @@ export default function StatsSidebar({
                                          onGameClick
                                      }: StatsSidebarProps) {
     return (
-        <div className={`${isOpen ? 'w-80' : 'w-0'} transition-all duration-300 overflow-hidden flex-shrink-0`}>
+        <div className={`${isOpen ? "w-80" : "w-0"} transition-all duration-300 overflow-hidden flex-shrink-0`}>
             <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sticky top-24 space-y-6">
+
+                {/* Header */}
                 <div className="flex items-center gap-2 mb-4">
                     <Trophy className="w-5 h-5 text-purple-400"/>
                     <h2 className="text-lg font-semibold text-white">Library at a Glance</h2>
@@ -47,32 +50,12 @@ export default function StatsSidebar({
                     </p>
                 </div>
 
-                {/* Games Completed - Placeholder */}
-                <div
-                    className="bg-gradient-to-br from-green-600/20 to-emerald-600/20 border border-green-500/30 rounded-xl p-4">
-                    <div className="flex items-center justify-between mb-2">
-                        <span className="text-gray-300 text-sm">Games Completed</span>
-                        <Target className="w-5 h-5 text-green-400"/>
-                    </div>
-                    <p className="text-3xl font-bold text-white">-</p>
-                    <p className="text-xs text-gray-400 mt-1">Coming soon</p>
-                </div>
-
-                {/* Hours Played - Placeholder */}
-                <div
-                    className="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border border-blue-500/30 rounded-xl p-4">
-                    <div className="flex items-center justify-between mb-2">
-                        <span className="text-gray-300 text-sm">Hours Played</span>
-                        <TrendingUp className="w-5 h-5 text-blue-400"/>
-                    </div>
-                    <p className="text-3xl font-bold text-white">-</p>
-                    <p className="text-xs text-gray-400 mt-1">Coming soon</p>
-                </div>
-
                 {/* Recent Activity */}
                 {recentGames.length > 0 && (
                     <div className="border-t border-white/10 pt-4">
-                        <h3 className="text-sm font-semibold text-gray-400 uppercase mb-3">Recently Added</h3>
+                        <h3 className="text-sm font-semibold text-gray-400 uppercase mb-3">
+                            Recently Added
+                        </h3>
                         <div className="space-y-2">
                             {recentGames.map(game => (
                                 <div
@@ -96,6 +79,25 @@ export default function StatsSidebar({
                         </div>
                     </div>
                 )}
+
+                {/* View Full Stats Button */}
+                {/* View Full Stats */}
+                <Link
+                    to="/stats"
+                    className="
+        liquid-glass
+        ripple-effect
+        group
+        flex items-center justify-center gap-2
+        w-full py-2.5
+        text-sm font-medium text-white/90
+        hover:text-white
+        transition-all
+    "
+                >
+                    <BarChart3 className="w-4 h-4 opacity-80 group-hover:opacity-100 transition-opacity"/>
+                    <span>View full stats</span>
+                </Link>
             </div>
         </div>
     )

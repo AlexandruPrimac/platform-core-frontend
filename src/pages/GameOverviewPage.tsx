@@ -10,6 +10,8 @@ import GameInfoCard from "../components/gameOverviewPage/GameInfoCard.tsx";
 import StatsOverview from "../components/gameOverviewPage/StatsOverview.tsx";
 import FilterButtons from "../components/gameOverviewPage/FilterButtons.tsx";
 import AchievementsList from "../components/gameOverviewPage/AchievementsList.tsx";
+import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import Footer from "../components/common/Footer.tsx";
 
 
 type FilterType = "all" | "unlocked" | "locked" | "in-progress"
@@ -68,6 +70,8 @@ export default function GameOverviewPage() {
                     error={error}
                 />
             </main>
+            <ChatbotFloatingButton/>
+            <Footer/>
         </div>
     )
 }

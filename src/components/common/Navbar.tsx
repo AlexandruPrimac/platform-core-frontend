@@ -70,6 +70,8 @@ export default function Navbar() {
                             <>
                                 <Link to="/library"
                                       className="text-foreground/70 hover:text-primary transition-colors">Library</Link>
+                                <Link to="/stats"
+                                      className="text-foreground/70 hover:text-primary transition-colors">Stats</Link>
                                 <Link to="/social"
                                       className="text-foreground/70 hover:text-primary transition-colors">Social</Link>
                             </>
