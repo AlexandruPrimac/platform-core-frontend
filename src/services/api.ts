@@ -3,11 +3,11 @@ import {keycloak} from '../context/SecurityContextProvider';
 
 /**
  * Platform Backend API (Spring Boot)
- * Port: 8080
+ * Port: 6969
  * Requires: Keycloak authentication
  */
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080',
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:6969',
     headers: {'Content-Type': 'application/json'},
 });
 
