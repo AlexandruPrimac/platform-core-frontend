@@ -1,142 +1,110 @@
-import {useContext, useEffect, useState} from 'react';
-import {useParams} from 'react-router-dom';
-import {LobbyPage} from './LobbyPage';
-import {getLobbyById} from '../services/lobbyService';
-import type {LobbyResponse} from '../model/lobbyResponse';
-import {getCurrentPlayerId} from '../services/playerService';
-import SecurityContext from '../context/SecurityContext';
-import type {GameInfo} from "../model/game.ts";
+import {useContext, useEffect, useState} from "react"
+import {useParams} from "react-router-dom"
+import {LobbyPage} from "./LobbyPage"
+import {getLobbyById} from "../services/lobbyService"
+import type {LobbyResponse} from "../model/lobbyResponse"
+import {getCurrentPlayerId} from "../services/playerService"
+import SecurityContext from "../context/SecurityContext"
+import {usePlayerGame} from "../hooks/usePlayerGame"
+import type {Game} from "../model/game"
 
 export function LobbyPageWrapper() {
-    const {lobbyId} = useParams<{ lobbyId: string }>();
-    const [lobbyData, setLobbyData] = useState<LobbyResponse | null>(null);
-    const [gameInfo, setGameInfo] = useState<GameInfo | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const {lobbyId} = useParams<{ lobbyId: string }>()
 
-    const {isInitialised, isAuthenticated} = useContext(SecurityContext);
-    const currentPlayerId = getCurrentPlayerId();
+    const {isInitialised, isAuthenticated} = useContext(SecurityContext)
+    const currentPlayerId = getCurrentPlayerId()
 
-    // Wait for Keycloak to initialize
-    if (!isInitialised) {
-        return (
-            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <div className="text-center">
-                    <div
-                        className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
-                    <p className="text-slate-300">Initializing...</p>
-                </div>
-            </div>
-        );
-    }
+    const [lobbyData, setLobbyData] = useState<LobbyResponse | null>(null)
+    const [error, setError] = useState<string | null>(null)
 
-    // Redirect to login if not authenticated
-    if (!isAuthenticated()) {
-        return (
-            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <div className="text-center max-w-md">
-                    <h1 className="text-2xl font-bold text-yellow-400 mb-4">Authentication Required</h1>
-                    <p className="text-slate-300 mb-6">
-                        You need to be logged in to view this lobby.
-                    </p>
-                    <button
-                        onClick={() => window.location.href = '/login'}
-                        className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg text-white transition"
-                    >
-                        Login
-                    </button>
-                </div>
-            </div>
-        );
-    }
+    /* ───────────── FETCH LOBBY (HOOK SAFE) ───────────── */
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
         if (!lobbyId) return;
 
-        async function fetchLobbyData() {
+        const id = lobbyId; // <-- capture narrowed value
+
+        async function fetchLobby() {
             try {
-                setLoading(true);
                 setError(null);
-
-                // Fetch lobby data using your existing API service
-                const lobby = await getLobbyById(lobbyId!);
+                const lobby = await getLobbyById(id);
                 setLobbyData(lobby);
-
-                // TODO: Fetch game info using your game service
-                // const game = await getGameById(lobby.gameId);
-                // setGameInfo(game);
-
-                // For now, mock game data - replace with actual API call
-                setGameInfo({
-                    id: lobby.gameId,
-                    title: "Example Game",
-                    description: "An exciting multiplayer game",
-                    genre: "Strategy",
-                    estimatedDuration: "15-30 min",
-                    minPlayers: 2,
-                    maxPlayers: 2,
-                    thumbnailUrl: "https://m.media-amazon.com/images/I/81fEiLrmZ8L._AC_UF894,1000_QL80_.jpg",
-                });
-
             } catch (err) {
-                console.error('Failed to fetch lobby:', err);
-                setError('Failed to load lobby. Please check the URL and try again.');
-            } finally {
-                setLoading(false);
+                console.error("Failed to fetch lobby:", err);
+                setError("Failed to load lobby.");
             }
         }
 
-        fetchLobbyData();
+        fetchLobby();
     }, [lobbyId]);
 
-    // Loading state
-    if (loading) {
+
+    /* ───────────── FETCH GAME (YOUR HOOK) ───────────── */
+
+    const {
+        data: game,
+        isLoading: gameLoading,
+        error: gameError,
+    } = usePlayerGame(lobbyData?.gameId)
+
+    /* ───────────── AUTH GUARDS (AFTER HOOKS) ───────────── */
+
+    if (!isInitialised) {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <div className="text-center">
-                    <div
-                        className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-slate-600 border-t-slate-200 mb-4"></div>
-                    <p className="text-slate-300">Loading lobby...</p>
-                </div>
+                <p className="text-slate-300">Initializing…</p>
             </div>
-        );
+        )
     }
 
-    // Error state
-    if (error || !lobbyData || !gameInfo) {
+    if (!isAuthenticated()) {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <div className="text-center max-w-md">
-                    <h1 className="text-2xl font-bold text-red-400 mb-4">Error</h1>
-                    <p className="text-slate-300 mb-6">
-                        {error || 'Failed to load lobby data'}
-                    </p>
-                    <a
-                        href="/"
-                        className="inline-block px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-lg text-slate-100 transition"
-                    >
-                        Go Home
-                    </a>
-                </div>
+                <button
+                    onClick={() => (window.location.href = "/login")}
+                    className="px-6 py-3 bg-blue-600 rounded-lg text-white"
+                >
+                    Login
+                </button>
             </div>
-        );
+        )
     }
 
-    // Determine if current user is the owner
-    const isOwner = lobbyData.ownerPlayerId === currentPlayerId;
+    /* ───────────── LOADING / ERROR ───────────── */
 
-    // Generate invite link
-    const inviteLink = `${window.location.origin}/lobby/${lobbyId}`;
-    // @ts-ignore
-    const inviteCode = lobbyData.inviteCode || lobbyId.substring(0, 6).toUpperCase();
+    if (!lobbyData || gameLoading) {
+        return (
+            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+                <p className="text-slate-300">Loading lobby…</p>
+            </div>
+        )
+    }
+
+    if (error || gameError || !game) {
+        return (
+            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+                <p className="text-red-400">
+                    {error ?? gameError?.message ?? "Failed to load game"}
+                </p>
+            </div>
+        )
+    }
+
+    /* ───────────── DERIVED DATA ───────────── */
+
+    const isOwner = lobbyData.ownerPlayerId === currentPlayerId
+    const inviteLink = `${window.location.origin}/lobby/${lobbyId}`
+    const inviteCode =
+        lobbyData.inviteCode ?? lobbyId!.substring(0, 6).toUpperCase()
+
+    /* ───────────── RENDER ───────────── */
 
     return (
         <LobbyPage
-            game={gameInfo}
+            game={game as Game}
             initialInviteLink={inviteLink}
             initialInviteCode={inviteCode}
             isOwner={isOwner}
         />
-    );
+    )
 }

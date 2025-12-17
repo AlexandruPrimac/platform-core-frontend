@@ -15,17 +15,26 @@ import {LobbyPlayerWaiting} from "../components/LobbyPage/LobbyPlayerWaiting.tsx
 import {LobbyModeSelection} from "../components/LobbyPage/LobbyModeSelection.tsx";
 import {LobbyStartSection} from "../components/LobbyPage/LobbyStartSection.tsx";
 import {toast} from "sonner";
-import type {GameInfo} from "../model/game.ts";
 import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import type {Game} from "../model/game.ts";
 
 interface LobbyPageProps {
-    game: GameInfo;
+    game: Game;
     initialInviteLink?: string;
     initialInviteCode?: string;
     isOwner: boolean;
 }
 
-export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner}: LobbyPageProps): JSX.Element {
+export function LobbyPage({
+                              game,
+                              initialInviteLink,
+                              initialInviteCode,
+                              isOwner
+                          }: LobbyPageProps): JSX.Element {
+    useEffect(() => {
+        console.log("Lobby game:", game);
+    }, [game]);
+
     const {lobbyId} = useParams<{ lobbyId: string }>();
     const [mode, setMode] = useState<LobbyMode>("UNDECIDED");
     const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
