@@ -45,3 +45,19 @@ export async function toggleGameFavourite(gameId: string, favourite: boolean): P
         await removeGameFromFavourites(gameId)
     }
 }
+
+/**
+ * Response from direct game launch API
+ */
+export interface DirectLaunchResponse {
+    matchId: string;
+    redirectUrl: string;
+}
+
+/**
+ * Launch a game directly without lobby (for games with externalAcl enabled)
+ */
+export async function launchGameDirectly(gameId: string): Promise<DirectLaunchResponse> {
+    const response = await api.post<DirectLaunchResponse>(`/api/games/${gameId}/play`)
+    return response.data
+}

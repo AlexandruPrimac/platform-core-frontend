@@ -10,6 +10,7 @@ export interface StoreCatalogEntry {
     rules?: string;
     iconUrl?: string;
     developerId?: string;
+    externalAcl: boolean;
 }
 
 /**
