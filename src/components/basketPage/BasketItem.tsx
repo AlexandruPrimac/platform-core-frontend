@@ -25,7 +25,7 @@ export default function BasketItem({
                 {/* Image */}
                 <div className="w-24 h-24 rounded-xl overflow-hidden border-2 border-primary/20">
                     <img
-                        src={item.iconUrl || "/placeholder.svg"}
+                        src={item.iconUrl}
                         alt={item.name}
                         className="w-full h-full object-cover"
                     />

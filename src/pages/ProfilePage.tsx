@@ -89,10 +89,12 @@ export default function ProfilePage() {
                 <div>
                     <Navbar/>
                     <main className="min-h-screen bg-background flex items-center justify-center">
-                        <div className="max-w-md mx-auto p-6 bg-gradient-to-br from-red-500/10 to-orange-500/10 rounded-xl border border-red-500/20">
+                        <div
+                            className="max-w-md mx-auto p-6 bg-gradient-to-br from-red-500/10 to-orange-500/10 rounded-xl border border-red-500/20">
                             <h2 className="text-2xl font-bold mb-4 text-red-400">Error Loading Profile</h2>
                             <p className="text-muted-foreground mb-4">
-                                Failed to load player profile. The backend may not be running or there's an issue with the player data.
+                                Failed to load player profile. The backend may not be running or there's an issue with
+                                the player data.
                             </p>
                             <p className="text-sm text-muted-foreground mb-4">
                                 Error: {error?.message || "Unknown error"}
@@ -118,12 +120,17 @@ export default function ProfilePage() {
             <div>
                 <Navbar/>
                 <main className="min-h-screen bg-background">
-                    <ProfileView
-                        playerData={playerData}
-                        selectedRole={selectedRole}
-                        onEditClick={handleEditProfile}
-                    />
+
+                    <div className="max-w-4xl mx-auto px-6 py-12">
+                        <ProfileView
+                            playerData={playerData}
+                            selectedRole={selectedRole}
+                            onEditClick={handleEditProfile}
+                        />
+                    </div>
+
                 </main>
+
                 <Footer/>
             </div>
         );

@@ -10,6 +10,7 @@ import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx
 import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
 import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";
 import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
+import AchievementCard from "../components/gameSummary/AchievementCard.tsx";
 
 export default function GameSummaryPage() {
     const {id: matchId} = useParams<{ id: string }>()
@@ -86,6 +87,17 @@ export default function GameSummaryPage() {
                 />
 
                 <GameSummaryActions/>
+
+                {gameData.achievements.length > 0 && (
+                    <div className="mt-12">
+                        <h2 className="text-2xl font-bold mb-4">New Achievements</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {gameData.achievements.map((ach) => (
+                                <AchievementCard achievement={ach} key={ach.achievementId}/>
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
             <Footer/>
         </main>

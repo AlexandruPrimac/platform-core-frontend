@@ -1,50 +1,56 @@
-import type {GameInfo} from "../../model/game.ts";
+import type {Game} from "../../model/game.ts";
 
 interface LobbyGameInfoProps {
-    game: GameInfo
+    game: Game;
 }
 
 export function LobbyGameInfo({game}: LobbyGameInfoProps) {
     return (
-        <section className="glass-effect rounded-2xl p-6 shadow-xl flex flex-col gap-4">
+        <section className="flex flex-col gap-4">
+            {/* Game name */}
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                {game.title}
+                {game.name}
             </h1>
 
-            {game.thumbnailUrl && (
+            {/* Game icon */}
+            {game.iconUrl && (
                 <div className="rounded-xl overflow-hidden border border-border">
                     <img
-                        src={game.thumbnailUrl}
-                        alt={game.title}
-                        className="w-full h-85 object-cover"
+                        src={game.iconUrl}
+                        alt={game.name}
+                        className="w-full h-80 object-cover"
                     />
                 </div>
             )}
 
-            <p className="text-sm text-muted-foreground leading-relaxed">
-                {game.description}
-            </p>
+            {/* Description */}
+            {game.description && (
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                    {game.description}
+                </p>
+            )}
 
+            {/* Meta info */}
             <div className="mt-2 grid grid-cols-2 gap-3 text-xs">
-                <div className="glass-effect rounded-xl p-3 border border-border/50">
-                    <p className="font-semibold text-foreground mb-1">Genre</p>
-                    <p className="text-muted-foreground">{game.genre}</p>
-                </div>
-                <div className="glass-effect rounded-xl p-3 border border-border/50">
-                    <p className="font-semibold text-foreground mb-1">Average game</p>
-                    <p className="text-muted-foreground">{game.estimatedDuration}</p>
-                </div>
-                <div className="glass-effect rounded-xl p-3 border border-border/50">
-                    <p className="font-semibold text-foreground mb-1">Players</p>
-                    <p className="text-muted-foreground">
-                        {game.minPlayers}–{game.maxPlayers} players
-                    </p>
-                </div>
-                <div className="glass-effect rounded-xl p-3 border border-border/50">
-                    <p className="font-semibold text-foreground mb-1">Modes</p>
-                    <p className="text-muted-foreground">AI, Multiplayer</p>
-                </div>
+                <InfoCard
+                    label="Favorite"
+                    value={game.favourite ? "Yes" : "No"}
+                />
+
+                <InfoCard
+                    label="Purchased"
+                    value={new Date(game.purchasedAt).toLocaleDateString()}
+                />
             </div>
         </section>
-    )
+    );
+}
+
+function InfoCard({label, value}: { label: string; value: string }) {
+    return (
+        <div className="glass-effect rounded-xl p-3 border border-border/50">
+            <p className="font-semibold text-foreground mb-1">{label}</p>
+            <p className="text-muted-foreground">{value}</p>
+        </div>
+    );
 }
