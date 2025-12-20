@@ -1,6 +1,6 @@
-import {useGameStats} from "../../hooks/useGameStats";
-import {useGames} from "../../hooks/useGames";
-import type {GameStats} from "../../model/gameStats";
+import {useGameStats} from "../../hooks/useGameStats.ts";
+import {useGames} from "../../hooks/useGames.ts";
+import type {GameStats} from "../../model/gameStats.ts";
 
 interface GameStatsSectionProps {
     playerId: string;
@@ -12,7 +12,8 @@ export default function GameStatsSection({playerId}: GameStatsSectionProps) {
 
     if (statsLoading || gamesLoading) {
         return (
-            <div className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10 mb-8">
+            <div
+                className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10 mb-8">
                 <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
                     Game Statistics
                 </h2>
@@ -25,7 +26,8 @@ export default function GameStatsSection({playerId}: GameStatsSectionProps) {
 
     if (statsError) {
         return (
-            <div className="bg-gradient-to-br from-orange-500/5 to-yellow-500/5 rounded-xl p-6 border border-orange-500/10 mb-8">
+            <div
+                className="bg-gradient-to-br from-orange-500/5 to-yellow-500/5 rounded-xl p-6 border border-orange-500/10 mb-8">
                 <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
                     Game Statistics
                 </h2>
@@ -38,7 +40,8 @@ export default function GameStatsSection({playerId}: GameStatsSectionProps) {
 
     if (!gameStats || gameStats.length === 0) {
         return (
-            <div className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10 mb-8">
+            <div
+                className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10 mb-8">
                 <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
                     Game Statistics
                 </h2>
@@ -55,11 +58,8 @@ export default function GameStatsSection({playerId}: GameStatsSectionProps) {
     );
 
     return (
-        <div className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-xl p-6 border border-purple-500/10 mb-8">
-            <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-                Game Statistics
-            </h2>
-
+        <section className="space-y-8">
+            {/* Game cards */}
             <div className="space-y-6">
                 {gameStats.map((stat) => (
                     <GameStatCard
@@ -69,7 +69,7 @@ export default function GameStatsSection({playerId}: GameStatsSectionProps) {
                     />
                 ))}
             </div>
-        </div>
+        </section>
     );
 }
 
@@ -79,45 +79,29 @@ interface GameStatCardProps {
 }
 
 function GameStatCard({stat, gameName}: GameStatCardProps) {
-    const formatPlaytime = (hours: number) => {
-        if (hours < 1) {
-            return `${Math.round(hours * 60)}m`;
-        }
-        return `${hours.toFixed(1)}h`;
-    };
+    const formatPlaytime = (hours: number) =>
+        hours < 1 ? `${Math.round(hours * 60)}m` : `${hours.toFixed(1)}h`;
 
-    const formatWinRate = (rate: number) => {
-        return `${Math.round(rate * 100)}%`;
-    };
-
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        return date.toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric'
-        });
-    };
+    const formatWinRate = (rate: number) => `${Math.round(rate * 100)}%`;
 
     return (
-        <div className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 rounded-lg p-6 border border-purple-500/10">
-            {/* Game Name Header */}
-            <h3 className="text-xl font-bold mb-4 text-purple-300">
-                {gameName}
-            </h3>
+        <div
+            className="group liquid-glass rounded-xl p-6 transition-all hover:border-purple-400/60 hover:shadow-lg hover:shadow-purple-500/10">
+            {/* Header */}
+            <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-bold text-purple-300">
+                    {gameName}
+                </h3>
+                <span className="text-xs text-muted-foreground">
+                    Last played{" "}
+                    {new Date(stat.lastPlayedAt).toLocaleDateString()}
+                </span>
+            </div>
 
-            {/* Primary Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                <StatItem
-                    label="Games Played"
-                    value={stat.gamesPlayed.toString()}
-                    icon="🎮"
-                />
-                <StatItem
-                    label="Total Playtime"
-                    value={formatPlaytime(stat.totalPlaytimeHours)}
-                    icon="⏱️"
-                />
+            {/* Primary stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <StatItem label="Games Played" value={stat.gamesPlayed.toString()} icon="🎮"/>
+                <StatItem label="Playtime" value={formatPlaytime(stat.totalPlaytimeHours)} icon="⏱️"/>
                 <StatItem
                     label="Win Rate"
                     value={formatWinRate(stat.winRate)}
@@ -125,29 +109,20 @@ function GameStatCard({stat, gameName}: GameStatCardProps) {
                     highlight={stat.winRate > 0.5}
                 />
                 <StatItem
-                    label="Avg. Playtime"
+                    label="Avg. Game"
                     value={`${Math.round(stat.averagePlaytimeMinutes)}m`}
                     icon="📊"
                 />
             </div>
 
-            {/* Win/Loss/Draw Stats */}
-            <div className="grid grid-cols-3 gap-3 mb-4">
-                <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-green-400">{stat.wins}</div>
-                    <div className="text-xs text-muted-foreground">Wins</div>
-                </div>
-                <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-red-400">{stat.losses}</div>
-                    <div className="text-xs text-muted-foreground">Losses</div>
-                </div>
-                <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-yellow-400">{stat.draws}</div>
-                    <div className="text-xs text-muted-foreground">Draws</div>
-                </div>
+            {/* W / L / D */}
+            <div className="grid grid-cols-3 gap-3 mb-6">
+                <MiniStat label="Wins" value={stat.wins} color="green"/>
+                <MiniStat label="Losses" value={stat.losses} color="red"/>
+                <MiniStat label="Draws" value={stat.draws} color="yellow"/>
             </div>
 
-            {/* Aggregated Stats */}
+            {/* Aggregated stats */}
             {stat.aggregatedStats && Object.keys(stat.aggregatedStats).length > 0 && (
                 <div className="border-t border-purple-500/10 pt-4">
                     <h4 className="text-sm font-semibold text-muted-foreground mb-3">
@@ -157,9 +132,9 @@ function GameStatCard({stat, gameName}: GameStatCardProps) {
                         {Object.entries(stat.aggregatedStats).map(([key, value]) => (
                             <div
                                 key={key}
-                                className="bg-purple-500/5 rounded p-2 border border-purple-500/10"
+                                className="bg-purple-500/5 rounded-lg p-3 border border-purple-500/10"
                             >
-                                <div className="text-sm font-medium text-purple-300">
+                                <div className="text-xs text-muted-foreground">
                                     {formatStatKey(key)}
                                 </div>
                                 <div className="text-lg font-bold">
@@ -170,11 +145,6 @@ function GameStatCard({stat, gameName}: GameStatCardProps) {
                     </div>
                 </div>
             )}
-
-            {/* Last Played */}
-            <div className="mt-4 text-sm text-muted-foreground text-right">
-                Last played: {formatDate(stat.lastPlayedAt)}
-            </div>
         </div>
     );
 }
@@ -217,4 +187,27 @@ function formatStatValue(value: number): string {
         return value.toString();
     }
     return value.toFixed(2);
+}
+
+function MiniStat({
+                      label,
+                      value,
+                      color,
+                  }: {
+    label: string;
+    value: number;
+    color: "green" | "red" | "yellow";
+}) {
+    const colors = {
+        green: "bg-green-500/10 text-green-400 border-green-500/20",
+        red: "bg-red-500/10 text-red-400 border-red-500/20",
+        yellow: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
+    };
+
+    return (
+        <div className={`rounded-lg p-3 border text-center ${colors[color]}`}>
+            <div className="text-2xl font-bold">{value}</div>
+            <div className="text-xs text-muted-foreground">{label}</div>
+        </div>
+    );
 }

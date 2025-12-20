@@ -6,7 +6,6 @@ import type { Game } from "../../model/game.ts"
 import { useNavigate } from "react-router-dom"
 import { useGameFavourite } from "../../hooks/useGameFavorite.ts"
 import { useCreateLobby } from "../../hooks/useCreateLobby.ts"
-import { launchGameDirectly } from "../../services/gameService.ts"
 
 interface GameModalProps {
     game: Game
@@ -17,8 +16,6 @@ interface GameModalProps {
 export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
     const [isVisible, setIsVisible] = useState(false)
-    const [isLaunching, setIsLaunching] = useState(false)
-    const [launchError, setLaunchError] = useState<string | null>(null)
     const { toggleFavourite, isLoading } = useGameFavourite(game.gameId)
 
     const navigate = useNavigate()
@@ -52,47 +49,16 @@ export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
     }
 
     const handlePlayNow = async () => {
-        // Reset error state
-        setLaunchError(null)
-
-        // Debug logging to check externalAcl value
-        console.log("Game data:", game)
-        console.log("externalAcl value:", game.externalAcl)
-        console.log("externalAcl type:", typeof game.externalAcl)
-
-        // Check if game supports direct launch (externalAcl)
-        if (game.externalAcl) {
-            // Direct launch flow (no lobby)
-            console.log("Using direct launch flow")
-            try {
-                setIsLaunching(true)
-                const { redirectUrl } = await launchGameDirectly(game.gameId)
-
-                // Let parent know game was launched
-                onPlay()
-
-                // Navigate directly to game
-                navigate(redirectUrl)
-            } catch (error) {
-                console.error("Error launching game:", error)
-                setLaunchError("Failed to launch game. Please try again.")
-            } finally {
-                setIsLaunching(false)
-            }
-        } else {
-            // Lobby flow (existing behavior)
-            console.log("Using lobby flow, externalAcl is:", game.externalAcl)
-            const lobby = await createLobbyForGame()
-            if (!lobby) {
-                return
-            }
-
-            // Let parent know something was played
-            onPlay()
-
-            // Navigate to /lobby/{id}
-            navigate(`/lobby/${lobby.id}`)
+        const lobby = await createLobbyForGame()
+        if (!lobby) {
+            return
         }
+
+        // Optional: let parent know something was played
+        onPlay()
+
+        // Navigate to /lobby/{id}
+        navigate(`/lobby/${lobby.id}`)
     }
 
     return (
@@ -182,15 +148,15 @@ export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
                             <button
                                 type="button"
                                 onClick={handlePlayNow}
-                                disabled={isCreatingLobby || isLaunching}
+                                disabled={isCreatingLobby}
                                 className="w-full py-2 bg-purple-500/20 border border-purple-400/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition-all flex justify-center disabled:opacity-60 disabled:cursor-not-allowed"
                             >
-                                {isLaunching ? "Launching game..." : isCreatingLobby ? "Creating lobby..." : "Play Now"}
+                                {isCreatingLobby ? "Creating lobby..." : "Play Now"}
                             </button>
 
-                            {(createLobbyError || launchError) && (
+                            {createLobbyError && (
                                 <p className="mt-2 text-sm text-red-400 text-center">
-                                    {launchError || createLobbyError}
+                                    {createLobbyError}
                                 </p>
                             )}
                         </div>

@@ -1,4 +1,4 @@
-import {Filter, Star, Users} from "lucide-react"
+import {Filter, Star} from "lucide-react"
 
 interface FilterSidebarProps {
     isOpen: boolean
@@ -17,14 +17,8 @@ interface FilterSidebarProps {
 export default function FilterSidebar({
                                           isOpen,
                                           showFavoritesOnly,
-                                          selectedGenres,
-                                          selectedPlayers,
-                                          genres,
-                                          playerOptions,
                                           activeFiltersCount,
                                           onToggleFavorites,
-                                          onToggleGenre,
-                                          onTogglePlayers,
                                           onClearFilters
                                       }: FilterSidebarProps) {
     return (
@@ -66,50 +60,6 @@ export default function FilterSidebar({
                             <span className="font-medium">Favorites Only</span>
                         </div>
                     </button>
-                </div>
-
-                {/* Genre Filter */}
-                <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-3">Genre</h3>
-                    <div className="space-y-2 max-h-64 overflow-y-auto">
-                        {genres.map(genre => (
-                            <button
-                                key={genre}
-                                onClick={() => onToggleGenre(genre)}
-                                className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
-                                    selectedGenres.includes(genre)
-                                        ? "bg-purple-600 text-white"
-                                        : "bg-white/5 text-gray-300 hover:bg-white/10"
-                                }`}
-                            >
-                                {genre}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-
-                {/* Players Filter */}
-                <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-3 flex items-center gap-2">
-                        <Users className="w-4 h-4"/>
-                        Players
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2">
-                        {playerOptions.map(players => (
-                            <button
-                                key={players}
-                                onClick={() => onTogglePlayers(players)}
-                                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                                    selectedPlayers.includes(players)
-                                        ? "bg-purple-600 text-white"
-                                        : "bg-white/5 text-gray-300 hover:bg-white/10"
-                                }`}
-                            >
-                                {players}
-                            </button>
-                        ))}
-                    </div>
                 </div>
             </div>
         </div>
