@@ -8,6 +8,7 @@ export interface Game {
     iconUrl: string;
     favourite: boolean;
     purchasedAt: string;
+    externalAcl: boolean;
 }
 
 /**
