@@ -61,3 +61,16 @@ export async function launchGameDirectly(gameId: string): Promise<DirectLaunchRe
     const response = await api.post<DirectLaunchResponse>(`/api/games/${gameId}/play`)
     return response.data
 }
+
+/**
+ * Fetch a specific game for the authenticated player
+ */
+export async function fetchPlayerGame(gameId: string): Promise<Game> {
+    const playerId = getPlayerId()
+
+    const response = await api.get<Game>(
+        `/api/players/${playerId}/games/${gameId}`
+    )
+
+    return response.data
+}
