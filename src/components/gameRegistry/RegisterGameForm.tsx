@@ -41,7 +41,11 @@ export default function RegisterGameForm({onSuccess}: Props) {
                             <option value="STRATEGY" className="bg-gray-900 text-white">Strategy</option>
                             <option value="ACTION" className="bg-gray-900 text-white">Action</option>
                             <option value="PUZZLE" className="bg-gray-900 text-white">Puzzle</option>
-                            <option value="BOARD" className="bg-gray-900 text-white">Board</option>
+                            <option value="PARTY" className="bg-gray-900 text-white">Party</option>
+                            <option value="FAMILY" className="bg-gray-900 text-white">Family</option>
+                            <option value="CARD-BASED" className="bg-gray-900 text-white">Card Based</option>
+                            <option value="LOGIC" className="bg-gray-900 text-white">Logic</option>
+                            <option value="TRIVIA" className="bg-gray-900 text-white">Trivia</option>
                         </select>
                     </div>
                 </div>
