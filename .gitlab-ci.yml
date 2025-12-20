@@ -32,9 +32,9 @@ docker-build:
 
   variables:
     # These URLs are used by the BROWSER, so they must use localhost
-    VITE_BACKEND_URL: "http://localhost:8080"
-    VITE_API_URL: "http://localhost:8080"
-    VITE_WS_URL: "ws://localhost:8080/ws"
+    VITE_BACKEND_URL: "http://localhost:6969"
+    VITE_API_URL: "http://localhost:6969"
+    VITE_WS_URL: "ws://localhost:6969/ws"
     VITE_KC_URL: "https://lemur-11.cloud-iam.com/auth"
     VITE_KC_REALM: "integration-5"
     VITE_KC_CLIENT_ID: "react-client"
