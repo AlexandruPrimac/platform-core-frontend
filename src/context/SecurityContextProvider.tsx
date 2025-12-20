@@ -6,9 +6,6 @@ import Keycloak from "keycloak-js"
 
 // Create Keycloak instance from environment
 const keycloakConfig = {
-    // url: import.meta.env.VITE_KC_URL,
-    // realm: import.meta.env.VITE_KC_REALM,
-    // clientId: import.meta.env.VITE_KC_CLIENT_ID,
     url: import.meta.env.VITE_KEYCLOAK_URL,
     realm: import.meta.env.VITE_KEYCLOAK_REALM,
     clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID,
@@ -27,33 +24,28 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         if (didInit.current) return
         didInit.current = true
 
-        // Initialize Keycloak session
         keycloak.init({onLoad: "check-sso"})
-
         keycloak.onReady = () => setIsInitialised(true)
 
         // eslint-disable-next-line react-hooks/immutability
         keycloak.onAuthSuccess = updateUserFromToken
-        keycloak.onAuthLogout = () => {
-            setLoggedInUser(undefined)
-            setPlayerId(null)
-        }
-        keycloak.onAuthError = () => {
-            setLoggedInUser(undefined)
-            setPlayerId(null)
-        }
+        // eslint-disable-next-line react-hooks/immutability
+        keycloak.onAuthLogout = clearUser
+        keycloak.onAuthError = clearUser
 
         keycloak.onTokenExpired = async () => {
             try {
                 await keycloak.updateToken(-1)
                 updateUserFromToken()
             } catch (err) {
-                console.warn("⚠️ Failed to refresh token:", err)
+                console.warn("Failed to refresh token:", err)
+                clearUser()
             }
         }
     }, [])
 
-    // --- Keycloak Helpers ---
+
+    // Helpers
     function login() {
         keycloak.login({redirectUri: `${window.location.origin}/profile`})
     }
@@ -62,27 +54,34 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         return keycloak.token ? !isExpired(keycloak.token) : false
     }
 
+    function clearUser() {
+        setLoggedInUser(undefined)
+        setPlayerId(null)
+    }
+
     function updateUserFromToken() {
         if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
 
-        const name = keycloak.idTokenParsed.given_name || keycloak.idTokenParsed.preferred_username
+        const name =
+            keycloak.idTokenParsed.given_name ??
+            keycloak.idTokenParsed.preferred_username
+
         const email = keycloak.idTokenParsed.email
         const roles = keycloak.tokenParsed.realm_access?.roles ?? []
 
         setLoggedInUser({name, email, roles})
 
-        // Extract player ID from token
-        // Option 1: Use 'sub' (subject) claim - most common for user ID
         const userId = keycloak.tokenParsed.sub
         setPlayerId(userId || null)
-
-        // Option 2: If you have a custom 'playerId' claim in your token
-        // const customPlayerId = keycloak.tokenParsed.playerId
-        // setPlayerId(customPlayerId || null)
-
-        // Option 3: If player ID matches the email
-        // setPlayerId(email || null)
     }
+
+
+    const authenticated = isAuthenticated()
+    const roles = loggedInUser?.roles ?? []
+
+    const isGuest = !authenticated
+    const isDeveloper = roles.includes("developer")
+    const isAdmin = roles.includes("admin")
 
     return (
         <SecurityContext.Provider
@@ -92,6 +91,9 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
                 loggedInUser,
                 login,
                 playerId,
+                isGuest,
+                isDeveloper,
+                isAdmin,
             }}
         >
             {children}

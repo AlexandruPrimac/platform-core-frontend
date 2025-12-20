@@ -1,5 +1,5 @@
-import {createContext} from 'react'
-import type {User} from "../model/user.ts"
+import {createContext} from "react"
+import type {User} from "../model/user"
 
 /**
  * Security context for managing authentication state across the app
@@ -7,14 +7,23 @@ import type {User} from "../model/user.ts"
 export type SecurityContext = {
     /** Whether Keycloak has finished initializing */
     isInitialised: boolean
+
     /** Returns true if user is authenticated */
     isAuthenticated: () => boolean
+
     /** Currently logged in user from Keycloak, undefined if not authenticated */
     loggedInUser: User | undefined
+
     /** Triggers Keycloak login flow */
     login: () => void
+
     /** The authenticated player's ID, null if not authenticated */
     playerId: string | null
+
+    /** Derived authorization flags */
+    isGuest: boolean
+    isDeveloper: boolean
+    isAdmin: boolean
 }
 
 /**
@@ -27,4 +36,9 @@ export default createContext<SecurityContext>({
     login: () => {
     },
     playerId: null,
+
+    // defaults for derived flags
+    isGuest: true,
+    isDeveloper: false,
+    isAdmin: false,
 })

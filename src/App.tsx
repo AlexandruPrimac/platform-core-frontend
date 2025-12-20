@@ -1,101 +1,87 @@
 import {Toaster} from "sonner";
-import HomePage from "./pages/HomePage.tsx";
 import {BrowserRouter, Route, Routes, useLocation} from "react-router";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
-import AboutPage from "./pages/AboutPage.tsx";
-import ProfilePage from "./pages/ProfilePage.tsx";
-import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
-import {RouteGuard} from "./components/common/RouteGuard.tsx";
-import LibraryPage from "./pages/LibraryPage.tsx";
 import {AnimatePresence} from "framer-motion";
-import {PageWrapper} from "./components/common/PageWrapper.tsx";
-import GameSummaryPage from "./pages/GameSummaryPage.tsx";
-import {LobbyPageWrapper} from "./pages/LobbyPageWrapper.tsx";
-import BasketPage from "./pages/BasketPage.tsx";
-import {BasketProvider} from "./context/BasketContext.tsx";
-import StorePage from "./pages/StorePage.tsx";
-import SuccessPage from "./pages/PaymentSucessPage.tsx";
-import FriendsPage from "./pages/FriendsPage.tsx";
-import DeveloperDashboardPage from "./pages/DeveloperDashboardPage.tsx";
-import AdminDashboardPage from "./pages/AdminDashboardPage.tsx";
 import {useContext} from "react";
+import SecurityContextProvider from "./context/SecurityContextProvider";
 import SecurityContext from "./context/SecurityContext";
-import GameOverviewPage from "./pages/GameOverviewPage.tsx";
-import StatsPage from "./pages/StatsPage.tsx";
+import {BasketProvider} from "./context/BasketContext";
+import {RouteGuard} from "./components/common/RouteGuard";
+import {PageWrapper} from "./components/common/PageWrapper";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ProfilePage from "./pages/ProfilePage";
+import StorePage from "./pages/StorePage";
+import LibraryPage from "./pages/LibraryPage";
+import BasketPage from "./pages/BasketPage";
+import FriendsPage from "./pages/FriendsPage";
+import SuccessPage from "./pages/PaymentSucessPage";
+import GameSummaryPage from "./pages/GameSummaryPage";
+import {LobbyPageWrapper} from "./pages/LobbyPageWrapper";
+import GameOverviewPage from "./pages/GameOverviewPage";
+import StatsPage from "./pages/StatsPage";
+import DeveloperDashboardPage from "./pages/DeveloperDashboardPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
 
+const queryClient = new QueryClient();
 
-const queryClient = new QueryClient()
+function Protected({children}: { children: React.ReactNode }) {
+    return (
+        <PageWrapper>
+            <RouteGuard>{children}</RouteGuard>
+        </PageWrapper>
+    );
+}
 
 function AppRoutes() {
     const location = useLocation();
-
-    const {loggedInUser, isAuthenticated} = useContext(SecurityContext);
-
-    const isGuest = !isAuthenticated();
-    const roles = loggedInUser?.roles || [];
-
-    const isDeveloper = roles.includes("developer");
-    const isAdmin = roles.includes("admin");
+    const {isGuest, isDeveloper, isAdmin} = useContext(SecurityContext);
 
     const showPlayerRoutes = isGuest || (!isDeveloper && !isAdmin);
 
     return (
         <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
-
+                {/* PUBLIC ROUTES */}
                 <Route path="/" element={<PageWrapper><HomePage/></PageWrapper>}/>
                 <Route path="/about" element={<PageWrapper><AboutPage/></PageWrapper>}/>
 
+                {/* AUTHENTICATED ROUTES */}
+                <Route path="/profile" element={<Protected><ProfilePage/></Protected>}/>
+                <Route path="/store" element={<Protected><StorePage/></Protected>}/>
+                <Route path="/stats" element={<Protected><StatsPage/></Protected>}/>
+                <Route path="/game-summary/:id" element={<Protected><GameSummaryPage/></Protected>}/>
+                <Route path="/lobby/:lobbyId" element={<Protected><LobbyPageWrapper/></Protected>}/>
+                <Route path="/achievements/:gameId" element={<Protected><GameOverviewPage/></Protected>}/>
 
-                <Route path="/profile" element={<PageWrapper><RouteGuard><ProfilePage/></RouteGuard></PageWrapper>}/>
-                <Route path="/store" element={<PageWrapper><RouteGuard><StorePage/></RouteGuard></PageWrapper>}/>
-                <Route path="/game-summary/:id"
-                       element={<PageWrapper><RouteGuard><GameSummaryPage/></RouteGuard></PageWrapper>}/>
-                <Route path="/lobby/:lobbyId"
-                       element={<PageWrapper><RouteGuard><LobbyPageWrapper/></RouteGuard></PageWrapper>}/>
-
-                <Route path="/achievements/:gameId"
-                       element={<PageWrapper><RouteGuard><GameOverviewPage/></RouteGuard></PageWrapper>}/>
-
-                <Route path="/stats"
-                       element={<PageWrapper><RouteGuard><StatsPage/></RouteGuard></PageWrapper>}/>
-
-                {/* --- PLAYER & GUEST ROUTES (Basket/Library/Social) --- */}
-                {/* Guests: Route exists -> Click -> RouteGuard redirects to Login */}
-                {/* Dev/Admin: Route DOES NOT EXIST -> Fallback to Home */}
+                {/* PLAYER & GUEST ROUTES */}
                 {showPlayerRoutes && (
                     <>
-                        <Route path="/library"
-                               element={<PageWrapper><RouteGuard><LibraryPage/></RouteGuard></PageWrapper>}/>
-                        <Route path="/social"
-                               element={<PageWrapper><RouteGuard><FriendsPage/></RouteGuard></PageWrapper>}/>
-                        <Route path="/basket"
-                               element={<PageWrapper><RouteGuard><BasketPage/></RouteGuard></PageWrapper>}/>
-                        <Route path="/success"
-                               element={<PageWrapper><RouteGuard><SuccessPage/></RouteGuard></PageWrapper>}/>
-                        <Route path="/achievements"
-                               element={<PageWrapper><RouteGuard><GameOverviewPage/></RouteGuard></PageWrapper>}/>
-
+                        <Route path="/library" element={<Protected><LibraryPage/></Protected>}/>
+                        <Route path="/social" element={<Protected><FriendsPage/></Protected>}/>
+                        <Route path="/basket" element={<Protected><BasketPage/></Protected>}/>
+                        <Route path="/success" element={<Protected><SuccessPage/></Protected>}/>
+                        <Route path="/achievements" element={<Protected><GameOverviewPage/></Protected>}/>
                     </>
                 )}
 
-                {/* --- DEVELOPER ONLY ROUTES --- */}
+                {/* DEVELOPER ONLY */}
                 {isDeveloper && (
-                    <Route path="/developer"
-                           element={<PageWrapper><RouteGuard><DeveloperDashboardPage/></RouteGuard></PageWrapper>}/>
+                    <Route path="/developer" element={<Protected><DeveloperDashboardPage/></Protected>}
+                    />
                 )}
 
-                {/* --- ADMIN ONLY ROUTES --- */}
+                {/* ADMIN ONLY */}
                 {isAdmin && (
-                    <Route path="/admin"
-                           element={<PageWrapper><RouteGuard><AdminDashboardPage/></RouteGuard></PageWrapper>}/>
+                    <Route path="/admin" element={<Protected><AdminDashboardPage/></Protected>}
+                    />
                 )}
 
                 {/* FALLBACK */}
                 <Route path="*" element={<PageWrapper><HomePage/></PageWrapper>}/>
             </Routes>
         </AnimatePresence>
-    )
+    );
 }
 
 function App() {
@@ -110,7 +96,7 @@ function App() {
                 </BasketProvider>
             </SecurityContextProvider>
         </QueryClientProvider>
-    )
+    );
 }
 
-export default App
+export default App;
