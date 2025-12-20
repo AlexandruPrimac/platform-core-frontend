@@ -5,7 +5,7 @@ export interface BasketItem {
     gameId: string;
     name: string;
     price: number;
-    iconUrl?: string;
+    iconUrl: string;
 }
 
 /**

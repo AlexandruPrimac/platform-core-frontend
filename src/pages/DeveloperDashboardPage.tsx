@@ -11,7 +11,7 @@ export default function DeveloperDashboardPage() {
     const {data: games, isLoading} = useMyGames();
 
     return (
-        <div className="min-h-screen flex flex-col bg-transparent">
+        <div className="min-h-screen bg-background">
             <Navbar/>
 
             <main className="flex-grow pt-24 px-4 sm:px-6 lg:px-8 pb-12">

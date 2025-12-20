@@ -2,15 +2,18 @@ import Navbar from "../common/Navbar";
 import Footer from "../common/Footer";
 import RoleSelection from "./RoleSelection";
 import InfoText from "./Info";
-
-type RoleType = "player" | "developer" | "no_role";
+import type {ProfileRole, SelectableRole} from "../../model/role.ts";
 
 interface RoleSelectionViewProps {
-    selectedRole: RoleType;
-    onSelectRole: (role: "player" | "developer") => void;
+    selectedRole: ProfileRole;
+    onSelectRole: (role: SelectableRole) => void;
 }
 
 export default function RoleSelectionView({selectedRole, onSelectRole}: RoleSelectionViewProps) {
+    const selectableRole: SelectableRole | null =
+        selectedRole === "player" || selectedRole === "developer"
+            ? selectedRole
+            : null;
     return (
         <div>
             <Navbar/>
@@ -27,7 +30,7 @@ export default function RoleSelectionView({selectedRole, onSelectRole}: RoleSele
                     </p>
 
                     <RoleSelection
-                        selectedRole={selectedRole === "no_role" ? null : selectedRole}
+                        selectedRole={selectableRole}
                         onSelectRole={onSelectRole}
                     />
                     <InfoText/>

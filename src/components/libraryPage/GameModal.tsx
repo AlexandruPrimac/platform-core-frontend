@@ -143,11 +143,11 @@ export default function GameModal({game, onClose, onPlay}: GameModalProps) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="bg-secondary/20 rounded-lg p-4 border border-secondary/30">
                                     <p className="text-muted-foreground text-sm mb-1">Players</p>
-                                    <p className="text-2xl font-bold text-primary">2-4</p>
+                                    <p className="text-2xl font-bold text-primary">1-2</p>
                                 </div>
                                 <div className="bg-accent/20 rounded-lg p-4 border border-accent/30">
                                     <p className="text-muted-foreground text-sm mb-1">Duration</p>
-                                    <p className="text-2xl font-bold text-accent">15-45 min</p>
+                                    <p className="text-2xl font-bold text-accent">5-10 min</p>
                                 </div>
                             </div>
 

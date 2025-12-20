@@ -2,7 +2,6 @@ import {useContext, useEffect, useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import PlayerForm from "../components/profilePage/PlayerForm";
-import SetupProfileScreen from "../components/profilePage/SetupProfileScreen";
 import ProfileView from "../components/profilePage/ProfileView";
 import SecurityContext from "../context/SecurityContext";
 import {useCreatePlayer, usePlayer} from "../hooks/usePlayer";
@@ -10,15 +9,17 @@ import type {CreatePlayerRequest} from "../model/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
 import EmptyState from "../components/common/EmptyState.tsx";
 import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
-
-type RoleType = "player" | "developer" | "no_role";
-
+import {useSelectRole} from "../hooks/useSelectedRole.ts";
+import DeveloperProfileView from "../components/profilePage/DeveloperProfileView.tsx";
+import AdminProfileView from "../components/profilePage/AdminProfileView.tsx";
+import type {ProfileRole, SelectableRole} from "../model/role.ts";
 
 export default function ProfilePage() {
     const {loggedInUser, isInitialised, playerId} = useContext(SecurityContext);
-    const [selectedRole, setSelectedRole] = useState<RoleType>("no_role");
+    const [selectedRole, setSelectedRole] = useState<ProfileRole>("no_role");
     const [submitted, setSubmitted] = useState(false);
     const [viewMode, setViewMode] = useState<"view" | "edit">("view");
+    const selectRoleMutation = useSelectRole();
 
     const createPlayerMutation = useCreatePlayer();
     const {data: playerData, isLoading: playerLoading, isError: playerError, error} = usePlayer(playerId || "");
@@ -27,23 +28,37 @@ export default function ProfilePage() {
     useEffect(() => {
         if (!isInitialised || !loggedInUser) return;
 
-        const role: RoleType = loggedInUser.roles.includes("player")
-            ? "player"
-            : loggedInUser.roles.includes("developer")
-                ? "developer"
-                : "no_role";
+        const role: ProfileRole = loggedInUser.roles.includes("admin")
+            ? "admin"
+            : loggedInUser.roles.includes("player")
+                ? "player"
+                : loggedInUser.roles.includes("developer")
+                    ? "developer"
+                    : "no_role";
 
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedRole(role);
-
-        if (role === "player" || role === "developer") {
-            setSubmitted(true);
-        }
+        setSubmitted(role === "player" || role === "developer" || role === "admin");
     }, [loggedInUser, isInitialised]);
 
-    const handleRoleSelect = (role: "player" | "developer") => {
-        setSelectedRole(role);
+    const handleRoleSelect = async (role: SelectableRole) => {
+        if (role === "player") {
+            setSelectedRole("player");
+            setSubmitted(false);
+            return;
+        }
+
+        if (role === "developer") {
+            try {
+                await selectRoleMutation.mutateAsync("developer");
+                window.location.reload();
+            } catch (e) {
+                console.error("Failed to select developer role", e);
+                alert("Failed to select developer role. Please try again.");
+            }
+        }
     };
+
 
     const handlePlayerFormSubmit = async (data: {
         displayName: string;
@@ -136,9 +151,30 @@ export default function ProfilePage() {
         );
     }
 
+    // Show admin profile view
+    if (submitted && selectedRole === "admin") {
+        return (
+            <div>
+                <Navbar/>
+                <main className="min-h-screen bg-background">
+                    <AdminProfileView email={loggedInUser?.email}/>
+                </main>
+                <Footer/>
+            </div>
+        );
+    }
+
     // Show SetupProfileScreen for developers
     if (submitted && selectedRole === "developer") {
-        return <SetupProfileScreen selectedRole={selectedRole}/>;
+        return (
+            <div>
+                <Navbar/>
+                <main className="min-h-screen bg-background">
+                    <DeveloperProfileView email={loggedInUser?.email}/>
+                </main>
+                <Footer/>
+            </div>
+        );
     }
 
     // Default: show role selection for new users

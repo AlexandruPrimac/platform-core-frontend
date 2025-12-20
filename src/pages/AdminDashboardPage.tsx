@@ -2,7 +2,6 @@ import {useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import {useAllGames, useUpdateGameStatus} from "../hooks/useGameRegistry";
-// FIX: Removed unused 'XCircle' from imports
 import {CheckCircle, Plus, Power} from "lucide-react";
 import type {GameStatus} from "../model/gameRegistry";
 import RegisterGameForm from "../components/gameRegistry/RegisterGameForm";
