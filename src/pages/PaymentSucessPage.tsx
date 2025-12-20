@@ -5,9 +5,9 @@ import {useNavigate, useSearchParams} from "react-router-dom"
 import {CheckCircle, Gamepad2, Home, Loader2, Receipt} from "lucide-react"
 import Navbar from "../components/common/Navbar.tsx"
 import Footer from "../components/common/Footer"
-import {useBasketContext} from "../context/BasketContext"
+import {useBasketContext} from "../context/basket/BasketContext.tsx"
 import {toast} from "sonner"
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 export default function SuccessPage() {
     const navigate = useNavigate()

@@ -1,11 +1,11 @@
 import {useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import {useAllGames, useUpdateGameStatus} from "../hooks/useGameRegistry";
+import {useAllGames, useUpdateGameStatus} from "../hooks/games/useGameRegistry.ts";
 import {CheckCircle, Plus, Power} from "lucide-react";
-import type {GameStatus} from "../model/gameRegistry";
+import type {GameStatus} from "../model/games/gameRegistry.ts";
 import RegisterGameForm from "../components/gameRegistry/RegisterGameForm";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 export default function AdminDashboardPage() {
     const {data: games, isLoading} = useAllGames();

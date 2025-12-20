@@ -1,7 +1,7 @@
 import {useForm} from "react-hook-form";
-import {useRegisterGame} from "../../hooks/useGameRegistry";
+import {useRegisterGame} from "../../hooks/games/useGameRegistry.ts";
 import {Loader2, Upload} from "lucide-react";
-import type {RegisterGameRequest} from "../../model/gameRegistry";
+import type {RegisterGameRequest} from "../../model/games/gameRegistry.ts";
 
 interface Props {
     onSuccess: () => void;

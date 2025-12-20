@@ -1,12 +1,12 @@
 import {useContext, useEffect, useState} from "react"
 import {useParams} from "react-router-dom"
 import {LobbyPage} from "./LobbyPage"
-import {getLobbyById} from "../services/lobbyService"
-import type {LobbyResponse} from "../model/lobbyResponse"
-import {getCurrentPlayerId} from "../services/playerService"
-import SecurityContext from "../context/SecurityContext"
-import {usePlayerGame} from "../hooks/usePlayerGame"
-import type {Game} from "../model/game"
+import {getLobbyById} from "../services/lobby/lobbyService.ts"
+import type {LobbyResponse} from "../model/lobby/lobbyResponse.ts"
+import {getCurrentPlayerId} from "../services/player/playerService.ts"
+import SecurityContext from "../context/security/SecurityContext.ts"
+import {usePlayerGame} from "../hooks/games/usePlayerGame.ts"
+import type {Game} from "../model/games/game.ts"
 
 export function LobbyPageWrapper() {
     const {lobbyId} = useParams<{ lobbyId: string }>()

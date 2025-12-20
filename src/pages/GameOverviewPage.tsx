@@ -1,16 +1,16 @@
 import {useContext, useState} from "react"
 import {useNavigate, useParams} from "react-router-dom"
 import {ArrowLeft} from "lucide-react"
-import {usePlayerAchievements} from "../hooks/useAchievements.ts"
-import {usePlayerGame} from "../hooks/usePlayerGame.ts"
+import {usePlayerAchievements} from "../hooks/games/useAchievements.ts"
+import {usePlayerGame} from "../hooks/games/usePlayerGame.ts"
 import Navbar from "../components/common/Navbar.tsx"
-import SecurityContext from "../context/SecurityContext.ts"
-import GameHeader from "../components/gameOverviewPage/GameHeader.tsx";
-import GameInfoCard from "../components/gameOverviewPage/GameInfoCard.tsx";
-import StatsOverview from "../components/gameOverviewPage/StatsOverview.tsx";
-import FilterButtons from "../components/gameOverviewPage/FilterButtons.tsx";
-import AchievementsList from "../components/gameOverviewPage/AchievementsList.tsx";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import SecurityContext from "../context/security/SecurityContext.ts"
+import GameHeader from "../components/gameOverview/GameHeader.tsx";
+import GameInfoCard from "../components/gameOverview/GameInfoCard.tsx";
+import StatsOverview from "../components/gameOverview/StatsOverview.tsx";
+import FilterButtons from "../components/gameOverview/FilterButtons.tsx";
+import AchievementsList from "../components/gameOverview/AchievementsList.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 import Footer from "../components/common/Footer.tsx";
 
 

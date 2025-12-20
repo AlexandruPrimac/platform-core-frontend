@@ -2,9 +2,9 @@ import {useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import RegisterGameForm from "../components/gameRegistry/RegisterGameForm";
-import {useMyGames} from "../hooks/useGameRegistry";
+import {useMyGames} from "../hooks/games/useGameRegistry.ts";
 import {Box, Code2, Plus} from "lucide-react";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 export default function DeveloperDashboardPage() {
     const [showForm, setShowForm] = useState(false);

@@ -1,18 +1,18 @@
 import {useContext, useEffect, useState} from "react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import PlayerForm from "../components/profilePage/PlayerForm";
-import ProfileView from "../components/profilePage/ProfileView";
-import SecurityContext from "../context/SecurityContext";
-import {useCreatePlayer, usePlayer} from "../hooks/usePlayer";
-import type {CreatePlayerRequest} from "../model/player.ts";
+import PlayerForm from "../components/profile/player/PlayerForm.tsx";
+import PlayerProfileView from "../components/profile/player/PlayerProfileView.tsx";
+import SecurityContext from "../context/security/SecurityContext.ts";
+import {useCreatePlayer, usePlayer} from "../hooks/player/usePlayer.ts";
+import type {CreatePlayerRequest} from "../model/player/player.ts";
 import LoadingState from "../components/common/LoadingState.tsx";
 import EmptyState from "../components/common/EmptyState.tsx";
-import RoleSelectionView from "../components/profilePage/RoleSelectionView.tsx";
-import {useSelectRole} from "../hooks/useSelectedRole.ts";
-import DeveloperProfileView from "../components/profilePage/DeveloperProfileView.tsx";
-import AdminProfileView from "../components/profilePage/AdminProfileView.tsx";
-import type {ProfileRole, SelectableRole} from "../model/role.ts";
+import RoleSelectionView from "../components/profile/RoleSelectionView.tsx";
+import {useSelectRole} from "../hooks/player/useSelectedRole.ts";
+import DeveloperProfileView from "../components/profile/developer/DeveloperProfileView.tsx";
+import AdminProfileView from "../components/profile/admin/AdminProfileView.tsx";
+import type {ProfileRole, SelectableRole} from "../model/player/role.ts";
 
 export default function ProfilePage() {
     const {loggedInUser, isInitialised, playerId} = useContext(SecurityContext);
@@ -137,7 +137,7 @@ export default function ProfilePage() {
                 <main className="min-h-screen bg-background">
 
                     <div className="max-w-4xl mx-auto px-6 py-12">
-                        <ProfileView
+                        <PlayerProfileView
                             playerData={playerData}
                             selectedRole={selectedRole}
                             onEditClick={handleEditProfile}

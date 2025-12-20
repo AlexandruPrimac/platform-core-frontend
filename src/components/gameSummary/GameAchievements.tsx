@@ -1,6 +1,6 @@
 import {Award, TrendingUp} from "lucide-react"
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
-import type {Achievement} from "../../model/gameSessionStats";
+import {useScrollAnimation} from "../../hooks/animation/useScrollAnimation.ts";
+import type {Achievement} from "../../model/games/gameSessionStats.ts";
 
 interface GameAchievementsProps {
     achievements: Achievement[]
@@ -104,7 +104,8 @@ function AchievementCard({achievement, index, inProgress = false}: {
                         <span className="text-xs text-muted-foreground capitalize">
                             {achievement.metadata.category}
                         </span>
-                        <span className={`text-xs font-semibold ${inProgress ? "text-muted-foreground" : "text-primary"}`}>
+                        <span
+                            className={`text-xs font-semibold ${inProgress ? "text-muted-foreground" : "text-primary"}`}>
                             +{achievement.metadata.points} pts
                         </span>
                     </div>

@@ -3,9 +3,9 @@ import {useContext, useEffect, useState} from "react"
 
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import SecurityContext from "../context/SecurityContext";
-import {gameStatsApi} from "../services/gameStatsService";
-import type {GameSessionStats} from "../model/gameSessionStats";
+import SecurityContext from "../context/security/SecurityContext.ts";
+import {gameStatsApi} from "../services/game/gameStatsService.ts";
+import type {GameSessionStats} from "../model/games/gameSessionStats.ts";
 import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
 import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
 import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";

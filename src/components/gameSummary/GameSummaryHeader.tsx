@@ -1,5 +1,5 @@
-import {Trophy, Skull} from "lucide-react"
-import {useScrollAnimation} from "../../hooks/useScrollAnimation.ts";
+import {Skull, Trophy} from "lucide-react"
+import {useScrollAnimation} from "../../hooks/animation/useScrollAnimation.ts";
 
 interface GameSummaryHeaderProps {
     matchId: string

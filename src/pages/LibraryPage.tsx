@@ -1,18 +1,18 @@
 import {useMemo, useState} from "react"
 import {Filter, Gamepad2} from "lucide-react"
-import {useGames} from "../hooks/useGames.ts"
-import GameModal from "../components/libraryPage/GameModal.tsx"
+import {useGames} from "../hooks/games/useGames.ts"
+import GameModal from "../components/library/GameModal.tsx"
 import Navbar from "../components/common/Navbar.tsx"
 import Footer from "../components/common/Footer.tsx"
 
-import LibraryHeader from "../components/libraryPage/LibraryHeader.tsx"
-import GamesListView from "../components/libraryPage/GamesListView.tsx"
+import LibraryHeader from "../components/library/LibraryHeader.tsx"
+import GamesListView from "../components/library/GamesListView.tsx"
 
-import type {Game} from "../model/game.ts"
-import FilterSidebar from "../components/libraryPage/FiltersSideBar.tsx";
-import GamesGridView from "../components/libraryPage/GameGridView.tsx";
-import StatsSidebar from "../components/libraryPage/StatsSideBar.tsx";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import type {Game} from "../model/games/game.ts"
+import FilterSidebar from "../components/library/FiltersSideBar.tsx";
+import GamesGridView from "../components/library/GameGridView.tsx";
+import StatsSidebar from "../components/library/StatsSideBar.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 type SortOption = "name" | "date" | "favorites"
 type ViewMode = "grid" | "list"

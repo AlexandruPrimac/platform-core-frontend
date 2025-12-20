@@ -1,10 +1,10 @@
 import Navbar from "../components/common/Navbar.tsx";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 import Footer from "../components/common/Footer.tsx";
-import GameStatsSection from "../components/StatsPage/GameStatsSection.tsx";
-import SecurityContext from "../context/SecurityContext.ts";
+import GameStatsSection from "../components/stats/GameStatsSection.tsx";
+import SecurityContext from "../context/security/SecurityContext.ts";
 import {useContext} from "react";
-import StatsHeader from "../components/StatsPage/GameHeader.tsx";
+import StatsHeader from "../components/stats/GameHeader.tsx";
 
 export default function StatsPage() {
     const {playerId} = useContext(SecurityContext)

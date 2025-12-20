@@ -1,11 +1,11 @@
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import AddFriendForm from "../components/friendsPage/AddFriendForm.tsx";
-import PlayerSearch from "../components/friendsPage/PlayerSearch.tsx";
-import RequestList from "../components/friendsPage/RequestList.tsx";
-import FriendList from "../components/friendsPage/FriendList.tsx";
-import SentRequestList from "../components/friendsPage/SentRequestList.tsx";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
+import AddFriendForm from "../components/friends/AddFriendForm.tsx";
+import PlayerSearch from "../components/friends/PlayerSearch.tsx";
+import RequestList from "../components/friends/RequestList.tsx";
+import FriendList from "../components/friends/FriendList.tsx";
+import SentRequestList from "../components/friends/SentRequestList.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 export default function FriendsPage() {
     return (

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {keycloak} from '../context/SecurityContextProvider';
+import {keycloak} from '../context/security/SecurityContextProvider.tsx';
 
 /**
  * Platform Backend API (Spring Boot)

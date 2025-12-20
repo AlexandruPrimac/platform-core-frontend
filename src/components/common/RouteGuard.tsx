@@ -1,5 +1,5 @@
 import {type PropsWithChildren, useContext, useEffect} from 'react'
-import SecurityContext from "../../context/SecurityContext.ts";
+import SecurityContext from "../../context/security/SecurityContext.ts";
 
 
 export function RouteGuard({children}: PropsWithChildren) {

@@ -1,5 +1,5 @@
 import {ShoppingCart} from "lucide-react"
-import type {StoreCatalogEntry} from "../../model/store.ts";
+import type {StoreCatalogEntry} from "../../model/store/store.ts";
 
 
 interface StoreGameCardProps {
