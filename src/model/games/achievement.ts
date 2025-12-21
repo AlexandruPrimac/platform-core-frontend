@@ -1,3 +1,7 @@
+/**
+ * Metadata attached to an achievement
+ * Used mainly for UI display and progress tracking
+ */
 export interface AchievementMetadata {
     description?: string;
     category?: string;
@@ -9,6 +13,10 @@ export interface AchievementMetadata {
     points?: number;
 }
 
+/**
+ * Raw achievement event returned from backend
+ * Used in game summaries and session stats
+ */
 export interface Achievement {
     achievementId: string;
     achievementName: string;
@@ -17,6 +25,10 @@ export interface Achievement {
     metadata: AchievementMetadata;
 }
 
+/**
+ * Normalized player achievement model
+ * Used in achievement lists, progress views, and dashboards
+ */
 export interface PlayerAchievement {
     achievementKey: string
     name: string
@@ -29,12 +41,19 @@ export interface PlayerAchievement {
     completedAt?: string | null
 }
 
+/**
+ * UI metadata for achievement rarity
+ */
 interface RarityInfo {
     name: string
     color: string
     bg: string
 }
 
+/**
+ * Resolve achievement rarity based on point value
+ * Used for badges, colors, and visual emphasis
+ */
 export function getRarity(points: number): RarityInfo {
     if (points >= 100) {
         return {

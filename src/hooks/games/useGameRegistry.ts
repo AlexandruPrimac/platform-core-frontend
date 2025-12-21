@@ -1,14 +1,11 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {
-    getActiveGames,
-    getAllGames,
-    getMyGames,
-    registerGame,
-    updateGameStatus
-} from "../../services/game/gameRegistryService.ts";
+import {getAllGames, getMyGames, registerGame, updateGameStatus} from "../../services/game/gameRegistryService.ts";
 import type {GameStatus, RegisterGameRequest} from "../../model/games/gameRegistry.ts";
 import {toast} from "sonner";
 
+/**
+ * Fetch games registered by the current developer
+ */
 export function useMyGames() {
     return useQuery({
         queryKey: ['myGames'],
@@ -16,6 +13,9 @@ export function useMyGames() {
     });
 }
 
+/**
+ * Fetch all registered games (admin access)
+ */
 export function useAllGames() {
     return useQuery({
         queryKey: ['allGames'],
@@ -23,13 +23,9 @@ export function useAllGames() {
     });
 }
 
-export function useActiveGames() {
-    return useQuery({
-        queryKey: ['activeGames'],
-        queryFn: getActiveGames
-    });
-}
-
+/**
+ * Register a new game in the game registry
+ */
 export function useRegisterGame() {
     const queryClient = useQueryClient();
     return useMutation({
@@ -45,6 +41,9 @@ export function useRegisterGame() {
     });
 }
 
+/**
+ * Update the status of a registered game (approve / disable)
+ */
 export function useUpdateGameStatus() {
     const queryClient = useQueryClient();
     return useMutation({

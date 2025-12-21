@@ -19,8 +19,7 @@ export function useScrollAnimation(options = {}) {
             },
             {
                 threshold: 0,
-                rootMargin: "0px",
-                ...options,
+                rootMargin: "0px"
             }
         );
 

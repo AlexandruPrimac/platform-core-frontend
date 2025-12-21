@@ -10,9 +10,18 @@ interface BasketContextType {
 
 const BasketContext = createContext<BasketContextType | undefined>(undefined);
 
+/**
+ * BasketProvider manages the shopping basket state across the application.
+ *
+ * Key behaviors:
+ * - Persists basketId to localStorage for session continuity
+ * - Automatically creates a new basket when user is authenticated but has no basket
+ * - Provides methods to update and reset the basket
+ */
 export const BasketProvider = ({children}: { children: React.ReactNode }) => {
     const {isInitialised, isAuthenticated} = useContext(SecurityContext);
 
+    // Initialize basketId from localStorage, filtering out invalid values
     const [basketId, setBasketId] = useState<string | null>(() => {
         const stored = localStorage.getItem("basketId");
         if (!stored || stored === "undefined" || stored === "null") {
@@ -21,6 +30,10 @@ export const BasketProvider = ({children}: { children: React.ReactNode }) => {
         return stored;
     });
 
+    /**
+     * Updates the basket ID in both state and localStorage.
+     * Removes from localStorage if id is null/undefined.
+     */
     const updateBasketId = (id: string | null) => {
         if (id) {
             localStorage.setItem("basketId", id);
@@ -31,6 +44,14 @@ export const BasketProvider = ({children}: { children: React.ReactNode }) => {
         }
     };
 
+    /**
+     * Creates a new basket session on the server.
+     * Only executes if authentication is fully initialized and user is logged in.
+     *
+     * Use this when:
+     * - User's basket has expired or been cleared
+     * - Starting a fresh shopping session
+     */
     const resetBasket = async () => {
         // GUARD: Wait for Keycloak to init AND be authenticated
         if (!isInitialised || !isAuthenticated()) {
@@ -47,7 +68,14 @@ export const BasketProvider = ({children}: { children: React.ReactNode }) => {
         }
     };
 
-    // 4. On Mount: Create basket ONLY if auth is ready, logged in, and ID is missing
+    /**
+     * Auto-create basket on mount if:
+     * 1. Authentication is fully initialized
+     * 2. User is logged in
+     * 3. No basket ID exists yet
+     *
+     * This ensures authenticated users always have an active basket ready.
+     */
     useEffect(() => {
         if (isInitialised && isAuthenticated() && !basketId) {
             resetBasket();
@@ -65,6 +93,12 @@ export const BasketProvider = ({children}: { children: React.ReactNode }) => {
     );
 };
 
+/**
+ * Hook to access basket context.
+ * Must be used within a BasketProvider.
+ *
+ * @throws Error if used outside BasketProvider
+ */
 export const useBasketContext = () => {
     const ctx = useContext(BasketContext);
     if (!ctx) throw new Error("useBasketContext must be inside BasketProvider");

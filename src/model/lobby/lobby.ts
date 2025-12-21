@@ -50,4 +50,4 @@ export interface GameReadyEvent {
 }
 
 export type LobbyMode = "UNDECIDED" | "AI" | "MULTIPLAYER";
-export type Difficulty = "EASY" | "MEDIUM" | "HARD" | "VERY_HARD";
+export type Difficulty = "EASY" | "MEDIUM" | "HARD" | "VERY_HARD" | "NON";

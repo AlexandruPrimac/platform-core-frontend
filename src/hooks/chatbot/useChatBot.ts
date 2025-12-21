@@ -3,6 +3,10 @@ import type {ChatbotState, ChatMessage} from "../../model/chatbot/chatBot.ts";
 import chatbotService from "../../services/chatbot/chatBotService.ts";
 
 
+/**
+ * Custom hook that manages chatbot conversation state
+ * Handles message history, loading state, and API communication
+ */
 export const useChatbot = (gameId?: string | null) => {
     const [state, setState] = useState<ChatbotState>({
         messages: [],
@@ -10,6 +14,9 @@ export const useChatbot = (gameId?: string | null) => {
         error: null,
     });
 
+    /**
+     * Append a new message to the conversation
+     */
     const addMessage = useCallback((role: 'user' | 'assistant', content: string) => {
         const newMessage: ChatMessage = {
             id: crypto.randomUUID(),
@@ -24,6 +31,9 @@ export const useChatbot = (gameId?: string | null) => {
         }));
     }, []);
 
+    /**
+     * Send a message to the chatbot and handle the response
+     */
     const sendMessage = useCallback(
         async (message: string) => {
             if (!message.trim()) return;
@@ -50,6 +60,9 @@ export const useChatbot = (gameId?: string | null) => {
         [gameId, addMessage]
     );
 
+    /**
+     * Clear all messages and reset chatbot state
+     */
     const clearMessages = useCallback(() => {
         setState({
             messages: [],

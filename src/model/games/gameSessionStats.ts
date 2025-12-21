@@ -1,3 +1,7 @@
+/**
+ * Detailed statistics for a completed or active game session
+ * Used in game summaries and match history
+ */
 export interface GameSessionStats {
     matchId: string;
     gameId: string;
@@ -17,6 +21,10 @@ export interface GameSessionStats {
     achievements: Achievement[];
 }
 
+/**
+ * Aggregated statistics for a player across games
+ * Used in profile stats, leaderboards, and dashboards
+ */
 export interface Achievement {
     achievementId: string;
     achievementName: string;
