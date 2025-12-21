@@ -1,19 +1,28 @@
 import {useContext, useEffect, useState} from "react";
+import SecurityContext from "../context/security/SecurityContext.ts";
+// Layout components
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import PlayerForm from "../components/profile/player/PlayerForm.tsx";
-import PlayerProfileView from "../components/profile/player/PlayerProfileView.tsx";
-import SecurityContext from "../context/security/SecurityContext.ts";
-import {useCreatePlayer, usePlayer} from "../hooks/player/usePlayer.ts";
-import type {CreatePlayerRequest} from "../model/player/player.ts";
+
+// Common UI components
 import LoadingState from "../components/common/LoadingState.tsx";
 import EmptyState from "../components/common/EmptyState.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
+
+// Profile components
+import PlayerForm from "../components/profile/player/PlayerForm.tsx";
+import PlayerProfileView from "../components/profile/player/PlayerProfileView.tsx";
 import RoleSelectionView from "../components/profile/RoleSelectionView.tsx";
-import {useSelectRole} from "../hooks/player/useSelectedRole.ts";
 import DeveloperProfileView from "../components/profile/developer/DeveloperProfileView.tsx";
 import AdminProfileView from "../components/profile/admin/AdminProfileView.tsx";
+
+// Hooks
+import {useCreatePlayer, usePlayer} from "../hooks/player/usePlayer.ts";
+import {useSelectRole} from "../hooks/player/useSelectedRole.ts";
+
+// Types
+import type {CreatePlayerRequest} from "../model/player/player.ts";
 import type {ProfileRole, SelectableRole} from "../model/player/role.ts";
-import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 /**
  * ProfilePage

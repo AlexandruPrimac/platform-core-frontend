@@ -1,7 +1,3 @@
-import StoreGenreFilters from "./StoreGenreFilters.tsx";
-import StoreSortDropdown from "./StoreDropDown.tsx";
-import StoreActiveFilters from "./StoreActiveFilters.tsx";
-
 /**
  * StoreFilters Component
  *
@@ -10,28 +6,25 @@ import StoreActiveFilters from "./StoreActiveFilters.tsx";
  * - Sort dropdown
  * - Active filters display
  */
+import type {StoreFilterState} from "../../../model/store/storeFilters.ts";
+import StoreGenreFilters from "./StoreGenreFilters.tsx";
+import StoreSortDropdown from "./StoreDropDown.tsx";
+import StoreActiveFilters from "./StoreActiveFilters.tsx";
 
-type SortOption = "name" | "price-low" | "price-high";
 
 interface StoreFiltersProps {
-    searchTerm: string;
-    sortBy: SortOption;
-    selectedGenre: string;
-    priceRange: [number, number];
+    filterState: StoreFilterState;
     availableGenres: string[];
     maxPrice: number;
     onSearchChange: (term: string) => void;
-    onSortChange: (sort: SortOption) => void;
+    onSortChange: (sort: StoreFilterState["sortBy"]) => void;
     onGenreChange: (genre: string) => void;
     onPriceChange: (range: [number, number]) => void;
     onResetFilters: () => void;
 }
 
 export default function StoreFilters({
-                                         searchTerm,
-                                         sortBy,
-                                         selectedGenre,
-                                         priceRange,
+                                         filterState,
                                          availableGenres,
                                          maxPrice,
                                          onSearchChange,
@@ -46,18 +39,21 @@ export default function StoreFilters({
             <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-6">
                 <StoreGenreFilters
                     genres={availableGenres}
-                    selectedGenre={selectedGenre}
+                    selectedGenre={filterState.selectedGenre}
                     onGenreChange={onGenreChange}
                 />
 
-                <StoreSortDropdown sortBy={sortBy} onSortChange={onSortChange}/>
+                <StoreSortDropdown
+                    sortBy={filterState.sortBy}
+                    onSortChange={onSortChange}
+                />
             </div>
 
             {/* Active Filters */}
             <StoreActiveFilters
-                searchTerm={searchTerm}
-                selectedGenre={selectedGenre}
-                priceRange={priceRange}
+                searchTerm={filterState.searchTerm}
+                selectedGenre={filterState.selectedGenre}
+                priceRange={filterState.priceRange}
                 maxPrice={maxPrice}
                 onClearSearch={() => onSearchChange("")}
                 onClearGenre={() => onGenreChange("all")}

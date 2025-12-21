@@ -1,5 +1,6 @@
 import {useMemo, useState} from "react";
 import type {StoreCatalogEntry} from "../../model/store/store.ts";
+import type {SortOption, StoreFiltersHook} from "../../model/store/storeFilters.ts";
 
 /**
  * useStoreFilters Hook
@@ -18,9 +19,7 @@ import type {StoreCatalogEntry} from "../../model/store/store.ts";
  * @returns Filter state, setters, and computed values
  */
 
-type SortOption = "name" | "price-low" | "price-high";
-
-export function useStoreFilters(games: StoreCatalogEntry[]) {
+export function useStoreFilters(games: StoreCatalogEntry[]): StoreFiltersHook {
     // State management
     const [searchTerm, setSearchTerm] = useState("");
     const [sortBy, setSortBy] = useState<SortOption>("name");

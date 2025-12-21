@@ -9,14 +9,13 @@ import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import LoadingState from "../components/common/LoadingState";
 import StoreHeroSection from "../components/storePage/StoreHeroSection.tsx";
-
+import StoreResults from "../components/storePage/StoreResults.tsx";
 import StoreGameModal from "../components/storePage/StoreModal.tsx";
+import StoreFilters from "../components/storePage/filters/StoreFilters.tsx";
 
 // Hooks
 import {useStoreFilters} from "../hooks/store/useStoreFilters.ts";
-import StoreResults from "../components/storePage/StoreResults.tsx";
-import StoreFilters from "../components/storePage/filters/StoreFilters.tsx";
-import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
+
 
 /**
  * StorePage Component
@@ -92,10 +91,12 @@ export default function StorePage() {
 
             {/* Filters Section */}
             <StoreFilters
-                searchTerm={searchTerm}
-                sortBy={sortBy}
-                selectedGenre={selectedGenre}
-                priceRange={priceRange}
+                filterState={{
+                    searchTerm,
+                    sortBy,
+                    selectedGenre,
+                    priceRange,
+                }}
                 availableGenres={availableGenres}
                 maxPrice={maxPrice}
                 onSearchChange={setSearchTerm}
@@ -127,7 +128,6 @@ export default function StorePage() {
                 />
             )}
 
-            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );
