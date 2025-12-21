@@ -1,4 +1,4 @@
-import {Play, Sparkles} from 'lucide-react'
+import {Play} from 'lucide-react'
 import {useScrollAnimation} from "../../hooks/animation/useScrollAnimation.ts";
 import {Link} from "react-router-dom";
 
@@ -17,7 +17,6 @@ export default function Hero() {
                     {/* Badge */}
                     <div
                         className="inline-flex items-center gap-2 mb-8 px-4 py-2 bg-purple-500/10 border border-purple-400/30 rounded-full hover:border-purple-400/60 transition-colors">
-                        <Sparkles size={16} className="text-purple-400"/>
                         <span className="text-sm text-purple-400 font-semibold">The Future of Board Gaming</span>
                     </div>
 
