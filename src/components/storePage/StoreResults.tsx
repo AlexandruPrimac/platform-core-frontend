@@ -32,8 +32,9 @@ export default function StoreResults({
                                          onPriceChange,
                                          onResetFilters,
                                          onGameClick,
-                                         onAddToCart,
+                                         onAddToCart
                                      }: StoreResultsProps) {
+
     return (
         <main className="max-w-7xl mx-auto px-4 py-12">
             {/* Results Header */}

@@ -10,6 +10,7 @@ interface StoreGameModalProps {
 }
 
 export default function StoreGameModal({game, isAddingToCart, onClose, onAddToCart}: StoreGameModalProps) {
+
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             {/* Backdrop */}

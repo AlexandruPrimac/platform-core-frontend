@@ -1,7 +1,6 @@
 import {ShoppingCart} from "lucide-react"
 import type {StoreCatalogEntry} from "../../model/store/store.ts";
 
-
 interface StoreGameCardProps {
     game: StoreCatalogEntry
     index: number
@@ -19,6 +18,7 @@ export default function StoreGameCard({
                                           onCardClick,
                                           onAddToCart
                                       }: StoreGameCardProps) {
+
     return (
         <div
             onClick={onCardClick}

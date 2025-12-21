@@ -15,10 +15,8 @@ interface StoreHeroSectionProps {
     onSearchChange: (term: string) => void;
 }
 
-export default function StoreHeroSection({
-                                             searchTerm,
-                                             onSearchChange,
-                                         }: StoreHeroSectionProps) {
+export default function StoreHeroSection({searchTerm, onSearchChange,}: StoreHeroSectionProps) {
+
     return (
         <div className="relative overflow-hidden">
             <main className="max-w-7xl mx-auto px-4 pt-32 pb-16 relative">

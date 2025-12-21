@@ -1,11 +1,5 @@
 import {Gamepad2} from "lucide-react";
 
-/**
- * LibraryEmptyState Component
- *
- * Empty state displayed when no games match current filters.
- */
-
 export default function LibraryEmptyState() {
     return (
         <div className="text-center py-24 bg-white/5 rounded-2xl border border-white/10">

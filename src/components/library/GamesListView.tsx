@@ -7,6 +7,7 @@ interface GamesListViewProps {
 }
 
 export default function GamesListView({games, onGameClick}: GamesListViewProps) {
+
     return (
         <div className="space-y-4">
             {games.map((game) => (

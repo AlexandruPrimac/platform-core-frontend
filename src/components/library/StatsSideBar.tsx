@@ -10,13 +10,8 @@ interface StatsSidebarProps {
     onGameClick: (game: Game) => void
 }
 
-export default function StatsSidebar({
-                                         isOpen,
-                                         totalGames,
-                                         favoriteGames,
-                                         recentGames,
-                                         onGameClick
-                                     }: StatsSidebarProps) {
+export default function StatsSidebar({isOpen, totalGames, favoriteGames, recentGames, onGameClick}: StatsSidebarProps) {
+
     return (
         <div className={`${isOpen ? "w-80" : "w-0"} transition-all duration-300 overflow-hidden flex-shrink-0`}>
             <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sticky top-24 space-y-6">
@@ -80,21 +75,10 @@ export default function StatsSidebar({
                     </div>
                 )}
 
-                {/* View Full Stats Button */}
                 {/* View Full Stats */}
                 <Link
                     to="/stats"
-                    className="
-        liquid-glass
-        ripple-effect
-        group
-        flex items-center justify-center gap-2
-        w-full py-2.5
-        text-sm font-medium text-white/90
-        hover:text-white
-        transition-all
-    "
-                >
+                    className="liquid-glass ripple-effect group flex items-center justify-center gap-2 w-full py-2.5 text-sm font-medium text-white/90 hover:text-white transition-all">
                     <BarChart3 className="w-4 h-4 opacity-80 group-hover:opacity-100 transition-opacity"/>
                     <span>View full stats</span>
                 </Link>

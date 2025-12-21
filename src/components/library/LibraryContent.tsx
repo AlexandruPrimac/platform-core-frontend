@@ -2,9 +2,9 @@ import {Filter} from "lucide-react";
 import type {Game} from "../../model/games/game.ts";
 import GamesGridView from "./GameGridView.tsx";
 import GamesListView from "./GamesListView.tsx";
-import LibraryLoadingState from "./LibraryLoadingState.tsx";
-import LibraryEmptyState from "./LibraryEmptyState.tsx";
-import LibraryErrorState from "./LibraryErrorState.tsx";
+import LibraryLoadingState from "./state/LibraryLoadingState.tsx";
+import LibraryEmptyState from "./state/LibraryEmptyState.tsx";
+import LibraryErrorState from "./state/LibraryErrorState.tsx";
 
 /**
  * LibraryContent Component
@@ -35,6 +35,7 @@ export default function LibraryContent({
                                            onToggleSidebar,
                                            onGameClick,
                                        }: LibraryContentProps) {
+
     return (
         <div className="flex-1 min-w-0">
             {/* Stats Bar */}

@@ -21,6 +21,7 @@ export default function FilterSidebar({
                                           onToggleFavorites,
                                           onClearFilters
                                       }: FilterSidebarProps) {
+
     return (
         <div className={`${isOpen ? 'w-80' : 'w-0'} transition-all duration-300 overflow-hidden flex-shrink-0`}>
             <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sticky top-24 space-y-6">
