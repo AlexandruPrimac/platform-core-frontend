@@ -60,7 +60,9 @@ function AppRoutes() {
                         <Route path="/library" element={<Protected><LibraryPage/></Protected>}/>
                         <Route path="/social" element={<Protected><FriendsPage/></Protected>}/>
                         <Route path="/basket" element={<Protected><BasketPage/></Protected>}/>
-                        <Route path="/success" element={<Protected><SuccessPage/></Protected>}/>
+                        <Route path="/payment/success" element={<PageWrapper><SuccessPage/></PageWrapper>}
+                        />
+
                         <Route path="/achievements" element={<Protected><GameOverviewPage/></Protected>}/>
                     </>
                 )}
