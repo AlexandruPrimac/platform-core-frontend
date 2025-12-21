@@ -89,7 +89,7 @@ export default function GameSummaryPage() {
                 <GameSummaryActions/>
 
                 {gameData.achievements.length > 0 && (
-                    <div className="mt-12">
+                    <div className="mt-1">
                         <h2 className="text-2xl font-bold mb-4">New Achievements</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {gameData.achievements.map((ach) => (

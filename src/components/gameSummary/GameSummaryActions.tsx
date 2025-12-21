@@ -1,5 +1,5 @@
 import {useNavigate} from "react-router-dom"
-import {ArrowLeft, Home, RotateCcw} from "lucide-react"
+import {Home, RotateCcw, Star} from "lucide-react"
 import {useScrollAnimation} from "../../hooks/animation/useScrollAnimation.ts";
 
 export function GameSummaryActions() {
@@ -11,19 +11,19 @@ export function GameSummaryActions() {
             label: "Play Again",
             icon: RotateCcw,
             /// place holder maybe to play again
-            onClick: () => navigate("/lobbyPage"),
-            primary: true,
-        },
-        {
-            label: "Back to Library",
-            icon: ArrowLeft,
             onClick: () => navigate("/library"),
-            primary: false,
+            primary: true,
         },
         {
             label: "Home",
             icon: Home,
             onClick: () => navigate("/"),
+            primary: false,
+        },
+        {
+            label: "See  full stats",
+            icon: Star,
+            onClick: () => navigate("/stats"),
             primary: false,
         },
     ]

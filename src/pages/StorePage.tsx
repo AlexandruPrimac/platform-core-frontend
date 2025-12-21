@@ -15,6 +15,7 @@ import StoreFilters from "../components/storePage/filters/StoreFilters.tsx";
 
 // Hooks
 import {useStoreFilters} from "../hooks/store/useStoreFilters.ts";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 
 /**
@@ -128,6 +129,7 @@ export default function StorePage() {
                 />
             )}
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );
