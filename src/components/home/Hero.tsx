@@ -58,7 +58,7 @@ export default function Hero() {
                         </div>
                         <div className="glass-effect p-4 rounded-lg hover:border-blue-400/60 transition-colors">
                             <div className="text-2xl md:text-3xl font-bold text-blue-400">15+</div>
-                            <div className="text-sm text-foreground/60">Board Games</div>
+                            <div className="text-sm text-foreground/60">Games</div>
                         </div>
                         <div className="glass-effect p-4 rounded-lg hover:border-purple-400/60 transition-colors">
                             <div className="text-2xl md:text-3xl font-bold text-purple-400">AI Ready</div>

@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Star, X } from "lucide-react"
-import type { Game } from "../../model/game.ts"
-import { useNavigate } from "react-router-dom"
-import { useGameFavourite } from "../../hooks/useGameFavorite.ts"
-import { useCreateLobby } from "../../hooks/useCreateLobby.ts"
-import { launchGameDirectly } from "../../services/gameService.ts"
+import {useEffect, useState} from "react"
+import {Star, X} from "lucide-react"
+
+import {useNavigate} from "react-router-dom"
+import {useGameFavourite} from "../../hooks/games/useGameFavorite.ts";
+import {useCreateLobby} from "../../hooks/lobby/useCreateLobby.ts";
+import type {Game} from "../../model/games/game.ts";
+import {launchGameDirectly} from "../../services/game/gameService.ts";
 
 interface GameModalProps {
     game: Game
@@ -14,12 +15,12 @@ interface GameModalProps {
     onPlay: () => void
 }
 
-export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
+export default function GameModal({game, onClose, onPlay}: GameModalProps) {
     const [isFavorite, setIsFavorite] = useState(game.favourite)
     const [isVisible, setIsVisible] = useState(false)
     const [isLaunching, setIsLaunching] = useState(false)
     const [launchError, setLaunchError] = useState<string | null>(null)
-    const { toggleFavourite, isLoading } = useGameFavourite(game.gameId)
+    const {toggleFavourite, isLoading} = useGameFavourite(game.gameId)
 
     const navigate = useNavigate()
     const {
@@ -41,7 +42,7 @@ export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
 
     useEffect(() => {
         // Sync local state with game prop
-        // eslint-disable-next-line react-hooks/set-state-in-effect
+         
         setIsFavorite(game.favourite)
     }, [game.favourite])
 
@@ -71,7 +72,7 @@ export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
             console.log("Using direct launch flow")
             try {
                 setIsLaunching(true)
-                const { redirectUrl } = await launchGameDirectly(game.gameId)
+                const {redirectUrl} = await launchGameDirectly(game.gameId)
 
                 // Let parent know game was launched
                 onPlay()
@@ -130,14 +131,15 @@ export default function GameModal({ game, onClose, onPlay }: GameModalProps) {
                                 alt={game.name}
                                 className="w-full h-full object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                            <div
+                                className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"/>
 
                             {/* Close button */}
                             <button
                                 onClick={handleClose}
                                 className="absolute top-4 right-4 bg-destructive/80 hover:bg-destructive rounded-full p-2 transition-colors"
                             >
-                                <X className="w-5 h-5" />
+                                <X className="w-5 h-5"/>
                             </button>
 
                             {/* Favorite button */}
