@@ -13,6 +13,7 @@ import {useSelectRole} from "../hooks/player/useSelectedRole.ts";
 import DeveloperProfileView from "../components/profile/developer/DeveloperProfileView.tsx";
 import AdminProfileView from "../components/profile/admin/AdminProfileView.tsx";
 import type {ProfileRole, SelectableRole} from "../model/player/role.ts";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 /**
  * ProfilePage
@@ -205,6 +206,7 @@ export default function ProfilePage() {
                         />
                     </div>
                 </main>
+                <ChatbotFloatingButton/>
                 <Footer/>
             </div>
         );
@@ -220,6 +222,7 @@ export default function ProfilePage() {
                 <main className="min-h-screen bg-background">
                     <AdminProfileView email={loggedInUser?.email}/>
                 </main>
+                <ChatbotFloatingButton/>
                 <Footer/>
             </div>
         );
@@ -235,6 +238,7 @@ export default function ProfilePage() {
                 <main className="min-h-screen bg-background">
                     <DeveloperProfileView email={loggedInUser?.email}/>
                 </main>
+                <ChatbotFloatingButton/>
                 <Footer/>
             </div>
         );

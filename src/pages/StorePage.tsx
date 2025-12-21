@@ -16,6 +16,7 @@ import StoreGameModal from "../components/storePage/StoreModal.tsx";
 import {useStoreFilters} from "../hooks/store/useStoreFilters.ts";
 import StoreResults from "../components/storePage/StoreResults.tsx";
 import StoreFilters from "../components/storePage/filters/StoreFilters.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 /**
  * StorePage Component
@@ -126,6 +127,7 @@ export default function StorePage() {
                 />
             )}
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     );
