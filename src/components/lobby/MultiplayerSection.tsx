@@ -13,6 +13,7 @@ export function MultiplayerSection({
                                        isOpponentJoined,
                                        onSimulateJoin,
                                    }: MultiplayerSectionProps) {
+
     const handleCopy = async (text: string) => {
         try {
             await navigator.clipboard.writeText(text);

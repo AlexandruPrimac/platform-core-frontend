@@ -17,6 +17,7 @@ export function LobbyStartSection({
                                       isMultiReady,
                                       onStartGame
                                   }: LobbyStartSectionProps) {
+
     return (
         <div className="border-t border-border pt-4 flex items-center justify-between gap-4">
             <div className="text-xs text-muted-foreground">
