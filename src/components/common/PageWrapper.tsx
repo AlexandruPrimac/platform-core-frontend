@@ -1,6 +1,11 @@
 import {motion} from "framer-motion";
+import type {ReactNode} from "react";
 
-export const PageWrapper: React.FC<{ children: React.ReactNode }> = ({children}) => {
+type PageWrapperProps = {
+    children: ReactNode;
+};
+
+export function PageWrapper({children}: PageWrapperProps) {
     return (
         <motion.div
             initial={{opacity: 0, x: 50}}
@@ -11,4 +16,4 @@ export const PageWrapper: React.FC<{ children: React.ReactNode }> = ({children})
             {children}
         </motion.div>
     );
-};
+}

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {keycloak} from '../context/SecurityContextProvider';
+import {keycloak} from '../context/security/SecurityContextProvider.tsx';
 
 /**
  * Platform Backend API (Spring Boot)
@@ -36,22 +36,6 @@ export const chatbotApi = axios.create({
     headers: {'Content-Type': 'application/json'},
     timeout: 60000, // 60 seconds for LLM responses
 });
-
-/**
- * Optional: Add Keycloak authentication to chatbot
- * Uncomment if your chatbot requires authentication
- */
-// chatbotApi.interceptors.request.use(async (config) => {
-//   try {
-//     await keycloak.updateToken(30);
-//     if (keycloak.token) {
-//       config.headers.Authorization = `Bearer ${keycloak.token}`;
-//     }
-//   } catch (err) {
-//     console.warn('Failed to refresh chatbot token:', err);
-//   }
-//   return config;
-// });
 
 /**
  * Response interceptor for chatbot error handling

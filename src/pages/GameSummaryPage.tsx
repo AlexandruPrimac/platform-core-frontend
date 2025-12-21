@@ -3,15 +3,23 @@ import {useContext, useEffect, useState} from "react"
 
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import SecurityContext from "../context/SecurityContext";
-import {gameStatsApi} from "../services/gameStatsService";
-import type {GameSessionStats} from "../model/gameSessionStats";
+import SecurityContext from "../context/security/SecurityContext.ts";
+import {gameStatsApi} from "../services/game/gameStatsService.ts";
+import type {GameSessionStats} from "../model/games/gameSessionStats.ts";
 import {GameSummaryHeader} from "../components/gameSummary/GameSummaryHeader.tsx";
 import {GameSummaryStats} from "../components/gameSummary/GameSummaryStats.tsx";
 import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";
 import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 import AchievementCard from "../components/gameSummary/AchievementCard.tsx";
 
+/**
+ * GameSummaryPage
+ *
+ * Responsibilities:
+ * - Fetch game session results by match ID
+ * - Handle loading and error states
+ * - Display summary, stats, and achievements for a finished game
+ */
 export default function GameSummaryPage() {
     const {id: matchId} = useParams<{ id: string }>()
     const {playerId} = useContext(SecurityContext)
@@ -19,6 +27,7 @@ export default function GameSummaryPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
+    // Fetch game session statistics when match ID is available
     useEffect(() => {
         if (!matchId) {
             setError("No match ID provided")
@@ -89,7 +98,7 @@ export default function GameSummaryPage() {
                 <GameSummaryActions/>
 
                 {gameData.achievements.length > 0 && (
-                    <div className="mt-12">
+                    <div className="mt-1">
                         <h2 className="text-2xl font-bold mb-4">New Achievements</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {gameData.achievements.map((ach) => (

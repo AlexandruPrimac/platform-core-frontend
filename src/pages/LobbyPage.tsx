@@ -1,22 +1,26 @@
-import {type JSX, useEffect, useState} from "react"
-import {useParams} from "react-router-dom"
-import Navbar from "../components/common/Navbar.tsx"
-import Footer from "../components/common/Footer.tsx"
-import type {Difficulty, LobbyMode} from "../model/lobby.ts"
-import {LobbyStep} from "../components/LobbyPage/LobbyStep.tsx"
-import {AiDifficultySection} from "../components/LobbyPage/AiDifficultySection.tsx"
-import {MultiplayerSection} from "../components/LobbyPage/MultiplayerSection.tsx"
-import {useLobbyWebSocket} from "../hooks/useLobbyWebSocket.ts"
-import {getCurrentPlayerId} from "../services/playerService.ts"
-import {keycloak} from "../context/SecurityContextProvider"
-import {LobbyHeader} from "../components/LobbyPage/LobbyHeader.tsx";
-import {LobbyGameInfo} from "../components/LobbyPage/LobbyGameInfo.tsx";
-import {LobbyPlayerWaiting} from "../components/LobbyPage/LobbyPlayerWaiting.tsx";
-import {LobbyModeSelection} from "../components/LobbyPage/LobbyModeSelection.tsx";
-import {LobbyStartSection} from "../components/LobbyPage/LobbyStartSection.tsx";
+import {type JSX, useEffect, useMemo, useState} from "react";
+import {useParams} from "react-router-dom";
 import {toast} from "sonner";
-import {ChatbotFloatingButton} from "../components/common/ChatBotFloatingButton.tsx";
-import type {Game} from "../model/game.ts";
+
+import Navbar from "../components/common/Navbar.tsx";
+import Footer from "../components/common/Footer.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
+
+import {LobbyHeader} from "../components/lobby/LobbyHeader.tsx";
+import {LobbyGameInfo} from "../components/lobby/LobbyGameInfo.tsx";
+import {LobbyPlayerWaiting} from "../components/lobby/LobbyPlayerWaiting.tsx";
+import {LobbyModeSelection} from "../components/lobby/LobbyModeSelection.tsx";
+import {LobbyStartSection} from "../components/lobby/LobbyStartSection.tsx";
+import {LobbyStep} from "../components/lobby/LobbyStep.tsx";
+import {AiDifficultySection} from "../components/lobby/AiDifficultySection.tsx";
+import {MultiplayerSection} from "../components/lobby/MultiplayerSection.tsx";
+
+import {useLobbyWebSocket} from "../hooks/lobby/useLobbyWebSocket.ts";
+import {getCurrentPlayerId} from "../services/player/playerService.ts";
+import {keycloak} from "../context/security/SecurityContextProvider.tsx";
+
+import type {Difficulty, LobbyMode} from "../model/lobby/lobby.ts";
+import type {Game} from "../model/games/game.ts";
 
 interface LobbyPageProps {
     game: Game;
@@ -25,167 +29,247 @@ interface LobbyPageProps {
     isOwner: boolean;
 }
 
-export function LobbyPage({
-                              game,
-                              initialInviteLink,
-                              initialInviteCode,
-                              isOwner
-                          }: LobbyPageProps): JSX.Element {
-    useEffect(() => {
-        console.log("Lobby game:", game);
-    }, [game]);
+/**
+ * LobbyPage
+ *
+ * Responsibilities:
+ * - Connect to lobby WebSocket
+ * - Orchestrate lobby flow (AI vs Multiplayer)
+ * - Handle owner vs guest behavior
+ * - Render lobby steps and game start conditions
+ */
+export function LobbyPage({game, initialInviteLink, initialInviteCode, isOwner,}: LobbyPageProps): JSX.Element {
 
     const {lobbyId} = useParams<{ lobbyId: string }>();
+
+    // Local UI state (used as fallback before server sync)
     const [mode, setMode] = useState<LobbyMode>("UNDECIDED");
     const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
-    const [isOpponentJoined, setIsOpponentJoined] = useState(false);
+    const [localOpponentJoined, setLocalOpponentJoined] = useState(false);
 
-    const [inviteLink] = useState(initialInviteLink ?? `${window.location.origin}/lobby/${lobbyId}`);
-    const [inviteCode] = useState(initialInviteCode ?? lobbyId?.substring(0, 6).toUpperCase() ?? "");
+    // Derived invite values (stable for lifetime of page)
+    const inviteLink =
+        initialInviteLink ?? `${window.location.origin}/lobby/${lobbyId}`;
+    const inviteCode =
+        initialInviteCode ?? lobbyId?.substring(0, 6).toUpperCase() ?? "";
 
+    // Auth / identity
     const currentPlayerId = getCurrentPlayerId();
     const accessToken = keycloak.token ?? undefined;
 
+    /**
+     * WebSocket connection & authoritative lobby state
+     */
     const {
         isConnected,
         lobbyStatus,
-        lobbyMode,
-        aiDifficulty: serverAiDifficulty,
-        opponentJoined,
+        lobbyMode: serverMode,
+        aiDifficulty: serverDifficulty,
+        opponentJoined: serverOpponentJoined,
         setLobbyModeOnServer,
         setAiDifficultyOnServer,
         startGameOnServer,
-        joinLobbyOnServer
+        joinLobbyOnServer,
     } = useLobbyWebSocket({
         lobbyId: lobbyId ?? "",
         currentPlayerId,
         accessToken,
-        onGameStarted: (redirectUrl) => (window.location.href = redirectUrl)
+        onGameStarted: (redirectUrl) => {
+            window.location.href = redirectUrl;
+        },
     });
 
+    /**
+     * Join lobby automatically if user is not the owner
+     */
     useEffect(() => {
-        if (isConnected && !isOwner) joinLobbyOnServer();
+        if (isConnected && !isOwner) {
+            joinLobbyOnServer();
+        }
     }, [isConnected, isOwner, joinLobbyOnServer]);
 
+    /**
+     * Show feedback when opponent joins
+     * Server state is the source of truth
+     */
     useEffect(() => {
-        if (opponentJoined) {
+        if (serverOpponentJoined) {
             // eslint-disable-next-line react-hooks/set-state-in-effect
-            setIsOpponentJoined(true);
+            setLocalOpponentJoined(true);
             toast.success("Opponent joined the lobby!");
         }
-    }, [opponentJoined]);
+    }, [serverOpponentJoined]);
 
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (lobbyMode) setMode(lobbyMode);
-    }, [lobbyMode]);
+    /**
+     * Effective lobby state
+     * Server state wins, local state is a fallback
+     */
+    const effectiveMode = serverMode ?? mode;
+    const effectiveDifficulty = serverDifficulty ?? difficulty;
+    const effectiveOpponentJoined =
+        serverOpponentJoined || localOpponentJoined;
 
-    useEffect(() => {
-        // Sync local difficulty state with server
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (serverAiDifficulty) setDifficulty(serverAiDifficulty);
-    }, [serverAiDifficulty]);
+    /**
+     * Derived readiness flags
+     */
+    const {isAiReady, isMultiReady} = useMemo(() => {
+        return {
+            isAiReady: effectiveMode === "AI" && effectiveDifficulty !== null,
+            isMultiReady:
+                effectiveMode === "MULTIPLAYER" && effectiveOpponentJoined,
+        };
+    }, [effectiveMode, effectiveDifficulty, effectiveOpponentJoined]);
 
-    const isAiReady = mode === "AI" && difficulty !== null;
-    const isMultiReady = mode === "MULTIPLAYER" && isOpponentJoined;
-
+    /**
+     * Handle mode selection (owner only)
+     */
     const handleModeSelect = (selectedMode: LobbyMode) => {
         setMode(selectedMode);
         setDifficulty(null);
-        setLobbyModeOnServer(selectedMode);
 
+        setLobbyModeOnServer(selectedMode);
         toast.info(`Mode set to ${selectedMode}`);
     };
 
+    /**
+     * Handle AI difficulty selection
+     */
     const handleDifficultyChange = (selectedDifficulty: Difficulty) => {
         setDifficulty(selectedDifficulty);
         setAiDifficultyOnServer(selectedDifficulty);
     };
 
+    /**
+     * Start game if lobby is ready
+     */
     const handleStartGame = () => {
         toast("Starting game...", {duration: 1200});
-        if ((mode === "AI" && difficulty) || (mode === "MULTIPLAYER" && isOpponentJoined)) {
+
+        if (isAiReady || isMultiReady) {
             startGameOnServer();
         }
     };
 
-    if (!lobbyId) return (
-        <div className="min-h-screen bg-background">
-            <Navbar/>
-            <main className="pt-24 pb-20 px-4 text-center text-foreground">
-                <h1 className="text-2xl font-bold mb-4">Invalid lobby link</h1>
-                <p className="text-muted-foreground">No lobby ID was provided in the URL.</p>
-            </main>
-            <Footer/>
-        </div>
-    );
+    /**
+     * Guard: invalid lobby link
+     */
+    if (!lobbyId) {
+        return (
+            <div className="min-h-screen bg-background">
+                <Navbar/>
+                <main className="pt-24 pb-20 px-4 text-center text-foreground">
+                    <h1 className="text-2xl font-bold mb-4">Invalid lobby link</h1>
+                    <p className="text-muted-foreground">
+                        No lobby ID was provided in the URL.
+                    </p>
+                </main>
+                <Footer/>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-background">
-
             <Navbar/>
 
             <main className="pt-28 pb-24 px-4 flex justify-center">
                 <div className="w-full max-w-7xl space-y-10 animate-fadeIn">
-
                     {/* HEADER */}
                     <div className="liquid-glass p-6 rounded-xl shadow-xl border border-purple-500">
-                        <LobbyHeader isOwner={isOwner} isConnected={isConnected} lobbyStatus={lobbyStatus}/>
+                        <LobbyHeader
+                            isOwner={isOwner}
+                            isConnected={isConnected}
+                            lobbyStatus={lobbyStatus}
+                        />
                     </div>
 
-                    {/* GRID */}
+                    {/* MAIN GRID */}
                     <div className="grid gap-8 md:grid-cols-[1.2fr_2fr]">
-
                         {/* LEFT – GAME INFO */}
                         <div className="liquid-glass rounded-xl p-6 shadow-xl border border-purple-500">
                             <LobbyGameInfo game={game}/>
                         </div>
 
-                        {/* RIGHT – FLOW PANEL */}
+                        {/* RIGHT – LOBBY FLOW */}
                         <section className="glass-effect rounded-xl p-8 shadow-2xl border border-purple-500 space-y-8">
                             {!isOwner ? (
-                                <LobbyPlayerWaiting mode={mode}/>
+                                <LobbyPlayerWaiting mode={effectiveMode}/>
                             ) : (
                                 <>
-                                    {/* STEPS */}
+                                    {/* STEP INDICATOR */}
                                     <div
                                         className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                                        <LobbyStep stepNumber={1} label="Choose mode" active={mode === "UNDECIDED"}
-                                                   completed={mode !== "UNDECIDED"}/>
+                                        <LobbyStep
+                                            stepNumber={1}
+                                            label="Choose mode"
+                                            active={effectiveMode === "UNDECIDED"}
+                                            completed={effectiveMode !== "UNDECIDED"}
+                                        />
                                         <div className="h-px flex-1 bg-border mx-2"/>
-                                        <LobbyStep stepNumber={2} label={mode === "AI" ? "Difficulty" : "Invite player"}
-                                                   active={mode !== "UNDECIDED"}
-                                                   completed={!!(mode === "AI" && difficulty) || (mode === "MULTIPLAYER" && isOpponentJoined)}/>
+                                        <LobbyStep
+                                            stepNumber={2}
+                                            label={
+                                                effectiveMode === "AI"
+                                                    ? "Difficulty"
+                                                    : "Invite player"
+                                            }
+                                            active={effectiveMode !== "UNDECIDED"}
+                                            completed={isAiReady || isMultiReady}
+                                        />
                                         <div className="h-px flex-1 bg-border mx-2"/>
-                                        <LobbyStep stepNumber={3} label="Ready to start"
-                                                   active={isAiReady || isMultiReady} completed={false}/>
+                                        <LobbyStep
+                                            stepNumber={3}
+                                            label="Ready to start"
+                                            active={isAiReady || isMultiReady}
+                                            completed={false}
+                                        />
                                     </div>
 
-                                    {/* STEP 1 – MODE SELECTION */}
+                                    {/* STEP 1 – MODE */}
                                     <div className="liquid-glass rounded-xl p-4 border border-purple-500">
-                                        <LobbyModeSelection mode={mode} onSelectMode={handleModeSelect}/>
+                                        <LobbyModeSelection
+                                            mode={effectiveMode}
+                                            onSelectMode={handleModeSelect}
+                                        />
                                     </div>
 
-                                    {/* STEP 2 – AI / MULTIPLAYER */}
+                                    {/* STEP 2 – DETAILS */}
                                     <div className="border-t border-border pt-6 min-h-[180px]">
-                                        {mode === "UNDECIDED" && (
+                                        {effectiveMode === "UNDECIDED" && (
                                             <p className="text-sm text-muted-foreground italic text-center opacity-70">
                                                 Choose a mode to continue
                                             </p>
                                         )}
-                                        {mode === "AI" && <AiDifficultySection difficulty={difficulty}
-                                                                               onChangeDifficulty={handleDifficultyChange}/>}
-                                        {mode === "MULTIPLAYER" &&
-                                            <MultiplayerSection inviteLink={inviteLink} inviteCode={inviteCode}
-                                                                isOpponentJoined={isOpponentJoined}
-                                                                onSimulateJoin={() => setIsOpponentJoined(true)}/>}
+
+                                        {effectiveMode === "AI" && (
+                                            <AiDifficultySection
+                                                difficulty={effectiveDifficulty}
+                                                onChangeDifficulty={handleDifficultyChange}
+                                            />
+                                        )}
+
+                                        {effectiveMode === "MULTIPLAYER" && (
+                                            <MultiplayerSection
+                                                inviteLink={inviteLink}
+                                                inviteCode={inviteCode}
+                                                isOpponentJoined={effectiveOpponentJoined}
+                                                onSimulateJoin={() =>
+                                                    setLocalOpponentJoined(true)
+                                                }
+                                            />
+                                        )}
                                     </div>
 
-                                    {/* STEP 3 – START GAME */}
+                                    {/* STEP 3 – START */}
                                     <div className="pt-4">
-                                        <LobbyStartSection mode={mode} difficulty={difficulty}
-                                                           isOpponentJoined={isOpponentJoined} isAiReady={isAiReady}
-                                                           isMultiReady={isMultiReady} onStartGame={handleStartGame}/>
+                                        <LobbyStartSection
+                                            mode={effectiveMode}
+                                            difficulty={effectiveDifficulty}
+                                            isOpponentJoined={effectiveOpponentJoined}
+                                            isAiReady={isAiReady}
+                                            isMultiReady={isMultiReady}
+                                            onStartGame={handleStartGame}
+                                        />
                                     </div>
                                 </>
                             )}

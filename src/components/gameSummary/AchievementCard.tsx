@@ -1,4 +1,4 @@
-import type {Achievement} from "../../model/achievement.ts";
+import type {Achievement} from "../../model/games/achievement.ts";
 import AchievementProgressBar from "./AchievementProgressBar.tsx";
 import {Lock, Trophy} from "lucide-react";
 
