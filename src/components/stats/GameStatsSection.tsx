@@ -81,8 +81,20 @@ interface GameStatCardProps {
 function GameStatCard({stat, gameName}: GameStatCardProps) {
     const formatPlaytime = (hours: number) =>
         hours < 1 ? `${Math.round(hours * 60)}m` : `${hours.toFixed(1)}h`;
+    console.log("RAW STAT FROM API:", stat)
 
     const formatWinRate = (rate: number) => `${Math.round(rate * 100)}%`;
+
+    const avgDurationSeconds =
+        stat.aggregatedStats?.avgGame_duration_seconds ?? 0;
+
+    const totalPlaytimeSeconds =
+        stat.totalPlaytimeSeconds > 0
+            ? stat.totalPlaytimeSeconds
+            : avgDurationSeconds * stat.gamesPlayed;
+
+    const playtimeHours = totalPlaytimeSeconds / 3600;
+    const avgPlaytimeMinutes = avgDurationSeconds / 60;
 
     return (
         <div
@@ -99,19 +111,14 @@ function GameStatCard({stat, gameName}: GameStatCardProps) {
             </div>
 
             {/* Primary stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                 <StatItem label="Games Played" value={stat.gamesPlayed.toString()} icon="🎮"/>
-                <StatItem label="Playtime" value={formatPlaytime(stat.totalPlaytimeHours)} icon="⏱️"/>
+                <StatItem label="Playtime" value={formatPlaytime(playtimeHours)} icon="⏱️"/>
                 <StatItem
                     label="Win Rate"
                     value={formatWinRate(stat.winRate)}
                     icon="🏆"
                     highlight={stat.winRate > 0.5}
-                />
-                <StatItem
-                    label="Avg. Game"
-                    value={`${Math.round(stat.averagePlaytimeMinutes)}m`}
-                    icon="📊"
                 />
             </div>
 

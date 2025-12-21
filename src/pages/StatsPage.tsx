@@ -8,6 +8,10 @@ import GameStatsSection from "../components/stats/GameStatsSection.tsx";
 import SecurityContext from "../context/security/SecurityContext.ts";
 import StatsHeader from "../components/stats/GameHeader.tsx";
 
+
+/**
+ * Game statistics page for each player
+ */
 export default function StatsPage() {
     const {playerId} = useContext(SecurityContext)
 
