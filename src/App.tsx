@@ -15,7 +15,7 @@ import StorePage from "./pages/StorePage";
 import LibraryPage from "./pages/LibraryPage";
 import BasketPage from "./pages/BasketPage";
 import FriendsPage from "./pages/FriendsPage";
-import SuccessPage from "./pages/PaymentSucessPage";
+import SuccessPage from "./pages/PaymentSuccessPage.tsx";
 import GameSummaryPage from "./pages/GameSummaryPage";
 import {LobbyPageWrapper} from "./pages/LobbyPageWrapper";
 import GameOverviewPage from "./pages/GameOverviewPage";

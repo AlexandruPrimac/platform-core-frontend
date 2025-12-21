@@ -12,6 +12,14 @@ import {GameAchievements} from "../components/gameSummary/GameAchievements.tsx";
 import {GameSummaryActions} from "../components/gameSummary/GameSummaryActions.tsx";
 import AchievementCard from "../components/gameSummary/AchievementCard.tsx";
 
+/**
+ * GameSummaryPage
+ *
+ * Responsibilities:
+ * - Fetch game session results by match ID
+ * - Handle loading and error states
+ * - Display summary, stats, and achievements for a finished game
+ */
 export default function GameSummaryPage() {
     const {id: matchId} = useParams<{ id: string }>()
     const {playerId} = useContext(SecurityContext)
@@ -19,6 +27,7 @@ export default function GameSummaryPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
+    // Fetch game session statistics when match ID is available
     useEffect(() => {
         if (!matchId) {
             setError("No match ID provided")

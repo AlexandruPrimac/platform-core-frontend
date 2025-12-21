@@ -13,9 +13,20 @@ import AchievementsList from "../components/gameOverview/AchievementsList.tsx";
 import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 import Footer from "../components/common/Footer.tsx";
 
-
+/**
+ * Filter types for achievements list
+ */
 type FilterType = "all" | "unlocked" | "locked" | "in-progress"
-
+/**
+ * GameOverviewPage
+ *
+ * Responsibilities:
+ * - Fetch player achievements for a game
+ * - Fetch basic game information
+ * - Compute achievement statistics
+ * - Handle filtering of achievements
+ * - Orchestrate overview UI components
+ */
 export default function GameOverviewPage() {
     const {gameId} = useParams<{ gameId: string }>()
     const navigate = useNavigate()
