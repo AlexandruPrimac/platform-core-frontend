@@ -1,16 +1,17 @@
-import {useBasketContext} from "../context/BasketContext"
-import {useBasket, useClearBasket, useRemoveFromBasket} from "../hooks/useStore.ts"
-import {PaymentApi} from "../services/paymentService"
+import {useBasketContext} from "../context/basket/BasketContext.tsx"
+import {useBasket, useClearBasket, useRemoveFromBasket} from "../hooks/store/useStore.ts"
+import {PaymentApi} from "../services/store/paymentService.ts"
 import Footer from "../components/common/Footer"
 import Navbar from "../components/common/Navbar"
-import {useScrollAnimation} from "../hooks/useScrollAnimation"
+import {useScrollAnimation} from "../hooks/animation/useScrollAnimation.ts"
 import {useNavigate} from "react-router-dom"
 import {toast} from "sonner"
 import {useState} from "react"
-import BasketHeader from "../components/basketPage/BasketHeader.tsx";
-import BasketEmpty from "../components/basketPage/BasketEmpty.tsx";
-import BasketItemsList from "../components/basketPage/BasketItemList.tsx";
-import BasketOrderSummary from "../components/basketPage/BasketOrderSummary.tsx";
+import BasketHeader from "../components/basket/BasketHeader.tsx";
+import BasketEmpty from "../components/basket/BasketEmpty.tsx";
+import BasketItemsList from "../components/basket/BasketItemList.tsx";
+import BasketOrderSummary from "../components/basket/BasketOrderSummary.tsx";
+import {ChatbotFloatingButton} from "../components/common/chatBot/ChatBotFloatingButton.tsx";
 
 
 export default function BasketPage() {
@@ -96,6 +97,7 @@ export default function BasketPage() {
 
             </main>
 
+            <ChatbotFloatingButton/>
             <Footer/>
         </div>
     )

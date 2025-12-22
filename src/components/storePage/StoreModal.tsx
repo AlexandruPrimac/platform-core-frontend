@@ -1,5 +1,5 @@
 import {Gamepad2, Info, ShoppingCart, Tag, X} from "lucide-react"
-import type {StoreCatalogEntry} from "../../model/store.ts";
+import type {StoreCatalogEntry} from "../../model/store/store.ts";
 
 
 interface StoreGameModalProps {
@@ -10,6 +10,7 @@ interface StoreGameModalProps {
 }
 
 export default function StoreGameModal({game, isAddingToCart, onClose, onAddToCart}: StoreGameModalProps) {
+
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             {/* Backdrop */}

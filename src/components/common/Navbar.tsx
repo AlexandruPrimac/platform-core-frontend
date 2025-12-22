@@ -1,11 +1,11 @@
-import {ChevronDown, Code2, LogIn, LogOut, Shield, ShoppingCart, User, Users, Zap} from 'lucide-react'
+import {ChevronDown, Code2, LogIn, LogOut, Shield, ShoppingCart, User, Zap} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {useContext, useEffect, useRef, useState} from "react"
-import SecurityContext from "../../context/SecurityContext.ts"
-import {keycloak} from "../../context/SecurityContextProvider.tsx"
-import {useBasketContext} from "../../context/BasketContext.tsx"
-import {useBasket} from "../../hooks/useStore.ts"
-import {usePlayer} from "../../hooks/usePlayer.ts"
+import SecurityContext from "../../context/security/SecurityContext.ts"
+import {keycloak} from "../../context/security/SecurityContextProvider.tsx"
+import {useBasketContext} from "../../context/basket/BasketContext.tsx"
+import {useBasket} from "../../hooks/store/useStore.ts"
+import {usePlayer} from "../../hooks/player/usePlayer.ts"
 
 export default function Navbar() {
     const {isAuthenticated, login, playerId, loggedInUser} = useContext(SecurityContext)
@@ -62,15 +62,18 @@ export default function Navbar() {
 
                     {/* Nav Links */}
                     <div className="hidden md:flex gap-6 items-center">
-                        <Link to="/store" className="text-foreground/70 hover:text-primary transition-colors">Store</Link>
+                        <Link to="/store"
+                              className="text-foreground/70 hover:text-primary transition-colors">Store</Link>
 
                         {/* Show Library/Social for Guests OR Normal Players. HIDE for Admin/Dev */}
                         {showPlayerUI && (
                             <>
-                                <Link to="/library" className="text-foreground/70 hover:text-primary transition-colors">Library</Link>
-                                <Link to="/friends" className="text-foreground/70 hover:text-primary transition-colors flex items-center gap-2">
-                                    <Users size={18} /> Social
-                                </Link>
+                                <Link to="/library"
+                                      className="text-foreground/70 hover:text-primary transition-colors">Library</Link>
+                                <Link to="/stats"
+                                      className="text-foreground/70 hover:text-primary transition-colors">Stats</Link>
+                                <Link to="/social"
+                                      className="text-foreground/70 hover:text-primary transition-colors">Social</Link>
                             </>
                         )}
 
@@ -94,14 +97,16 @@ export default function Navbar() {
                             </Link>
                         )}
 
-                        <Link to="/about" className="text-foreground/70 hover:text-primary transition-colors">About</Link>
+                        <Link to="/about"
+                              className="text-foreground/70 hover:text-primary transition-colors">About</Link>
                     </div>
 
                     <div className="flex items-center gap-4">
 
                         {/* Basket Icon: Visible to Guests (to click and login) OR Players. Hidden for Admin/Dev. */}
                         {showPlayerUI && (
-                            <Link to="/basket" className="relative text-foreground/70 hover:text-primary transition-colors">
+                            <Link to="/basket"
+                                  className="relative text-foreground/70 hover:text-primary transition-colors">
                                 <ShoppingCart className="h-6 w-6"/>
                                 {itemCount > 0 && (
                                     <span
@@ -115,42 +120,54 @@ export default function Navbar() {
                         {/* User Menu */}
                         {isAuthenticated() ? (
                             <div className="relative" ref={dropdownRef}>
-                                <button onClick={() => setIsDropdownOpen(!isDropdownOpen)} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                                <button onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                        className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                                     {player?.avatarUrl ? (
-                                        <img src={player.avatarUrl} alt={player.name} className="h-9 w-9 rounded-full border-2 border-primary/50 hover:border-primary transition-colors object-cover"/>
+                                        <img src={player.avatarUrl} alt={player.name}
+                                             className="h-9 w-9 rounded-full border-2 border-primary/50 hover:border-primary transition-colors object-cover"/>
                                     ) : (
-                                        <div className="h-9 w-9 rounded-full bg-primary/20 border-2 border-primary/50 hover:border-primary transition-colors flex items-center justify-center">
+                                        <div
+                                            className="h-9 w-9 rounded-full bg-primary/20 border-2 border-primary/50 hover:border-primary transition-colors flex items-center justify-center">
                                             <User className="h-5 w-5 text-primary"/>
                                         </div>
                                     )}
-                                    <ChevronDown className={`h-4 w-4 text-foreground/70 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}/>
+                                    <ChevronDown
+                                        className={`h-4 w-4 text-foreground/70 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}/>
                                 </button>
 
                                 {/* Dropdown Menu */}
                                 {isDropdownOpen && (
-                                    <div className="absolute right-0 mt-2 w-56 bg-background/95 backdrop-blur-lg border border-border rounded-lg shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-200">
+                                    <div
+                                        className="absolute right-0 mt-2 w-56 bg-background/95 backdrop-blur-lg border border-border rounded-lg shadow-xl py-2 animate-in fade-in slide-in-from-top-2 duration-200">
                                         <div className="px-4 py-3 border-b border-border">
                                             <p className="text-sm font-semibold text-foreground">
                                                 {player?.name || loggedInUser?.name}
-                                                {player?.discriminator && <span className="text-muted-foreground"> #{player.discriminator}</span>}
+                                                {player?.discriminator && <span
+                                                    className="text-muted-foreground"> #{player.discriminator}</span>}
                                             </p>
                                             <p className="text-xs text-foreground/60 truncate">{player?.email || loggedInUser?.email}</p>
                                         </div>
 
-                                        <Link to="/profile" onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2 text-sm text-foreground/70 hover:text-primary hover:bg-primary/5 transition-colors">
+                                        <Link to="/profile" onClick={() => setIsDropdownOpen(false)}
+                                              className="flex items-center gap-3 px-4 py-2 text-sm text-foreground/70 hover:text-primary hover:bg-primary/5 transition-colors">
                                             <User className="h-4 w-4"/> Profile
                                         </Link>
 
                                         <div className="border-t border-border my-2"></div>
 
-                                        <button onClick={() => {setIsDropdownOpen(false); handleLogout()}} className="flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-500/10 transition-colors w-full">
+                                        <button onClick={() => {
+                                            setIsDropdownOpen(false);
+                                            handleLogout()
+                                        }}
+                                                className="flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-500/10 transition-colors w-full">
                                             <LogOut className="h-4 w-4"/> Log Out
                                         </button>
                                     </div>
                                 )}
                             </div>
                         ) : (
-                            <button onClick={login} className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors">
+                            <button onClick={login}
+                                    className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors">
                                 <LogIn className="h-4 w-4"/> Log In
                             </button>
                         )}

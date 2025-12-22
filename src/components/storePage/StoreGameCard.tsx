@@ -1,6 +1,5 @@
 import {ShoppingCart} from "lucide-react"
-import type {StoreCatalogEntry} from "../../model/store.ts";
-
+import type {StoreCatalogEntry} from "../../model/store/store.ts";
 
 interface StoreGameCardProps {
     game: StoreCatalogEntry
@@ -19,6 +18,7 @@ export default function StoreGameCard({
                                           onCardClick,
                                           onAddToCart
                                       }: StoreGameCardProps) {
+
     return (
         <div
             onClick={onCardClick}
