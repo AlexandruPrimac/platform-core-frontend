@@ -44,7 +44,9 @@ export default function Hero() {
                             Start Playing
                         </Link>
                         <button
-                            className="px-8 py-3 border border-blue-400/50 text-blue-400 rounded-lg font-semibold hover:bg-blue-500/10 transition-colors">
+                            onClick={() => window.open("https://www.youtube.com/watch?v=vr7AQ6QmbWI", "_blank")}
+                            className="px-8 py-3 border border-blue-400/50 text-blue-400 rounded-lg font-semibold hover:bg-blue-500/10 transition-colors"
+                        >
                             Watch Demo
                         </button>
                     </div>
