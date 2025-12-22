@@ -166,10 +166,19 @@ export default function Navbar() {
                                 )}
                             </div>
                         ) : (
-                            <button onClick={login}
-                                    className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors">
-                                <LogIn className="h-4 w-4"/> Log In
+                            <button
+                                onClick={() => {
+                                    console.log("VITE_KC_URL:", import.meta.env.VITE_KC_URL);
+                                    console.log("VITE_KC_REALM:", import.meta.env.VITE_KC_REALM);
+                                    console.log("VITE_KC_CLIENT_ID:", import.meta.env.VITE_KC_CLIENT_ID);
+
+                                    login();
+                                }}
+                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                            >
+                                <LogIn className="h-4 w-4" /> Log In
                             </button>
+
                         )}
                     </div>
                 </div>
