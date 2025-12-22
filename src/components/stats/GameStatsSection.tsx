@@ -94,7 +94,6 @@ function GameStatCard({stat, gameName}: GameStatCardProps) {
             : avgDurationSeconds * stat.gamesPlayed;
 
     const playtimeHours = totalPlaytimeSeconds / 3600;
-    const avgPlaytimeMinutes = avgDurationSeconds / 60;
 
     return (
         <div
